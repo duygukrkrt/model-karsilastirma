@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toplu Yemek Malzeme Hesaplayıcı</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+  header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+  header p { font-size: 1.1rem; opacity: 0.95; }
+
+  .control-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .control-panel label {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .control-panel input {
+    font-size: 1.5rem;
+    padding: 10px 15px;
+    border: 2px solid #ff6b6b;
+    border-radius: 10px;
+    width: 120px;
+    text-align: center;
+    font-weight: bold;
+    color: #ff6b6b;
+  }
+  .control-panel input:focus { outline: none; border-color: #ff9a56; }
+  .info-badge {
+    background: #fff3e0;
+    color: #e65100;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+  }
+  .meal-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+  }
+  .meal-card:hover { transform: translateY(-5px); }
+  .meal-header {
+    padding: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .meal-icon {
+    font-size: 2.5rem;
+    background: rgba(255,255,255,0.2);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .meal-header h2 { font-size: 1.4rem; }
+  .meal-header .meal-type { font-size: 0.85rem; opacity: 0.9; }
+
+  .meal-body { padding: 20px; }
+  .ingredients-list { list-style: none; }
+  .ingredients-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+  }
+  .ingredients-list li:last-child { border-bottom: none; }
+  .ingredient-name { color: #555; }
+  .ingredient-amount {
+    font-weight: bold;
+    color: #ff6b6b;
+    background: #fff3e0;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+  }
+
+  /* Her yemeğe özel renk */
+  .color-1 { background: linear-gradient(135deg, #ff9a56, #ff6b6b); }
+  .color-2 { background: linear-gradient(135deg, #f6d365, #fda085); }
+  .color-3 { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+  .color-4 { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+  .color-5 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+  .color-5 .meal-header { color: #7a4a2a; }
+
+  footer {
+    text-align: center;
+    color: white;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.8rem; }
+    .control-panel { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🍽️ Toplu Yemek Hesaplayıcı</h1>
+    <p>Cemiyet, düğün, mevlid ve toplu yemekler için kişiye özel malzeme hesabı</p>
+  </header>
+
+  <div class="control-panel">
+    <label for="personCount">👥 Kişi Sayısı:</label>
+    <input type="number" id="personCount" value="10" min="1" max="10000">
+    <span class="info-badge" id="infoBadge">10 kişilik hesaplanıyor</span>
+  </div>
+
+  <div class="meals-grid" id="mealsGrid"></div>
+
+  <footer>
+    <p>💡 İpucu: Kişi sayısını değiştirdiğinizde tüm malzemeler otomatik güncellenir.</p>
+  </footer>
+</div>
+
+<script>
+  // Baz miktarlar 10 kişilik tarifler içindir.
+  const meals = [
+    {
+      name: "Mercimek Çorbası",
+      type: "Çorba",
+      icon: "🥣",
+      color: "color-1",
+      basePersons: 10,
+      ingredients: [
+        { name: "Kırmızı mercimek", amount: 2.5, unit: "su bardağı" },
+        { name: "Soğan", amount: 2, unit: "adet" },
+        { name: "Havuç", amount: 1, unit: "adet" },
+        { name: "Patates", amount: 1, unit: "adet" },
+        { name: "Domates salçası", amount: 2, unit: "yemek kaşığı" },
+        { name: "Tereyağı", amount: 3, unit: "yemek kaşığı" },
+        { name: "Zeytinyağı", amount: 3, unit: "yemek kaşığı" },
+        { name: "Su", amount: 10, unit: "su bardağı" },
+        { name: "Tuz", amount: 2, unit: "çay kaşığı" },
+        { name: "Kimyon", amount: 1, unit: "çay kaşığı" }
+      ]
+    },
+    {
+      name: "Pirinç Pilavı",
+      type: "Ana Yemek / Yan",
+      icon: "🍚",
+      color: "color-2",
+      basePersons: 10,
+      ingredients: [
+        { name: "Pirinç (baldo/osmancık)", amount: 4, unit: "su bardağı" },
+        { name: "Tereyağı", amount: 200, unit: "gram" },
+        { name: "Arpa şehriye", amount: 1, unit: "su bardağı" },
+        { name: "Kaynar su", amount: 6, unit: "su bardağı" },
+        { name: "Tuz", amount: 2, unit: "tatlı kaşığı" }
+      ]
+    },
+    {
+      name: "Etli Nohut Yemeği",
+      type: "Ana Yemek",
+      icon: "🍲",
+      color: "color-3",
+      basePersons: 10,
+      ingredients: [
+        { name: "Kuşbaşı et (dana)", amount: 1.5, unit: "kg" },
+        { name: "Nohut (haşlanmış)", amount: 4, unit: "su bardağı" },
+        { name: "Soğan", amount: 4, unit: "adet" },
+        { name: "Domates", amount: 4, unit: "adet" },
+        { name: "Biber salçası", amount: 3, unit: "yemek kaşığı" },
+        { name: "Domates salçası", amount: 2, unit: "yemek kaşığı" },
+        { name: "Sıvıyağ", amount: 1, unit: "su bardağı" },
+        { name: "Su", amount: 8, unit: "su bardağı" },
+        { name: "Tuz", amount: 2, unit: "yemek kaşığı" },
+        { name: "Karabiber", amount: 1, unit: "çay kaşığı" }
+      ]
+    },
+    {
+      name: "Cacık",
+      type: "Meze / Yan",
+      icon: "🥒",
+      color: "color-4",
+      basePersons: 10,
+      ingredients: [
+        { name: "Yoğurt", amount: 1.5, unit: "kg" },
+        { name: "Salatalık", amount: 8, unit: "adet" },
+        { name: "Sarımsak", amount: 5, unit: "diş" },
+        { name: "Zeytinyağı", amount: 4, unit: "yemek kaşığı" },
+        { name: "Kuru nane", amount: 2, unit: "yemek kaşığı" },
+        { name: "Tuz", amount: 1.5, unit: "tatlı kaşığı" },
+        { name: "Soğuk su", amount: 2, unit: "su bardağı" }
+      ]
+    },
+    {
+      name: "Baklava",
+      type: "Tatlı",
+      icon: "🍯",
+      color: "color-5",
+      basePersons: 10,
+      ingredients: [
+        { name: "Yufka (baklavalık)", amount: 500, unit: "gram" },
+        { name: "Ceviz içi (dövülmüş)", amount: 400, unit: "gram" },
+        { name: "Tereyağı (eritilmiş)", amount: 400, unit: "gram" },
+        { name: "Şeker", amount: 4, unit: "su bardağı" },
+        { name: "Su", amount: 3.5, unit: "su bardağı" },
+        { name: "Limon suyu", amount: 5, unit: "damla" },
+        { name: "Antep fıstığı (üzeri için)", amount: 100, unit: "gram" }
+      ]
+    }
+  ];
+
+  const personInput = document.getElementById('personCount');
+  const infoBadge = document.getElementById('infoBadge');
+  const mealsGrid = document.getElementById('mealsGrid');
+
+  // Miktarı formatla: tam sayı ise .0 gösterme, ondalıklıysa 2 basamağa yuvarla
+  function formatAmount(num) {
+    if (num >= 1000) return Math.round(num).toLocaleString('tr-TR');
+    if (Number.isInteger(num)) return num.toString();
+    // Küçük ondalıklar için 2 basamak
+    let rounded = Math.round(num * 100) / 100;
+    // .5, .25 gibi kesirleri temiz göster
+    if (rounded.toString().split('.')[1]?.length > 2) {
+      rounded = rounded.toFixed(2);
+    }
+    return rounded.toString().replace('.', ',');
+  }
+
+  function renderMeals() {
+    mealsGrid.innerHTML = '';
+    meals.forEach(meal => {
+      const card = document.createElement('div');
+      card.className = 'meal-card';
+      
+      let ingredientsHTML = meal.ingredients.map(ing => {
+        const scaled = (ing.amount / meal.basePersons) * currentPersons;
+        return `
+          <li>
+            <span class="ingredient-name">${ing.name}</span>
+            <span class="ingredient-amount">${formatAmount(scaled)} ${ing.unit}</span>
+          </li>
+        `;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="meal-header ${meal.color}">
+          <div class="meal-icon">${meal.icon}</div>
+          <div>
+            <h2>${meal.name}</h2>
+            <div class="meal-type">${meal.type}</div>
+          </div>
+        </div>
+        <div class="meal-body">
+          <ul class="ingredients-list">${ingredientsHTML}</ul>
+        </div>
+      `;
+      mealsGrid.appendChild(card);
+    });
+  }
+
+  let currentPersons = parseInt(personInput.value) || 10;
+
+  function update() {
+    let val = parseInt(personInput.value);
+    if (isNaN(val) || val < 1) val = 1;
+    if (val > 10000) val = 10000;
+    currentPersons = val;
+    infoBadge.textContent = `${currentPersons} kişilik hesaplanıyor`;
+    renderMeals();
+  }
+
+  personInput.addEventListener('input', update);
+  personInput.addEventListener('change', update);
+
+  // İlk yükleme
+  update();
+</script>
+</body>
+</html>

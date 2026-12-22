@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cemiyet Mutfağı</title>
+<meta name="claude:search" content="Cemiyet ve toplu yemekler için malzeme hesaplayıcı. Kişi sayısı yazılır, altı yemeğin malzeme miktarları ve toplam alışveriş listesi güncellenir. Düğün, mevlit ve davet yemeği porsiyon hesabı.">
+<style>
+:root{--bg:#f7f1e6;--card:#fffdf8;--ink:#2b211b;--mut:#776a60;--acc:#8e2f23;--line:#e6dac6}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1714;--card:#27201c;--ink:#f1e8da;--mut:#b3a596;--acc:#e58a72;--line:#43372f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:24px 16px 48px}h1,h2,h3{font-family:Georgia,serif;margin:0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px}
+table{width:100%;border-collapse:collapse}td{padding:5px 0;border-top:1px solid var(--line)}td+td{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;padding-left:8px}
+</style></head><body><main>
+<style>header{text-align:center}h1{font-size:2.2rem;color:var(--acc)}header p{margin:4px 0 20px;color:var(--mut)}
+.count{display:flex;justify-content:center;align-items:center;gap:10px}.count button{width:48px;height:48px;padding:0;font-size:1.5rem}
+#n{width:150px;font:700 2.2rem Georgia,serif;text-align:center;border:2px solid var(--acc);border-radius:14px;background:var(--card);color:var(--ink);padding:4px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}</style>
+<header><h1>Cemiyet Mutfağı</h1><p>Kişi sayısını yazın, kazana girecek malzemeyi görün.</p>
+<div class="count"><button id="eksi" aria-label="10 kişi azalt">−</button><input id="n" type="number" min="1" max="100000" value="100" inputmode="numeric" aria-label="Kişi sayısı"><button id="arti" aria-label="10 kişi artır">+</button></div>
+<div class="row" id="hizli"></div></header>
+<style>.sec{margin:32px 0 10px;font-size:1.3rem}.menu{justify-content:flex-start;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{color:var(--acc)}.card small{display:block;color:var(--mut);margin-bottom:8px}</style>
+<h2 class="sec">Menü</h2><div class="row menu" id="menu"></div><div class="grid" id="yemekler"></div>
+<style>.total{margin-top:14px}.total table{margin-bottom:12px}.note{color:var(--mut);font-size:.9rem}</style>
+<h2 class="sec">Toplam alışveriş listesi</h2><div class="card total"><table id="toplam"></table><button id="kopya">Listeyi kopyala</button> <span id="durum" role="status"></span></div>
+<p class="note">Miktarlar yaklaşıktır ve her yemekten kişi başı bir porsiyon varsayar. Aşçının usulüne, menüdeki çeşit sayısına ve davetlilere göre değişebilir. Su, alışveriş listesine katılmaz.</p>
+</main><script>
+// [ad, kişi başı miktar, birim]
+const Y=[
+["Düğün çorbası","1 kâse",[["Kuzu gerdan (kemikli)",35,"g"],["Yoğurt",30,"g"],["Un",8,"g"],["Tereyağı",6,"g"],["Yumurta",.1,"adet"],["Limon",.1,"adet"],["Tuz",2.5,"g"],["Pul biber",.3,"g"],["Su",300,"ml"]]],
+["Keşkek","1 porsiyon",[["Aşurelik buğday",60,"g"],["Dana eti",60,"g"],["Tereyağı",12,"g"],["Tuz",2.5,"g"],["Pul biber",.5,"g"],["Su",300,"ml"]]],
+["Etli kuru fasulye","1 porsiyon",[["Kuru fasulye",70,"g"],["Kuşbaşı et",50,"g"],["Kuru soğan",30,"g"],["Salça",12,"g"],["Sıvı yağ",10,"ml"],["Tuz",2.5,"g"],["Su",220,"ml"]]],
+["Pirinç pilavı","1 porsiyon",[["Pirinç",80,"g"],["Arpa şehriye",6,"g"],["Tereyağı",10,"g"],["Sıvı yağ",5,"ml"],["Tuz",2,"g"],["Su veya et suyu",130,"ml"]]],
+["Cacık","1 kâse",[["Yoğurt",150,"g"],["Salatalık",70,"g"],["Sarımsak",1,"g"],["Kuru nane",.3,"g"],["Zeytinyağı",3,"ml"],["Tuz",1,"g"],["Su",60,"ml"]]],
+["İrmik helvası","1 porsiyon",[["İrmik",40,"g"],["Toz şeker",35,"g"],["Süt",80,"ml"],["Tereyağı",12,"g"],["Dolmalık fıstık",2,"g"],["Tarçın",.2,"g"]]]];
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+let sec=Y.map(()=>true),liste="";
+const f=(v,b)=>{const s=(x,d=1)=>x.toLocaleString("tr-TR",{maximumFractionDigits:d});
+if(b==="adet")return s(Math.ceil(v-1e-9),0)+" adet";
+if(v>=1000)return s(v/1000,2)+(b==="g"?" kg":" L");return s(v)+" "+b};
+const satir=(t,a,m)=>{const r=t.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=m};
+function ciz(){
+const n=Math.min(100000,Math.max(0,Math.floor(+$("n").value||0))),T=new Map();
+$("yemekler").replaceChildren();$("toplam").replaceChildren();$("durum").textContent="";
+Y.forEach(([ad,p,m],i)=>{$("menu").children[i].setAttribute("aria-pressed",sec[i]);if(!sec[i])return;
+const c=el("article");c.className="card";const t=el("table");
+c.append(el("h3",ad),el("small",n.toLocaleString("tr-TR")+" kişi · kişi başı "+p),t);
+m.forEach(([a,q,b])=>{satir(t,a,f(q*n,b));if(!a.startsWith("Su "))if(a!=="Su"){const k=a+"|"+b;T.set(k,(T.get(k)||0)+q*n)}});
+$("yemekler").append(c)});
+const L=[...T].sort((a,b)=>a[0].localeCompare(b[0],"tr")).map(([k,v])=>{const[a,b]=k.split("|");return[a,f(v,b)]});
+L.forEach(([a,m])=>satir($("toplam"),a,m));if(!L.length)satir($("toplam"),"Menüden en az bir yemek seçin.","");
+liste=n+" kişilik alışveriş listesi\n"+L.map(x=>x.join(": ")).join("\n")}
+Y.forEach(([ad],i)=>{const b=el("button",ad);b.onclick=()=>{sec[i]=!sec[i];ciz()};$("menu").append(b)});
+[50,100,250,500,1000].forEach(k=>{const b=el("button",k+" kişi");b.onclick=()=>{$("n").value=k;ciz()};$("hizli").append(b)});
+const art=d=>{$("n").value=Math.min(100000,Math.max(1,(+$("n").value||0)+d));ciz()};
+$("eksi").onclick=()=>art(-10);$("arti").onclick=()=>art(10);$("n").oninput=ciz;
+$("kopya").onclick=async()=>{try{await navigator.clipboard.writeText(liste);$("durum").textContent="Kopyalandı"}catch{$("durum").textContent="Kopyalanamadı, listeyi seçip kopyalayın."}};
+const basla=d=>{if(d&&d.sec){sec=d.sec;$("n").value=d.n}ciz()};
+window.claude?.hot?.snapshot(()=>({sec,n:$("n").value}));
+window.claude?.hot?.ready?window.claude.hot.ready(basla):basla(window.claude?.hot?.data??{});
+</script></body></html>
