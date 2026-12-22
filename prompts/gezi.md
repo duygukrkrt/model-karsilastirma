@@ -1,8 +1,7 @@
 # Topluluk gezisi afişi (resim, SVG)
 
 ## P0
-Topluluk gezimiz için bir afiş istiyorum. A4 dikey olsun, başlığı "Topluluk Gezisi" olsun. Yer: Abant Gölü, tarih: 17 Ocak Pazar, saat: 08.30, buluşma yeri: okul önü. Bir de konuya uygun bir çizim olsun. SVG kodu olarak yazar mısın?
-
+topluluk gezisi için bi afiş istiyorum.a4 boyutunda olsun. başlığı "Topluluk Gezisi" olsun. yer abant gölü, tarih 17 ocak pazar, saat 08.30, buluşma yeri okul önü. bir de konuya uygun bir çizim olsun. 
 ## P1
 - Prompt'u yazdıran model: ChatGPT
 - Modele verdiğim metin:
