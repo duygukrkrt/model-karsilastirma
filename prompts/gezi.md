@@ -5,7 +5,7 @@ topluluk gezisi için bi afiş istiyorum.a4 boyutunda olsun. başlığı "Toplul
 ## P1
 - Prompt'u yazdıran model: ChatGPT
 - Modele verdiğim metin:
-
+  
 ```
 Topluluğumuz için bir gezi afişi hazırlıyorum. Bir yapay zeka modeline afişi SVG kodu olarak çizdirmek istiyorum: A4 dikey bir afiş; başlık "Topluluk Gezisi"; yer Abant Gölü; tarih 17 Ocak Pazar; saat 08.30; buluşma yeri okul önü; konuya uygun bir çizim. Bunun için en iyi promptu yaz. Yalnızca promptu ver.
 ```
