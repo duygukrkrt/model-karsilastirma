@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bereket Sofrası - Yemek Hesaplama</title>
+
+<style>
+:root {
+  --cream:#faf5eb;
+  --brown:#593b2b;
+  --orange:#d77b3e;
+  --paper:#fffdf8;
+  --border:#e8ddcf;
+  --green:#667b55;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:#42372e;
+  line-height:1.6;
+}
+
+header {
+  background:var(--brown);
+  color:white;
+  padding:25px;
+  text-align:center;
+}
+
+header h1 {
+  font-family:Georgia,serif;
+  font-size:30px;
+}
+
+header p {
+  color:#e8cdb7;
+  font-size:13px;
+}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:30px 18px;
+}
+
+h2 {
+  color:var(--brown);
+  font-family:Georgia,serif;
+  margin-bottom:15px;
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  margin-bottom:25px;
+  box-shadow:0 4px 15px #593b2b0c;
+}
+
+.people {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+input,select {
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  width:100%;
+  background:white;
+}
+
+#people {
+  width:130px;
+  font-size:19px;
+  font-weight:bold;
+}
+
+.meals {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.meal {
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+
+.meal h3 {
+  color:var(--brown);
+  font-family:Georgia,serif;
+  font-size:20px;
+}
+
+.meal-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.small {
+  color:#968879;
+  font-size:12px;
+}
+
+ul {
+  list-style:none;
+  border-top:1px solid var(--border);
+  padding-top:10px;
+}
+
+li {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:5px 0;
+  font-size:14px;
+}
+
+li strong {
+  color:var(--brown);
+  white-space:nowrap;
+}
+
+button {
+  border:0;
+  padding:11px 16px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover {
+  opacity:.85;
+}
+
+.primary {
+  background:var(--orange);
+  color:white;
+}
+
+.secondary {
+  background:#f5e6d7;
+  color:var(--brown);
+}
+
+.remove {
+  background:#f8e5df;
+  color:#a34d3b;
+  padding:7px 10px;
+}
+
+.green {
+  background:var(--green);
+  color:white;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.field label {
+  display:block;
+  margin-bottom:6px;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--brown);
+}
+
+.ingredient-editor {
+  background:var(--cream);
+  padding:15px;
+  border-radius:9px;
+  margin-top:18px;
+}
+
+.ingredient-row {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 35px;
+  gap:8px;
+  margin:10px 0;
+}
+
+.full {
+  width:100%;
+  margin-top:15px;
+}
+
+.error {
+  display:none;
+  color:#a34d3b;
+  background:#f8e5df;
+  padding:10px;
+  margin-top:12px;
+  border-radius:7px;
+}
+
+.shopping-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.shopping-item {
+  background:var(--cream);
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.shopping-item label {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+}
+
+.shopping-item input {
+  width:17px;
+  accent-color:var(--green);
+}
+
+.shopping-item strong {
+  color:var(--brown);
+  white-space:nowrap;
+  font-size:13px;
+}
+
+.checked span {
+  text-decoration:line-through;
+  color:#999;
+}
+
+.empty {
+  grid-column:1/-1;
+  padding:20px;
+  text-align:center;
+  color:#968879;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:#968879;
+  font-size:12px;
+}
+
+@media(max-width:650px) {
+  .meals,.shopping-list,.form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .ingredient-row {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .ingredient-row input:first-child {
+    grid-column:1/-1;
+  }
+
+  header h1 {
+    font-size:25px;
+  }
+}
+
+@media print {
+  header,.people,.meal-section,.add-section,footer,
+  .shopping-list button {
+    display:none!important;
+  }
+
+  body {
+    background:white;
+  }
+
+  .container {
+    padding:0;
+  }
+
+  .panel {
+    border:0;
+    box-shadow:none;
+  }
+
+  .shopping-list {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .shopping-item input {
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍲 Bereket Sofrası</h1>
+  <p>Geleneksel Türk Mutfağı · Akıllı Yemek Planlama</p>
+</header>
+
+<main class="container">
+
+<section class="panel people">
+  <div>
+    <h2>👨‍👩‍👧 Misafir Sayısı</h2>
+    <p class="small">Kişi sayısını değiştir, malzemeler otomatik hesaplansın.</p>
+  </div>
+
+  <div>
+    <input type="number" id="people" value="50" min="1" max="100000">
+    <strong>Kişi</strong>
+  </div>
+</section>
+
+<section class="meal-section">
+  <h2>🍽️ Yemek Menüsü</h2>
+  <div class="meals" id="mealGrid"></div>
+</section>
+
+<section class="panel add-section" style="margin-top:30px">
+  <h2>＋ Yeni Yemek Ekle</h2>
+
+  <div class="form-grid">
+    <div class="field">
+      <label>Yemek Adı</label>
+      <input id="mealName" placeholder="Örn. İçli Köfte">
+    </div>
+
+    <div class="field">
+      <label>Tarif Kaç Kişilik?</label>
+      <input id="basePeople" type="number" value="10" min="1">
+    </div>
+  </div>
+
+  <div class="ingredient-editor">
+    <h3>Malzemeler</h3>
+    <div id="ingredientEditor"></div>
+    <button class="secondary" id="addIngredient">
+      + Malzeme Ekle
+    </button>
+  </div>
+
+  <div class="error" id="error"></div>
+
+  <button class="primary full" id="saveMeal">
+    Yemeği Menüye Ekle
+  </button>
+</section>
+
+<section class="panel">
+  <h2>🛒 Alışveriş Listesi</h2>
+  <p class="small" style="margin-bottom:15px">
+    Bütün yemeklerin toplam malzeme miktarları
+  </p>
+
+  <div class="shopping-list" id="shoppingList"></div>
+
+  <button class="green full" onclick="window.print()">
+    🖨️ Alışveriş Listesini Yazdır
+  </button>
+</section>
+
+</main>
+
+<footer>
+  Bereket Sofrası © 2026 · Sofralarınız bereketli olsun.
+</footer>
+
+<script>
+const units = [
+  "gram","kilogram","ml","litre",
+  "su bardağı","yemek kaşığı",
+  "tatlı kaşığı","çay kaşığı",
+  "adet","demet","paket"
+];
+
+let nextId = 6;
+
+let recipes = [
+{
+ id:1,
+ name:"Etli Pilav",
+ base:10,
+ ingredients:[
+  {name:"Pirinç",amount:1,unit:"kilogram"},
+  {name:"Kuşbaşı et",amount:700,unit:"gram"},
+  {name:"Tereyağı",amount:150,unit:"gram"},
+  {name:"Su",amount:2,unit:"litre"},
+  {name:"Tuz",amount:2,unit:"yemek kaşığı"}
+ ]
+},
+{
+ id:2,
+ name:"Mercimek Çorbası",
+ base:10,
+ ingredients:[
+  {name:"Kırmızı mercimek",amount:500,unit:"gram"},
+  {name:"Soğan",amount:2,unit:"adet"},
+  {name:"Havuç",amount:2,unit:"adet"},
+  {name:"Patates",amount:1,unit:"adet"},
+  {name:"Tereyağı",amount:50,unit:"gram"},
+  {name:"Su",amount:2.5,unit:"litre"}
+ ]
+},
+{
+ id:3,
+ name:"Kuru Fasulye",
+ base:10,
+ ingredients:[
+  {name:"Kuru fasulye",amount:800,unit:"gram"},
+  {name:"Soğan",amount:3,unit:"adet"},
+  {name:"Domates salçası",amount:3,unit:"yemek kaşığı"},
+  {name:"Sıvı yağ",amount:100,unit:"ml"},
+  {name:"Su",amount:2,unit:"litre"}
+ ]
+},
+{
+ id:4,
+ name:"Tavuklu Pilav",
+ base:10,
+ ingredients:[
+  {name:"Pirinç",amount:1,unit:"kilogram"},
+  {name:"Tavuk",amount:1.5,unit:"kilogram"},
+  {name:"Tereyağı",amount:100,unit:"gram"},
+  {name:"Tuz",amount:1,unit:"yemek kaşığı"},
+  {name:"Su",amount:2,unit:"litre"}
+ ]
+},
+{
+ id:5,
+ name:"Yaprak Sarma",
+ base:10,
+ ingredients:[
+  {name:"Asma yaprağı",amount:500,unit:"gram"},
+  {name:"Pirinç",amount:400,unit:"gram"},
+  {name:"Soğan",amount:3,unit:"adet"},
+  {name:"Zeytinyağı",amount:100,unit:"ml"},
+  {name:"Salça",amount:2,unit:"yemek kaşığı"},
+  {name:"Limon",amount:1,unit:"adet"}
+ ]
+}
+];
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function number(value) {
+ return Number(value.toFixed(2)).toLocaleString("tr-TR",{
+  maximumFractionDigits:2
+ });
+}
+
+function formatAmount(amount,unit) {
+ if(unit==="gram" && amount>=1000)
+  return number(amount/1000)+" kg";
+
+ if(unit==="ml" && amount>=1000)
+  return number(amount/1000)+" litre";
+
+ const shortUnits = {
+  gram:"g",
+  kilogram:"kg"
+ };
+
+ return number(amount)+" "+(shortUnits[unit]||unit);
+}
+
+function scaled(amount,base) {
+ return amount*Number($("people").value)/base;
+}
+
+function renderMeals() {
+ const people = Number($("people").value);
+
+ $("mealGrid").innerHTML = recipes.map(meal=>`
+  <article class="meal">
+   <div class="meal-top">
+    <div>
+     <h3>${escapeHTML(meal.name)}</h3>
+     <span class="small">
+      ${meal.base} kişilik tarif · ${people} kişi
+     </span>
+    </div>
+
+    <button class="remove"
+     onclick="removeMeal(${meal.id})">✕</button>
+   </div>
+
+   <ul>
+    ${meal.ingredients.map(item=>`
+     <li>
+      <span>${escapeHTML(item.name)}</span>
+      <strong>${formatAmount(
+       scaled(item.amount,meal.base),item.unit
+      )}</strong>
+     </li>
+    `).join("")}
+   </ul>
+  </article>
+ `).join("");
+
+ renderShopping();
+}
+
+function removeMeal(id) {
+ recipes=recipes.filter(meal=>meal.id!==id);
+ renderMeals();
+}
+
+function normalize(item,multiplier) {
+ let amount=item.amount*multiplier;
+ let unit=item.unit;
+
+ if(unit==="kilogram") {
+  amount*=1000;
+  unit="gram";
+ }
+
+ if(unit==="litre") {
+  amount*=1000;
+  unit="ml";
+ }
+
+ return {amount,unit};
+}
+
+function renderShopping() {
+ const totals=new Map();
+
+ recipes.forEach(meal=>{
+  const multiplier=Number($("people").value)/meal.base;
+
+  meal.ingredients.forEach(item=>{
+   const converted=normalize(item,multiplier);
+
+   const key=item.name.trim().toLocaleLowerCase("tr-TR")
+    +"|"+converted.unit;
+
+   if(!totals.has(key)) {
+    totals.set(key,{
+     name:item.name.trim(),
+     amount:0,
+     unit:converted.unit
+    });
+   }
+
+   totals.get(key).amount+=converted.amount;
+  });
+ });
+
+ const list=[...totals.values()].sort((a,b)=>
+  a.name.localeCompare(b.name,"tr")
+ );
+
+ if(!list.length) {
+  $("shoppingList").innerHTML=
+   '<div class="empty">Henüz malzeme bulunmuyor.</div>';
+  return;
+ }
+
+ $("shoppingList").innerHTML=list.map((item,index)=>`
+  <div class="shopping-item" id="shop-${index}">
+   <label>
+    <input type="checkbox"
+     onchange="toggleChecked(${index},this.checked)">
+    <span>${escapeHTML(item.name)}</span>
+   </label>
+   <strong>${formatAmount(item.amount,item.unit)}</strong>
+  </div>
+ `).join("");
+}
+
+function toggleChecked(index,checked) {
+ $("shop-"+index).classList.toggle("checked",checked);
+}
+
+function addIngredientRow() {
+ const row=document.createElement("div");
+ row.className="ingredient-row";
+
+ row.innerHTML=`
+  <input class="ing-name" placeholder="Malzeme adı">
+
+  <input class="ing-amount" type="number"
+   min="0.001" step="any" placeholder="Miktar">
+
+  <select class="ing-unit">
+   ${units.map(unit=>`
+    <option value="${unit}">${unit}</option>
+   `).join("")}
+  </select>
+
+  <button type="button" class="remove"
+   onclick="this.parentElement.remove()">✕</button>
+ `;
+
+ $("ingredientEditor").appendChild(row);
+}
+
+function showError(message) {
+ $("error").textContent=message;
+ $("error").style.display="block";
+}
+
+function addMeal() {
+ $("error").style.display="none";
+
+ const name=$("mealName").value.trim();
+ const base=Number($("basePeople").value);
+
+ if(!name) {
+  showError("Lütfen yemek adını girin.");
+  return;
+ }
+
+ if(!Number.isInteger(base)||base<1) {
+  showError("Tarif kişi sayısı en az 1 olmalıdır.");
+  return;
+ }
+
+ const rows=[...document.querySelectorAll(".ingredient-row")];
+
+ if(!rows.length) {
+  showError("En az bir malzeme eklemelisiniz.");
+  return;
+ }
+
+ const ingredients=[];
+
+ for(const row of rows) {
+  const ingredientName=row.querySelector(".ing-name").value.trim();
+  const amount=Number(row.querySelector(".ing-amount").value);
+  const unit=row.querySelector(".ing-unit").value;
+
+  if(!ingredientName||!Number.isFinite(amount)||amount<=0) {
+   showError("Malzeme adı ve geçerli miktar giriniz.");
+   return;
+  }
+
+  ingredients.push({
+   name:ingredientName,
+   amount:amount,
+   unit:unit
+  });
+ }
+
+ recipes.push({
+  id:nextId++,
+  name:name,
+  base:base,
+  ingredients:ingredients
+ });
+
+ $("mealName").value="";
+ $("basePeople").value=10;
+ $("ingredientEditor").innerHTML="";
+
+ addIngredientRow();
+ renderMeals();
+}
+
+$("people").addEventListener("input",()=>{
+ const value=Number($("people").value);
+
+ if(Number.isInteger(value)&&value>=1&&value<=100000) {
+  renderMeals();
+ } else {
+  $("mealGrid").innerHTML=
+   '<div class="empty">1 ile 100000 arasında geçerli kişi sayısı girin.</div>';
+
+  $("shoppingList").innerHTML=
+   '<div class="empty">Geçerli kişi sayısı bekleniyor.</div>';
+ }
+});
+
+$("addIngredient").addEventListener("click",addIngredientRow);
+$("saveMeal").addEventListener("click",addMeal);
+
+addIngredientRow();
+renderMeals();
+
+</script>
+
+</body>
+</html>

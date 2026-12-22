@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toplu Yemek Malzeme ve Maliyet Hesaplama</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #fbfaf7;
+      --text: #1f2924;
+      --muted: #5c6b63;
+      --primary: #2d6a4f;
+      --primary-hover: #23543e;
+      --primary-soft: #e8f3ed;
+      --accent: #c86d2d;
+      --accent-soft: #fdf2e9;
+      --border: #e3dfd5;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(31, 41, 36, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #24553f 0%, #3a7d5c 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    header.hero p {
+      margin: 0;
+      max-width: 760px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.98rem;
+    }
+
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: end;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cfd6d1;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.14);
+    }
+
+    .guest-input-wrap {
+      flex: 1 1 180px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #efeCE4;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    .presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .preset-chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #c6dfd2;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: #d8ebe1;
+    }
+
+    .actions-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .error-msg {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-card .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .summary-card .value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .recipe-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+
+    .recipe-card.inactive {
+      opacity: 0.72;
+      background: var(--surface-soft);
+    }
+
+    .recipe-card.selected {
+      border-color: var(--primary);
+    }
+
+    .recipe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .recipe-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .recipe-toggle input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .recipe-title {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .recipe-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-base {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .recipe-guest-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .recipe-guest-box label {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .recipe-guest-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .recipe-guest-controls input {
+      width: 96px;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .factor-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .ingredients-table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #ece8df;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--surface-soft);
+    }
+
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-input {
+      width: 82px;
+      padding: 5px 7px;
+      border: 1px solid #cfd6d1;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      text-align: right;
+    }
+
+    .recipe-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .shopping-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .shopping-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .shopping-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0 0 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+    }
+
+    .formula-note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .control-panel {
+        grid-template-columns: 1fr;
+      }
+      .actions-right {
+        justify-content: flex-start;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .recipes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+      .recipe-top {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .control-panel,
+      .presets,
+      .actions-right,
+      .recipe-guest-controls button,
+      .price-col {
+        display: none !important;
+      }
+      .recipe-card,
+      .summary-card,
+      .shopping-section,
+      header.hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">Organizasyon &amp; Mutfak Planlayıcı</div>
+      <h1>Toplu Yemek Malzeme ve Maliyet Hesaplama</h1>
+      <p>
+        Cemiyet, düğün, davet ve okul etkinlikleri için tarifleri seçin, kişi sayısını girin ve gerekli
+        malzeme miktarlarını otomatik olarak hesaplayın. Her tarif kendi içinde bağımsız çalışır.
+      </p>
+    </header>
+
+    <section class="control-panel" aria-label="Genel kişi sayısı kontrolü">
+      <div class="field-group">
+        <label for="globalGuestInput">Genel Kişi Sayısı (Seçili Tariflere Uygulanır)</label>
+        <div class="input-row">
+          <div class="guest-input-wrap">
+            <input
+              type="number"
+              id="globalGuestInput"
+              min="1"
+              step="1"
+              value="50"
+              aria-label="Genel kişi sayısı"
+            />
+          </div>
+          <button type="button" class="btn btn-primary" id="applyGlobalBtn">
+            Hesapla / Güncelle
+          </button>
+        </div>
+        <div class="presets" aria-label="Hızlı kişi sayısı seçenekleri">
+          <button type="button" class="preset-chip" data-preset="10">10 Kişi</button>
+          <button type="button" class="preset-chip" data-preset="25">25 Kişi</button>
+          <button type="button" class="preset-chip" data-preset="50">50 Kişi</button>
+          <button type="button" class="preset-chip" data-preset="100">100 Kişi</button>
+          <button type="button" class="preset-chip" data-preset="250">250 Kişi</button>
+        </div>
+        <div id="globalError" class="error-msg" role="alert"></div>
+      </div>
+
+      <div class="actions-right">
+        <button type="button" class="btn btn-secondary" id="selectAllBtn">Tümünü Seç</button>
+        <button type="button" class="btn btn-secondary" id="clearPricesBtn">Fiyatları Temizle</button>
+        <button type="button" class="btn btn-secondary" id="printBtn">Yazdır / PDF</button>
+      </div>
+    </section>
+
+    <section class="summary-strip" aria-label="Özet bilgiler">
+      <div class="summary-card">
+        <div class="label">Seçili Yemek Sayısı</div>
+        <div class="value" id="selectedCountValue">0 / 5</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">En Yüksek Kişi Sayısı</div>
+        <div class="value" id="maxGuestValue">0 kişi</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Toplam Malzeme Kalemi</div>
+        <div class="value" id="totalIngredientsValue">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">Tahmini Toplam Maliyet</div>
+        <div class="value" id="totalCostValue">0,00 ₺</div>
+      </div>
+    </section>
+
+    <main>
+      <section class="recipes-grid" id="recipesGrid" aria-label="Yemek tarifleri"></section>
+
+      <section class="shopping-section" aria-label="Birleşik alışveriş listesi">
+        <div class="shopping-header">
+          <h2>Birleşik Alışveriş Listesi (Seçili Yemekler)</h2>
+          <span class="factor-pill" id="shoppingStatusBadge">Aynı birimdeki malzemeler birleştirilir</span>
+        </div>
+        <p class="hint">
+          İsteğe bağlı olarak her malzemenin hesaplanan birimine göre birim fiyat (₺) girebilir, toplam
+          maliyeti anlık görebilirsiniz. Fiyat girilmeyen satırlar maliyete 0 ₺ olarak yansır.
+        </p>
+        <div class="ingredients-table-wrap" id="shoppingListContainer"></div>
+        <p class="formula-note">
+          Formül: <strong>Yeni miktar = Başlangıç miktarı × (Yeni kişi sayısı / Başlangıç kişi sayısı)</strong>.
+          Gram/mililitre değerleri 1000 ve üzeri olduğunda okunabilirlik için kg/lt birimine çevrilir.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // En az 5 farklı yemek tarifi; her biri kendi başlangıç kişi sayısına ve malzemelerine sahiptir.
+    const RECIPES = [
+      {
+        id: "mercimek-corbasi",
+        name: "Mercimek Çorbası",
+        description: "Klasik kırmızı mercimek çorbası",
+        baseServings: 4,
+        selected: true,
+        guests: 50,
+        ingredients: [
+          { id: "kirmizi-mercimek", name: "Kırmızı mercimek", amount: 250, unit: "g" },
+          { id: "sogan", name: "Kuru soğan", amount: 1, unit: "adet" },
+          { id: "havuc", name: "Havuç", amount: 1, unit: "adet" },
+          { id: "patates", name: "Patates", amount: 0.5, unit: "adet" },
+          { id: "sivi-yag", name: "Sıvı yağ", amount: 3, unit: "yemek kaşığı" },
+          { id: "salca", name: "Domates salçası", amount: 1, unit: "yemek kaşığı" },
+          { id: "su", name: "Su", amount: 1000, unit: "ml" },
+          { id: "tuz", name: "Tuz", amount: 10, unit: "g" }
+        ]
+      },
+      {
+        id: "pirinc-pilavi",
+        name: "Pirinç Pilavı",
+        description: "Tereyağlı tane tane pirinç pilavı",
+        baseServings: 4,
+        selected: true,
+        guests: 50,
+        ingredients: [
+          { id: "baldo-pirinc", name: "Baldo pirinç", amount: 400, unit: "g" },
+          { id: "tereyagi", name: "Tereyağı", amount: 60, unit: "g" },
+          { id: "sivi-yag", name: "Sıvı yağ", amount: 2, unit: "yemek kaşığı" },
+          { id: "sehriye", name: "Arpa şehriye", amount: 40, unit: "g" },
+          { id: "su", name: "Su", amount: 600, unit: "ml" },
+          { id: "tuz", name: "Tuz", amount: 8, unit: "g" }
+        ]
+      },
+      {
+        id: "etli-nohut",
+        name: "Etli Nohut",
+        description: "Dana kuşbaşılı geleneksel nohut yemeği",
+        baseServings: 6,
+        selected: true,
+        guests: 50,
+        ingredients: [
+          { id: "nohut", name: "Kuru nohut", amount: 450, unit: "g" },
+          { id: "dana-kusbasi", name: "Dana kuşbaşı et", amount: 500, unit: "g" },
+          { id: "sogan", name: "Kuru soğan", amount: 2, unit: "adet" },
+          { id: "salca", name: "Salça (domates/biber)", amount: 2, unit: "yemek kaşığı" },
+          { id: "sivi-yag", name: "Sıvı yağ", amount: 4, unit: "yemek kaşığı" },
+          { id: "su", name: "Su", amount: 1200, unit: "ml" },
+          { id: "tuz", name: "Tuz", amount: 12, unit: "g" }
+        ]
+      },
+      {
+        id: "tavuk-sote",
+        name: "Tavuk Sote",
+        description: "Biberli ve domatesli sebzeli tavuk sote",
+        baseServings: 4,
+        selected: true,
+        guests: 50,
+        ingredients: [
+          { id: "tavuk-gogus", name: "Tavuk göğsü / kalça", amount: 600, unit: "g" },
+          { id: "yesil-biber", name: "Yeşil sivri biber", amount: 4, unit: "adet" },
+          { id: "kirmizi-biber", name: "Kapya biber", amount: 2, unit: "adet" },
+          { id: "domates", name: "Domates", amount: 3, unit: "adet" },
+          { id: "sarimsak", name: "Sarımsak", amount: 2, unit: "adet" },
+          { id: "sivi-yag", name: "Sıvı yağ", amount: 4, unit: "yemek kaşığı" },
+          { id: "tuz", name: "Tuz", amount: 8, unit: "g" }
+        ]
+      },
+      {
+        id: "mevsim-salatasi",
+        name: "Mevsim Salatası",
+        description: "Ferah zeytinyağlı ve limonlu salata",
+        baseServings: 4,
+        selected: true,
+        guests: 50,
+        ingredients: [
+          { id: "marul", name: "Marul / kıvırcık", amount: 1, unit: "adet" },
+          { id: "havuc", name: "Havuç", amount: 2, unit: "adet" },
+          { id: "mor-lahana", name: "Mor lahana", amount: 150, unit: "g" },
+          { id: "limon", name: "Limon", amount: 1, unit: "adet" },
+          { id: "zeytinyagi", name: "Zeytinyağı", amount: 4, unit: "çay bardağı" },
+          { id: "tuz", name: "Tuz", amount: 6, unit: "g" }
+        ]
+      }
+    ];
+
+    // Malzeme anahtarına göre kullanıcı tarafından girilen birim fiyatlar (₺)
+    const unitPrices = {};
+
+    const recipesGrid = document.getElementById("recipesGrid");
+    const globalGuestInput = document.getElementById("globalGuestInput");
+    const applyGlobalBtn = document.getElementById("applyGlobalBtn");
+    const globalError = document.getElementById("globalError");
+    const selectAllBtn = document.getElementById("selectAllBtn");
+    const clearPricesBtn = document.getElementById("clearPricesBtn");
+    const printBtn = document.getElementById("printBtn");
+
+    /**
+     * Kişi sayısı girdisini doğrular.
+     * Pozitif tam sayıysa değeri döndürür; geçersizse null döner.
+     */
+    function parseValidGuests(rawValue) {
+      const num = Number(rawValue);
+      if (!Number.isFinite(num) || !Number.isInteger(num) || num <= 0) {
+        return null;
+      }
+      return num;
+    }
+
+    /**
+     * Formül: Yeni miktar = Başlangıç miktarı * (Yeni kişi sayısı / Başlangıç kişi sayısı)
+     */
+    function calculateScaledAmount(baseAmount, baseServings, targetGuests) {
+      return baseAmount * (targetGuests / baseServings);
+    }
+
+    /**
+     * Mutfakta okunabilir birim ve miktar üretir.
+     */
+    function formatQuantity(amount, unit) {
+      let scaledAmount = amount;
+      let displayUnit = unit;
+
+      if (unit === "g" && amount >= 1000) {
+        scaledAmount = amount / 1000;
+        displayUnit = "kg";
+      } else if (unit === "ml" && amount >= 1000) {
+        scaledAmount = amount / 1000;
+        displayUnit = "lt";
+      }
+
+      const formattedNumber = formatReadableNumber(scaledAmount);
+      return { value: scaledAmount, text: `${formattedNumber} ${displayUnit}`, unit: displayUnit };
+    }
+
+    /**
+     * Ondalıklı sayıları gereksiz sıfırlar olmadan, mutfakta anlaşılır biçimde yazar.
+     */
+    function formatReadableNumber(num) {
+      if (num === 0) return "0";
+      if (num >= 100) {
+        return Math.round(num).toLocaleString("tr-TR");
+      }
+      const rounded = Math.round(num * 10) / 10;
+      if (Number.isInteger(rounded)) {
+        return rounded.toLocaleString("tr-TR");
+      }
+      return rounded.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function formatCurrency(amount) {
+      return `${amount.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺`;
+    }
+
+    function setGlobalError(message) {
+      if (message) {
+        globalError.textContent = message;
+        globalError.classList.add("visible");
+      } else {
+        globalError.textContent = "";
+        globalError.classList.remove("visible");
+      }
+    }
+
+    function renderRecipes() {
+      recipesGrid.innerHTML = "";
+
+      RECIPES.forEach((recipe) => {
+        const factor = recipe.guests / recipe.baseServings;
+        const card = document.createElement("article");
+        card.className = `recipe-card ${recipe.selected ? "selected" : "inactive"}`;
+        card.dataset.recipeId = recipe.id;
+
+        const rowsHtml = recipe.ingredients
+          .map((ing) => {
+            const rawScaled = calculateScaledAmount(ing.amount, recipe.baseServings, recipe.guests);
+            const formatted = formatQuantity(rawScaled, ing.unit);
+            return `
+              <tr>
+                <td>${ing.name}</td>
+                <td class="num">${formatReadableNumber(ing.amount)} ${ing.unit}</td>
+                <td class="num"><strong>${formatted.text}</strong></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="recipe-top">
+            <label class="recipe-toggle">
+              <input type="checkbox" class="recipe-checkbox" ${recipe.selected ? "checked" : ""} />
+              <div>
+                <h3 class="recipe-title">${recipe.name}</h3>
+                <div class="recipe-meta">${recipe.description}</div>
+              </div>
+            </label>
+            <span class="badge-base">Başlangıç: ${recipe.baseServings} kişilik</span>
+          </div>
+
+          <div class="recipe-guest-box">
+            <label for="guests-${recipe.id}">Bu Yemek İçin Kişi Sayısı:</label>
+            <div class="recipe-guest-controls">
+              <input
+                type="number"
+                id="guests-${recipe.id}"
+                class="recipe-guest-input"
+                min="1"
+                step="1"
+                value="${recipe.guests}"
+              />
+              <span class="factor-pill">×${formatReadableNumber(factor)}</span>
+            </div>
+          </div>
+          <div class="error-msg recipe-error" role="alert"></div>
+
+          <div class="ingredients-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Malzeme</th>
+                  <th class="num">Baz (${recipe.baseServings} kişi)</th>
+                  <th class="num">Hesaplanan</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div class="recipe-footer">
+            <span><strong>Durum:</strong> ${recipe.selected ? "Listeye dahil" : "Hariç tutuldu"}</span>
+            <span><strong>Kişi:</strong> ${recipe.guests} kişi</span>
+          </div>
+        `;
+
+        const checkbox = card.querySelector(".recipe-checkbox");
+        const guestInput = card.querySelector(".recipe-guest-input");
+        const recipeError = card.querySelector(".recipe-error");
+
+        checkbox.addEventListener("change", () => {
+          recipe.selected = checkbox.checked;
+          updateAll();
+        });
+
+        const handleRecipeGuestChange = () => {
+          const parsed = parseValidGuests(guestInput.value);
+          if (parsed === null) {
+            recipeError.textContent = "Lütfen 1 veya daha büyük bir tam sayı girin.";
+            recipeError.classList.add("visible");
+            return;
+          }
+          recipeError.textContent = "";
+          recipeError.classList.remove("visible");
+          recipe.guests = parsed;
+          updateAll();
+        };
+
+        guestInput.addEventListener("change", handleRecipeGuestChange);
+        guestInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            handleRecipeGuestChange();
+          }
+        });
+
+        recipesGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * Seçili tariflerin malzemelerini birim bazında birleştirir ve maliyetleri hesaplar.
+     */
+    function renderShoppingListAndSummary() {
+      const selectedRecipes = RECIPES.filter((r) => r.selected);
+      const aggregated = new Map();
+
+      selectedRecipes.forEach((recipe) => {
+        recipe.ingredients.forEach((ing) => {
+          const scaled = calculateScaledAmount(ing.amount, recipe.baseServings, recipe.guests);
+          const normalized = normalizeForAggregation(scaled, ing.unit);
+          const key = `${ing.id}__${normalized.unit}`;
+
+          if (!aggregated.has(key)) {
+            aggregated.set(key, {
+              key,
+              name: ing.name,
+              amount: normalized.amount,
+              unit: normalized.unit
+            });
+          } else {
+            aggregated.get(key).amount += normalized.amount;
+          }
+        });
+      });
+
+      const container = document.getElementById("shoppingListContainer");
+      let totalCost = 0;
+
+      if (aggregated.size === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            Henüz seçili yemek yok. Hesaplama yapmak için en az bir yemeği işaretleyin.
+          </div>
+        `;
+      } else {
+        const rows = Array.from(aggregated.values())
+          .sort((a, b) => a.name.localeCompare(b.name, "tr"))
+          .map((item) => {
+            const display = formatQuantity(item.amount, item.unit);
+            const price = unitPrices[item.key] || 0;
+            const lineCost = display.value * price;
+            totalCost += lineCost;
+
+            return `
+              <tr>
+                <td><strong>${item.name}</strong></td>
+                <td class="num">${display.text}</td>
+                <td class="num price-col">
+                  <input
+                    type="number"
+                    class="price-input"
+                    min="0"
+                    step="0.5"
+                    placeholder="0,00"
+                    value="${unitPrices[item.key] ?? ""}"
+                    data-price-key="${item.key}"
+                    aria-label="${item.name} birim fiyatı"
+                  />
+                  <span style="font-size:0.8rem;color:var(--muted);"> / ${display.unit}</span>
+                </td>
+                <td class="num price-col"><strong>${formatCurrency(lineCost)}</strong></td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        container.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Malzeme</th>
+                <th class="num">Toplam Miktar</th>
+                <th class="num price-col">Birim Fiyat (₺)</th>
+                <th class="num price-col">Tahmini Tutar</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+
+        container.querySelectorAll(".price-input").forEach((input) => {
+          input.addEventListener("input", () => {
+            const key = input.dataset.priceKey;
+            const val = parseFloat(input.value);
+            if (!Number.isFinite(val) || val < 0) {
+              delete unitPrices[key];
+            } else {
+              unitPrices[key] = val;
+            }
+            renderShoppingListAndSummary();
+          });
+        });
+      }
+
+      const maxGuests = selectedRecipes.length
+        ? Math.max(...selectedRecipes.map((r) => r.guests))
+        : 0;
+
+      document.getElementById("selectedCountValue").textContent =
+        `${selectedRecipes.length} / ${RECIPES.length}`;
+      document.getElementById("maxGuestValue").textContent = `${maxGuests} kişi`;
+      document.getElementById("totalIngredientsValue").textContent = `${aggregated.size}`;
+      document.getElementById("totalCostValue").textContent = formatCurrency(totalCost);
+    }
+
+    /**
+     * Aynı malzemenin g/kg veya ml/lt birimlerini toplamak için temel birime çevirir.
+     */
+    function normalizeForAggregation(amount, unit) {
+      if (unit === "kg") return { amount: amount * 1000, unit: "g" };
+      if (unit === "lt") return { amount: amount * 1000, unit: "ml" };
+      return { amount, unit };
+    }
+
+    function updateAll() {
+      renderRecipes();
+      renderShoppingListAndSummary();
+    }
+
+    function applyGlobalGuests(rawValue) {
+      const parsed = parseValidGuests(rawValue);
+      if (parsed === null) {
+        setGlobalError("Geçersiz kişi sayısı! Lütfen 1 veya daha büyük bir tam sayı girin.");
+        return;
+      }
+      setGlobalError("");
+      globalGuestInput.value = String(parsed);
+
+      RECIPES.forEach((recipe) => {
+        if (recipe.selected) {
+          recipe.guests = parsed;
+        }
+      });
+
+      updateAll();
+    }
+
+    applyGlobalBtn.addEventListener("click", () => {
+      applyGlobalGuests(globalGuestInput.value);
+    });
+
+    globalGuestInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        applyGlobalGuests(globalGuestInput.value);
+      }
+    });
+
+    document.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const preset = chip.dataset.preset;
+        globalGuestInput.value = preset;
+        applyGlobalGuests(preset);
+      });
+    });
+
+    selectAllBtn.addEventListener("click", () => {
+      const allSelected = RECIPES.every((r) => r.selected);
+      RECIPES.forEach((r) => {
+        r.selected = !allSelected;
+      });
+      selectAllBtn.textContent = !allSelected ? "Seçimi Kaldır" : "Tümünü Seç";
+      updateAll();
+    });
+
+    clearPricesBtn.addEventListener("click", () => {
+      Object.keys(unitPrices).forEach((k) => delete unitPrices[k]);
+      renderShoppingListAndSummary();
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    // İlk yükleme
+    updateAll();
+  </script>
+</body>
+</html>

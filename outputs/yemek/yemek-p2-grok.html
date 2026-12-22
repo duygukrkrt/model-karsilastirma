@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toplu Yemek Hesaplayıcı – Türk Mutfağı</title>
+  <style>
+    :root {
+      --krem: #f8f1e3;
+      --toprak: #d4a574;
+      --kahve: #5c3d2e;
+      --turuncu: #e07a3d;
+      --acik-turuncu: #f4a261;
+      --yesil: #6b8e4e;
+      --beyaz: #fffaf3;
+      --gri: #8a7a6b;
+      --golge: rgba(92, 61, 46, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, var(--krem) 0%, #f0e6d4 100%);
+      color: var(--kahve);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 1.75rem 1rem 1.25rem;
+      background: linear-gradient(135deg, var(--kahve), #7a4f3a);
+      color: var(--krem);
+      border-radius: 0 0 1.5rem 1.5rem;
+      box-shadow: 0 6px 20px var(--golge);
+      margin-bottom: 1.75rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin-top: 0.4rem;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .kisi-bolumu {
+      background: var(--beyaz);
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 14px var(--golge);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      border: 1px solid rgba(212, 165, 116, 0.35);
+    }
+
+    .kisi-bolumu label {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .kisi-bolumu input {
+      width: 110px;
+      padding: 0.6rem 0.8rem;
+      border: 2px solid var(--toprak);
+      border-radius: 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+      background: var(--krem);
+      color: var(--kahve);
+    }
+
+    .kisi-bolumu input:focus {
+      outline: none;
+      border-color: var(--turuncu);
+      box-shadow: 0 0 0 3px rgba(224, 122, 61, 0.25);
+    }
+
+    .kisi-bolumu .bilgi {
+      color: var(--gri);
+      font-size: 0.9rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    .bolum-baslik {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .bolum-baslik h2 {
+      font-size: 1.35rem;
+      color: var(--kahve);
+      position: relative;
+      padding-left: 0.85rem;
+    }
+
+    .bolum-baslik h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      width: 4px;
+      background: var(--turuncu);
+      border-radius: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border: none;
+      border-radius: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--turuncu);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #c96a2e;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--toprak);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #c08f5c;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--toprak);
+      color: var(--kahve);
+    }
+
+    .btn-outline:hover {
+      background: var(--toprak);
+      color: white;
+    }
+
+    .btn-danger {
+      background: #c45c4a;
+      color: white;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger:hover {
+      background: #a84838;
+    }
+
+    .btn-print {
+      background: var(--yesil);
+      color: white;
+    }
+
+    .btn-print:hover {
+      background: #5a7a40;
+    }
+
+    .yemek-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .yemek-kart {
+      background: var(--beyaz);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 14px var(--golge);
+      border: 1px solid rgba(212, 165, 116, 0.3);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .yemek-kart:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px var(--golge);
+    }
+
+    .yemek-kart-header {
+      background: linear-gradient(135deg, var(--toprak), #c9925a);
+      color: white;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .yemek-kart-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .yemek-kart-header .kisi-etiket {
+      font-size: 0.8rem;
+      background: rgba(255,255,255,0.25);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .yemek-kart-body {
+      padding: 1rem 1.1rem 1.2rem;
+      flex: 1;
+    }
+
+    .malzeme-listesi {
+      list-style: none;
+    }
+
+    .malzeme-listesi li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(212, 165, 116, 0.4);
+      font-size: 0.92rem;
+    }
+
+    .malzeme-listesi li:last-child {
+      border-bottom: none;
+    }
+
+    .malzeme-miktar {
+      font-weight: 600;
+      color: var(--turuncu);
+      white-space: nowrap;
+    }
+
+    .yemek-kart-footer {
+      padding: 0.6rem 1.1rem 0.9rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(92, 61, 46, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .modal-overlay.aktif {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--beyaz);
+      border-radius: 1.1rem;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+      transform: translateY(20px);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-overlay.aktif .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--kahve), #7a4f3a);
+      color: var(--krem);
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+    }
+
+    .modal-kapat {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .modal-kapat:hover {
+      opacity: 1;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+    }
+
+    .form-grup {
+      margin-bottom: 1rem;
+    }
+
+    .form-grup label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+    }
+
+    .form-grup input,
+    .form-grup select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 2px solid var(--toprak);
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+      background: var(--krem);
+      color: var(--kahve);
+    }
+
+    .form-grup input:focus,
+    .form-grup select:focus {
+      outline: none;
+      border-color: var(--turuncu);
+    }
+
+    .malzeme-satir {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr 1fr auto;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      align-items: end;
+    }
+
+    .malzeme-satir input,
+    .malzeme-satir select {
+      padding: 0.45rem 0.55rem;
+      font-size: 0.88rem;
+    }
+
+    .malzeme-ekle-btn {
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.8rem;
+    }
+
+    .modal-footer {
+      padding: 0.9rem 1.25rem 1.25rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* Alışveriş Listesi */
+    .alisveris-kutu {
+      background: var(--beyaz);
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 4px 14px var(--golge);
+      border: 1px solid rgba(212, 165, 116, 0.35);
+    }
+
+    .alisveris-kutu.empty {
+      text-align: center;
+      color: var(--gri);
+      padding: 2rem;
+    }
+
+    .alisveris-tablo {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+    }
+
+    .alisveris-tablo th {
+      text-align: left;
+      padding: 0.6rem 0.5rem;
+      border-bottom: 2px solid var(--toprak);
+      font-size: 0.9rem;
+      color: var(--kahve);
+    }
+
+    .alisveris-tablo td {
+      padding: 0.55rem 0.5rem;
+      border-bottom: 1px solid rgba(212, 165, 116, 0.35);
+      font-size: 0.95rem;
+    }
+
+    .alisveris-tablo tr:last-child td {
+      border-bottom: none;
+    }
+
+    .alisveris-tablo .miktar {
+      font-weight: 700;
+      color: var(--turuncu);
+      white-space: nowrap;
+    }
+
+    .uyari {
+      background: #fff3e6;
+      border: 1px solid var(--acik-turuncu);
+      color: #8a4b1a;
+      padding: 0.75rem 1rem;
+      border-radius: 0.6rem;
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .uyari.goster {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      color: var(--gri);
+      font-size: 0.85rem;
+    }
+
+    /* Yazdırma */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #alisveris-yazdir, #alisveris-yazdir * {
+        visibility: visible;
+      }
+      #alisveris-yazdir {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+      .btn, header, .kisi-bolumu, .bolum-baslik, .yemek-grid, footer, .modal-overlay {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .malzeme-satir {
+        grid-template-columns: 1fr 1fr;
+      }
+      .malzeme-satir .sil-malzeme {
+        grid-column: span 2;
+      }
+      .kisi-bolumu {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍲 Toplu Yemek Hesaplayıcı</h1>
+    <p>Geleneksel Türk mutfağından ilham alan, cemiyet & davet yemek miktarı hesaplama aracı</p>
+  </header>
+
+  <div class="container">
+    <div class="kisi-bolumu">
+      <label for="kisiSayisi">Kaç kişilik yemek hazırlanacak?</label>
+      <input type="number" id="kisiSayisi" min="1" max="5000" value="50" />
+      <span class="bilgi">Kişi sayısı değiştikçe tüm miktarlar otomatik güncellenir.</span>
+    </div>
+
+    <div id="uyariKutu" class="uyari"></div>
+
+    <!-- Yemekler -->
+    <section>
+      <div class="bolum-baslik">
+        <h2>Seçilen Yemekler</h2>
+        <button class="btn btn-primary" id="yemekEkleBtn">+ Yeni Yemek Ekle</button>
+      </div>
+      <div class="yemek-grid" id="yemekListesi"></div>
+    </section>
+
+    <!-- Alışveriş Listesi -->
+    <section>
+      <div class="bolum-baslik">
+        <h2>Alışveriş Listesi</h2>
+        <button class="btn btn-print" id="yazdirBtn">🖨 Yazdır</button>
+      </div>
+      <div class="alisveris-kutu" id="alisverisKutu">
+        <p class="empty-msg">Henüz yemek seçilmedi. Yukarıdan yemek ekleyin veya örnek yemekleri kullanın.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Geleneksel Türk mutfağı • Cemiyet, düğün ve davet organizasyonları için
+  </footer>
+
+  <!-- Yemek Ekleme Modalı -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Yeni Yemek Ekle</h3>
+        <button class="modal-kapat" id="modalKapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grup">
+          <label for="yeniYemekAdi">Yemek Adı</label>
+          <input type="text" id="yeniYemekAdi" placeholder="Örn: Etli Nohut" />
+        </div>
+        <div class="form-grup">
+          <label for="yeniYemekKisi">Bu tarif kaç kişilik?</label>
+          <input type="number" id="yeniYemekKisi" min="1" value="6" />
+        </div>
+        <div class="form-grup">
+          <label>Malzemeler</label>
+          <div id="malzemeSatirlari"></div>
+          <button type="button" class="btn btn-outline malzeme-ekle-btn" id="malzemeEkleSatir">+ Malzeme Satırı Ekle</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="modalIptal">İptal</button>
+        <button class="btn btn-primary" id="modalKaydet">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============ VERİ ============
+    const BIRIMLER = [
+      'g', 'kg', 'ml', 'lt', 'adet', 'su bardağı', 'yemek kaşığı',
+      'çay kaşığı', 'tutam', 'dilim', 'paket'
+    ];
+
+    // Örnek yemekler (tarif kişi sayısı + malzemeler)
+    let yemekler = [
+      {
+        id: 1,
+        ad: 'Mercimek Çorbası',
+        kisi: 6,
+        malzemeler: [
+          { ad: 'kırmızı mercimek', miktar: 250, birim: 'g' },
+          { ad: 'soğan', miktar: 1, birim: 'adet' },
+          { ad: 'havuç', miktar: 1, birim: 'adet' },
+          { ad: 'patates', miktar: 1, birim: 'adet' },
+          { ad: 'un', miktar: 1, birim: 'yemek kaşığı' },
+          { ad: 'tereyağı', miktar: 2, birim: 'yemek kaşığı' },
+          { ad: 'salça', miktar: 1, birim: 'yemek kaşığı' },
+          { ad: 'tuz', miktar: 1, birim: 'çay kaşığı' },
+          { ad: 'kimyon', miktar: 0.5, birim: 'çay kaşığı' },
+          { ad: 'su', miktar: 1.5, birim: 'lt' }
+        ]
+      },
+      {
+        id: 2,
+        ad: 'Etli Kuru Fasulye',
+        kisi: 8,
+        malzemeler: [
+          { ad: 'kuru fasulye', miktar: 500, birim: 'g' },
+          { ad: 'kuşbaşı dana eti', miktar: 400, birim: 'g' },
+          { ad: 'soğan', miktar: 2, birim: 'adet' },
+          { ad: 'salça', miktar: 2, birim: 'yemek kaşığı' },
+          { ad: 'sıvı yağ', miktar: 4, birim: 'yemek kaşığı' },
+          { ad: 'tuz', miktar: 1.5, birim: 'çay kaşığı' },
+          { ad: 'karabiber', miktar: 0.5, birim: 'çay kaşığı' },
+          { ad: 'su', miktar: 1.2, birim: 'lt' }
+        ]
+      },
+      {
+        id: 3,
+        ad: 'Bulgur Pilavı',
+        kisi: 6,
+        malzemeler: [
+          { ad: 'pilavlık bulgur', miktar: 400, birim: 'g' },
+          { ad: 'soğan', miktar: 1, birim: 'adet' },
+          { ad: 'salça', miktar: 1, birim: 'yemek kaşığı' },
+          { ad: 'tereyağı', miktar: 3, birim: 'yemek kaşığı' },
+          { ad: 'su', miktar: 800, birim: 'ml' },
+          { ad: 'tuz', miktar: 1, birim: 'çay kaşığı' }
+        ]
+      },
+      {
+        id: 4,
+        ad: 'İçli Köfte',
+        kisi: 8,
+        malzemeler: [
+          { ad: 'yağsız kıyma', miktar: 500, birim: 'g' },
+          { ad: 'ince bulgur', miktar: 400, birim: 'g' },
+          { ad: 'soğan', miktar: 3, birim: 'adet' },
+          { ad: 'ceviz içi', miktar: 100, birim: 'g' },
+          { ad: 'un', miktar: 2, birim: 'yemek kaşığı' },
+          { ad: 'tuz', miktar: 1.5, birim: 'çay kaşığı' },
+          { ad: 'karabiber', miktar: 1, birim: 'çay kaşığı' },
+          { ad: 'kimyon', miktar: 1, birim: 'çay kaşığı' },
+          { ad: 'pul biber', miktar: 1, birim: 'çay kaşığı' },
+          { ad: 'sıvı yağ', miktar: 3, birim: 'yemek kaşığı' }
+        ]
+      },
+      {
+        id: 5,
+        ad: 'Cacık',
+        kisi: 6,
+        malzemeler: [
+          { ad: 'yoğurt', miktar: 1, birim: 'kg' },
+          { ad: 'salatalık', miktar: 3, birim: 'adet' },
+          { ad: 'sarımsak', miktar: 2, birim: 'adet' },
+          { ad: 'tuz', miktar: 1, birim: 'çay kaşığı' },
+          { ad: 'nane (kuru)', miktar: 1, birim: 'çay kaşığı' },
+          { ad: 'zeytinyağı', miktar: 2, birim: 'yemek kaşığı' },
+          { ad: 'su', miktar: 150, birim: 'ml' }
+        ]
+      }
+    ];
+
+    let sonrakiId = 6;
+
+    // ============ YARDIMCI FONKSİYONLAR ============
+    function gosterUyari(mesaj) {
+      const kutu = document.getElementById('uyariKutu');
+      kutu.textContent = mesaj;
+      kutu.classList.add('goster');
+      setTimeout(() => kutu.classList.remove('goster'), 4000);
+    }
+
+    function olcekliMiktar(miktar, tarifKisi, hedefKisi) {
+      if (!tarifKisi || tarifKisi <= 0) return miktar;
+      return (miktar / tarifKisi) * hedefKisi;
+    }
+
+    function formatMiktar(sayi) {
+      if (Number.isInteger(sayi)) return sayi.toString();
+      // 1-2 ondalık basamak, gereksiz sıfırları temizle
+      return parseFloat(sayi.toFixed(2)).toString();
+    }
+
+    // Aynı birimleri birleştirmek için basit dönüşüm haritası (g ↔ kg, ml ↔ lt)
+    function normalleştir(miktar, birim) {
+      const b = birim.toLowerCase().trim();
+      if (b === 'kg') return { miktar: miktar * 1000, birim: 'g' };
+      if (b === 'lt' || b === 'l') return { miktar: miktar * 1000, birim: 'ml' };
+      return { miktar, birim: b };
+    }
+
+    function denormalleştir(miktar, birim) {
+      if (birim === 'g' && miktar >= 1000) {
+        return { miktar: miktar / 1000, birim: 'kg' };
+      }
+      if (birim === 'ml' && miktar >= 1000) {
+        return { miktar: miktar / 1000, birim: 'lt' };
+      }
+      return { miktar, birim };
+    }
+
+    // ============ RENDER ============
+    function yemekleriCiz() {
+      const hedefKisi = parseInt(document.getElementById('kisiSayisi').value) || 0;
+      const liste = document.getElementById('yemekListesi');
+      liste.innerHTML = '';
+
+      if (yemekler.length === 0) {
+        liste.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--gri);padding:2rem;">Henüz yemek yok. “Yeni Yemek Ekle” butonunu kullanın.</p>';
+        alisverisListesiniCiz();
+        return;
+      }
+
+      yemekler.forEach(yemek => {
+        const kart = document.createElement('div');
+        kart.className = 'yemek-kart';
+        kart.innerHTML = `
+          <div class="yemek-kart-header">
+            <h3>${yemek.ad}</h3>
+            <span class="kisi-etiket">${yemek.kisi} kişilik tarif</span>
+          </div>
+          <div class="yemek-kart-body">
+            <ul class="malzeme-listesi">
+              ${yemek.malzemeler.map(m => {
+                const olcekli = olcekliMiktar(m.miktar, yemek.kisi, hedefKisi);
+                return `<li>
+                  <span>${m.ad}</span>
+                  <span class="malzeme-miktar">${formatMiktar(olcekli)} ${m.birim}</span>
+                </li>`;
+              }).join('')}
+            </ul>
+          </div>
+          <div class="yemek-kart-footer">
+            <button class="btn btn-danger" data-id="${yemek.id}">Kaldır</button>
+          </div>
+        `;
+        liste.appendChild(kart);
+      });
+
+      // Kaldır butonları
+      liste.querySelectorAll('.btn-danger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.dataset.id);
+          yemekler = yemekler.filter(y => y.id !== id);
+          yemekleriCiz();
+        });
+      });
+
+      alisverisListesiniCiz();
+    }
+
+    function alisverisListesiniCiz() {
+      const hedefKisi = parseInt(document.getElementById('kisiSayisi').value) || 0;
+      const kutu = document.getElementById('alisverisKutu');
+
+      if (yemekler.length === 0 || hedefKisi < 1) {
+        kutu.innerHTML = '<p class="empty-msg">Henüz yemek seçilmedi veya kişi sayısı geçersiz.</p>';
+        return;
+      }
+
+      // Birleştirilmiş harita: anahtar = "malzemeAdı|birim"
+      const toplam = new Map();
+
+      yemekler.forEach(yemek => {
+        yemek.malzemeler.forEach(m => {
+          const olcekli = olcekliMiktar(m.miktar, yemek.kisi, hedefKisi);
+          const norm = normalleştir(olcekli, m.birim);
+          const anahtar = `${m.ad.toLowerCase().trim()}|${norm.birim}`;
+
+          if (toplam.has(anahtar)) {
+            const mevcut = toplam.get(anahtar);
+            mevcut.miktar += norm.miktar;
+          } else {
+            toplam.set(anahtar, {
+              ad: m.ad.trim(),
+              miktar: norm.miktar,
+              birim: norm.birim
+            });
+          }
+        });
+      });
+
+      // Sırala ve denormalleştir
+      const satirlar = Array.from(toplam.values())
+        .map(item => {
+          const denorm = denormalleştir(item.miktar, item.birim);
+          return { ...item, miktar: denorm.miktar, birim: denorm.birim };
+        })
+        .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+
+      kutu.innerHTML = `
+        <div id="alisveris-yazdir">
+          <p style="margin-bottom:0.5rem;font-size:0.9rem;color:var(--gri);">
+            <strong>${hedefKisi} kişi</strong> için toplam malzeme listesi
+          </p>
+          <table class="alisveris-tablo">
+            <thead>
+              <tr>
+                <th>Malzeme</th>
+                <th>Miktar</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${satirlar.map(s => `
+                <tr>
+                  <td>${s.ad}</td>
+                  <td class="miktar">${formatMiktar(s.miktar)} ${s.birim}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // ============ MODAL ============
+    function malzemeSatiriEkle(ad = '', miktar = '', birim = 'g') {
+      const container = document.getElementById('malzemeSatirlari');
+      const satir = document.createElement('div');
+      satir.className = 'malzeme-satir';
+      satir.innerHTML = `
+        <input type="text" placeholder="Malzeme adı" value="${ad}" class="malzeme-ad" />
+        <input type="number" placeholder="Miktar" min="0" step="any" value="${miktar}" class="malzeme-miktar-input" />
+        <select class="malzeme-birim">
+          ${BIRIMLER.map(b => `<option value="${b}" ${b === birim ? 'selected' : ''}>${b}</option>`).join('')}
+        </select>
+        <button type="button" class="btn btn-danger sil-malzeme">Sil</button>
+      `;
+      container.appendChild(satir);
+
+      satir.querySelector('.sil-malzeme').addEventListener('click', () => {
+        if (container.children.length > 1) {
+          satir.remove();
+        } else {
+          gosterUyari('En az bir malzeme satırı bulunmalıdır.');
+        }
+      });
+    }
+
+    function modalAc() {
+      document.getElementById('yeniYemekAdi').value = '';
+      document.getElementById('yeniYemekKisi').value = 6;
+      document.getElementById('malzemeSatirlari').innerHTML = '';
+      malzemeSatiriEkle();
+      malzemeSatiriEkle();
+      document.getElementById('modalOverlay').classList.add('aktif');
+    }
+
+    function modalKapat() {
+      document.getElementById('modalOverlay').classList.remove('aktif');
+    }
+
+    function yemekKaydet() {
+      const ad = document.getElementById('yeniYemekAdi').value.trim();
+      const kisi = parseInt(document.getElementById('yeniYemekKisi').value);
+
+      if (!ad) {
+        gosterUyari('Lütfen yemek adını girin.');
+        return;
+      }
+      if (!kisi || kisi < 1) {
+        gosterUyari('Geçerli bir kişi sayısı girin (en az 1).');
+        return;
+      }
+
+      const satirlar = document.querySelectorAll('.malzeme-satir');
+      const malzemeler = [];
+
+      for (const satir of satirlar) {
+        const mAd = satir.querySelector('.malzeme-ad').value.trim();
+        const mMiktar = parseFloat(satir.querySelector('.malzeme-miktar-input').value);
+        const mBirim = satir.querySelector('.malzeme-birim').value;
+
+        if (!mAd) {
+          gosterUyari('Tüm malzeme adlarını doldurun.');
+          return;
+        }
+        if (isNaN(mMiktar) || mMiktar <= 0) {
+          gosterUyari(`"${mAd}" için geçerli bir miktar girin.`);
+          return;
+        }
+        malzemeler.push({ ad: mAd, miktar: mMiktar, birim: mBirim });
+      }
+
+      if (malzemeler.length === 0) {
+        gosterUyari('En az bir malzeme ekleyin.');
+        return;
+      }
+
+      yemekler.push({
+        id: sonrakiId++,
+        ad,
+        kisi,
+        malzemeler
+      });
+
+      modalKapat();
+      yemekleriCiz();
+    }
+
+    // ============ OLAYLAR ============
+    document.getElementById('kisiSayisi').addEventListener('input', () => {
+      const deger = parseInt(document.getElementById('kisiSayisi').value);
+      if (deger < 1) {
+        gosterUyari('Kişi sayısı en az 1 olmalıdır.');
+      }
+      yemekleriCiz();
+    });
+
+    document.getElementById('yemekEkleBtn').addEventListener('click', modalAc);
+    document.getElementById('modalKapat').addEventListener('click', modalKapat);
+    document.getElementById('modalIptal').addEventListener('click', modalKapat);
+    document.getElementById('modalKaydet').addEventListener('click', yemekKaydet);
+    document.getElementById('malzemeEkleSatir').addEventListener('click', () => malzemeSatiriEkle());
+
+    document.getElementById('yazdirBtn').addEventListener('click', () => {
+      if (yemekler.length === 0) {
+        gosterUyari('Yazdırılacak alışveriş listesi yok.');
+        return;
+      }
+      window.print();
+    });
+
+    // Overlay tıklanınca kapat
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modalOverlay')) {
+        modalKapat();
+      }
+    });
+
+    // İlk çizim
+    yemekleriCiz();
+  </script>
+</body>
+</html>

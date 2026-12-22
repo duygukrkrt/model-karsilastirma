@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toplu Yemek Malzeme Hesaplayıcı</title>
+<style>
+  :root {
+    --krem: #faf6ec;
+    --kart: #fffdf8;
+    --yesil-acik: #e6efdc;
+    --yesil: #4f6f43;
+    --yesil-koyu: #35502d;
+    --toprak: #b4623a;
+    --toprak-koyu: #8f4a29;
+    --metin: #33291f;
+    --soluk: #6f6253;
+    --cizgi: #e8ddc8;
+    --golge: 0 8px 24px rgba(90, 66, 40, .09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--krem);
+    color: var(--metin);
+    line-height: 1.5;
+  }
+  .kapsayici { width: min(1140px, 100% - 32px); margin-inline: auto; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+
+  header {
+    background: linear-gradient(135deg, var(--yesil-acik), #f4e6d3);
+    border-bottom: 1px solid var(--cizgi);
+    text-align: center;
+    padding: 44px 0 80px;
+  }
+  header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--yesil-koyu); }
+  header p { max-width: 620px; margin: 12px auto 0; color: var(--soluk); font-size: 1.05rem; }
+
+  /* Kişi sayısı paneli */
+  .panel {
+    background: var(--kart);
+    border: 2px solid var(--toprak);
+    border-radius: 20px;
+    box-shadow: var(--golge);
+    padding: 24px;
+    margin-top: -52px;
+    text-align: center;
+  }
+  .panel label { display: block; font-weight: 700; font-size: 1.15rem; margin-bottom: 12px; }
+  .sayac { display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .sayac input {
+    width: min(220px, 50vw);
+    font: 700 2.2rem/1 Georgia, serif;
+    text-align: center;
+    padding: 12px;
+    border: 2px solid var(--cizgi);
+    border-radius: 14px;
+    background: var(--krem);
+    color: var(--metin);
+  }
+  .sayac input[aria-invalid="true"] { border-color: #b3261e; background: #fdeceb; }
+  .hizli { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+  .hata { color: #b3261e; font-weight: 600; margin-top: 10px; }
+  .durum { color: var(--soluk); margin-top: 10px; }
+
+  button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--cizgi);
+    background: var(--kart);
+    color: var(--metin);
+    border-radius: 999px;
+    padding: 9px 18px;
+    min-height: 44px;
+    transition: background .15s, border-color .15s;
+  }
+  button:hover:not(:disabled):not([aria-pressed="true"]) { border-color: var(--toprak); background: #fbf0e6; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--toprak); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--yesil); border-color: var(--yesil); color: #fff; }
+  .adim { width: 56px; height: 56px; font-size: 1.6rem; padding: 0; flex: none; }
+
+  .sekmeler { display: flex; justify-content: center; gap: 10px; margin: 32px 0 18px; flex-wrap: wrap; }
+  .sekmeler button { font-size: 1.05rem; padding: 11px 26px; }
+  .filtre { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+
+  /* Yemek kartları */
+  .kartlar { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .kartlar.tek { grid-template-columns: minmax(0, 560px); justify-content: center; }
+  .kart {
+    background: var(--kart);
+    border: 1px solid var(--cizgi);
+    border-radius: 18px;
+    box-shadow: var(--golge);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .kart-ust { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--renk); }
+  .ikon { font-size: 2.4rem; background: #fff; border-radius: 50%; width: 62px; height: 62px; display: grid; place-items: center; flex: none; }
+  .kart h3 { font-size: 1.3rem; }
+  .kart small { color: var(--soluk); font-weight: 600; }
+  ul { list-style: none; }
+  .malzemeler { padding: 8px 18px; flex: 1; }
+  .malzemeler li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--cizgi); }
+  .malzemeler li:last-child { border-bottom: 0; }
+  .miktar { font-weight: 700; color: var(--toprak-koyu); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kart > button { margin: 6px 18px 18px; }
+
+  /* Alışveriş listesi */
+  .liste-kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 18px; box-shadow: var(--golge); padding: 24px; max-width: 760px; margin-inline: auto; }
+  .liste-kutu h2 { color: var(--yesil-koyu); }
+  .secim { border: 0; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .secim legend { font-weight: 700; margin-bottom: 8px; }
+  .secim label { background: var(--yesil-acik); border-radius: 999px; padding: 8px 14px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--yesil); flex: none; }
+  .eylemler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .kategori h3 { margin: 20px 0 4px; color: var(--toprak-koyu); font-size: 1.1rem; }
+  .kategori li { border-bottom: 1px dashed var(--cizgi); }
+  .kategori label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; cursor: pointer; }
+  .ad { flex: 1; min-width: 0; }
+  .ad small { display: block; color: var(--soluk); font-size: .85rem; }
+  .kategori input:checked ~ .ad, .kategori input:checked ~ .miktar { text-decoration: line-through; opacity: .5; }
+
+  footer { text-align: center; color: var(--soluk); font-size: .92rem; padding: 36px 0; }
+
+  @media (max-width: 480px) {
+    .panel { padding: 18px 14px; }
+    .liste-kutu { padding: 18px 14px; }
+    .sekmeler button { flex: 1; padding-inline: 10px; }
+  }
+
+  @media print {
+    header, .panel, .sekmeler, .filtre, .secim, .eylemler, footer, .kart > button { display: none !important; }
+    body { background: #fff; }
+    .liste-kutu, .kart { box-shadow: none; border: 0; }
+    .liste-kutu { padding: 0; max-width: none; }
+    .kategori li, .kart { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kapsayici">
+    <h1>🍽️ Toplu Yemek Malzeme Hesaplayıcı</h1>
+    <p>Düğün, cemiyet, okul etkinliği ve davetler için kişi sayısını yazın; malzeme miktarları ve alışveriş listesi anında hazır olsun.</p>
+  </div>
+</header>
+
+<main class="kapsayici">
+  <section class="panel">
+    <label for="kisi">👥 Kaç kişilik yemek hazırlayacaksınız?</label>
+    <div class="sayac">
+      <button type="button" class="adim" data-adim="-10" aria-label="10 kişi azalt">−</button>
+      <input id="kisi" type="text" inputmode="numeric" value="10" autocomplete="off" aria-describedby="hata durum">
+      <button type="button" class="adim" data-adim="10" aria-label="10 kişi artır">+</button>
+    </div>
+    <div class="hizli" id="hizli"></div>
+    <p class="hata" id="hata" role="alert" hidden></p>
+    <p class="durum" id="durum" aria-live="polite"></p>
+  </section>
+
+  <nav class="sekmeler" aria-label="Görünüm">
+    <button type="button" data-gorunum="yemekler" aria-pressed="true">📖 Yemekler</button>
+    <button type="button" data-gorunum="liste" aria-pressed="false">🛒 Alışveriş Listesi</button>
+  </nav>
+
+  <section id="yemekler">
+    <div class="filtre" id="filtre" aria-label="Yemek seç"></div>
+    <div class="kartlar" id="kartlar"></div>
+  </section>
+
+  <section id="liste" class="liste-kutu" hidden>
+    <h2>🛒 Birleşik Alışveriş Listesi</h2>
+    <p class="durum" id="listeOzet"></p>
+    <fieldset class="secim" id="secim"><legend>Menüye dahil yemekler</legend></fieldset>
+    <div class="eylemler">
+      <button type="button" id="hepsi">Tüm yemekleri seç</button>
+      <button type="button" id="temizle">İşaretleri temizle</button>
+      <button type="button" id="kopyala">📋 Listeyi kopyala</button>
+      <button type="button" id="yazdir">🖨️ Yazdır</button>
+    </div>
+    <p class="durum" id="bildirim" aria-live="polite"></p>
+    <div id="listeIcerik"></div>
+  </section>
+</main>
+
+<footer class="kapsayici">
+  Miktarlar 10 kişilik temel tariften doğrusal olarak hesaplanır. Büyük kazanlarda su ve tuzu
+  pişirirken kontrol ederek ayarlamanız önerilir.
+</footer>
+
+<script>
+"use strict";
+
+/* ===================== VERİ =====================
+   Yeni yemek eklemek için YEMEKLER dizisine bir nesne ekleyin.
+   Yeni bir malzeme kullanacaksanız önce MALZEMELER'e tanımlayın.
+   Birimler: "g", "ml", "adet", "demet"                          */
+const TEMEL_KISI = 10;
+const EN_FAZLA_KISI = 100000;
+
+const MALZEMELER = {
+  mercimek:  { ad: "Kırmızı mercimek", kategori: "Bakliyat ve kuru gıda" },
+  pirinc:    { ad: "Pirinç",           kategori: "Bakliyat ve kuru gıda" },
+  sehriye:   { ad: "Şehriye",          kategori: "Bakliyat ve kuru gıda" },
+  nohut:     { ad: "Nohut",            kategori: "Bakliyat ve kuru gıda" },
+  et:        { ad: "Kuşbaşı et",       kategori: "Et ve tavuk" },
+  tavuk:     { ad: "Tavuk göğsü",      kategori: "Et ve tavuk" },
+  sogan:     { ad: "Soğan",            kategori: "Sebze ve meyve" },
+  havuc:     { ad: "Havuç",            kategori: "Sebze ve meyve" },
+  patates:   { ad: "Patates",          kategori: "Sebze ve meyve" },
+  biber:     { ad: "Yeşil biber",      kategori: "Sebze ve meyve" },
+  /* gramPerAdet: aynı malzeme hem adet hem gramla yazılmışsa birleştirmek için */
+  domates:   { ad: "Domates",          kategori: "Sebze ve meyve", gramPerAdet: 150 },
+  salatalik: { ad: "Salatalık",        kategori: "Sebze ve meyve" },
+  marul:     { ad: "Marul",            kategori: "Sebze ve meyve" },
+  limon:     { ad: "Limon",            kategori: "Sebze ve meyve" },
+  tereyagi:  { ad: "Tereyağı",         kategori: "Yağ, salça ve baharat" },
+  siviyag:   { ad: "Sıvı yağ",         kategori: "Yağ, salça ve baharat" },
+  zeytinyagi:{ ad: "Zeytinyağı",       kategori: "Yağ, salça ve baharat" },
+  salca:     { ad: "Salça",            kategori: "Yağ, salça ve baharat" },
+  tuz:       { ad: "Tuz",              kategori: "Yağ, salça ve baharat" },
+  su:        { ad: "Su",               kategori: "Su" }
+};
+
+/* Malzeme satırı: [anahtar, 10 kişilik miktar, birim] */
+const YEMEKLER = [
+  { id: "corba", ad: "Mercimek Çorbası", ikon: "🍲", renk: "#f8e3cc", malzemeler: [
+    ["mercimek", 500, "g"], ["sogan", 2, "adet"], ["havuc", 1, "adet"],
+    ["patates", 1, "adet"], ["tereyagi", 50, "g"], ["su", 2000, "ml"] ] },
+  { id: "pilav", ad: "Pirinç Pilavı", ikon: "🍚", renk: "#f5edd0", malzemeler: [
+    ["pirinc", 750, "g"], ["tereyagi", 100, "g"], ["sehriye", 50, "g"],
+    ["tuz", 15, "g"], ["su", 1200, "ml"] ] },
+  { id: "nohut", ad: "Etli Nohut", ikon: "🫘", renk: "#efdcc8", malzemeler: [
+    ["nohut", 600, "g"], ["et", 500, "g"], ["sogan", 2, "adet"],
+    ["salca", 50, "g"], ["siviyag", 50, "ml"], ["su", 1000, "ml"] ] },
+  { id: "tavuk", ad: "Tavuk Sote", ikon: "🍗", renk: "#f6ddd0", malzemeler: [
+    ["tavuk", 1000, "g"], ["sogan", 2, "adet"], ["biber", 3, "adet"],
+    ["domates", 3, "adet"], ["siviyag", 50, "ml"], ["tuz", 15, "g"] ] },
+  { id: "salata", ad: "Mevsim Salata", ikon: "🥗", renk: "#e3eed6", malzemeler: [
+    ["domates", 500, "g"], ["salatalik", 400, "g"], ["marul", 1, "adet"],
+    ["limon", 2, "adet"], ["zeytinyagi", 50, "ml"], ["tuz", 10, "g"] ] }
+];
+
+/* ===================== HESAPLAMA ===================== */
+const EPS = 1e-9;
+const bicim = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
+const yuvarla = (sayi, adim) => Math.round(sayi / adim + EPS) * adim;
+
+const olcekle = (miktar, kisi) => miktar * kisi / TEMEL_KISI;
+
+/* Ağırlık ve hacim: <10 → 0,5'lik; <100 → 1'lik; <1000 → 5'lik; üstü kg/L */
+function olcuYaz(deger, kucuk, buyuk) {
+  const adim = deger < 10 ? 0.5 : deger < 100 ? 1 : 5;
+  const y = yuvarla(deger, adim);
+  return y >= 1000 ? `${bicim.format(deger / 1000)} ${buyuk}` : `${bicim.format(y)} ${kucuk}`;
+}
+
+/* tam=true: satın alınacak miktar, yukarı tam sayıya; değilse yarıma yuvarlanır */
+function miktarYaz(deger, birim, tam = false) {
+  if (birim === "g") return olcuYaz(deger, "g", "kg");
+  if (birim === "ml") return olcuYaz(deger, "ml", "litre");
+  const kat = tam ? 1 : 2;
+  const y = Math.ceil(deger * kat - EPS) / kat;
+  const tamKisim = Math.floor(y);
+  const sayi = y === tamKisim ? bicim.format(y) : (tamKisim ? bicim.format(tamKisim) + "½" : "½");
+  return `${sayi} ${birim}`;
+}
+
+/* Seçili yemeklerin malzemelerini birleştirir; yuvarlama en sonda yapılır. */
+function alisverisListesi(yemekler, kisi) {
+  const toplamlar = new Map();
+  for (const yemek of yemekler) {
+    for (const [anahtar, miktar, birim] of yemek.malzemeler) {
+      if (!toplamlar.has(anahtar)) toplamlar.set(anahtar, { birimler: {}, yemekler: [] });
+      const t = toplamlar.get(anahtar);
+      t.birimler[birim] = (t.birimler[birim] || 0) + olcekle(miktar, kisi);
+      t.yemekler.push(yemek.ad);
+    }
+  }
+  return [...toplamlar].map(([anahtar, t]) => {
+    const m = MALZEMELER[anahtar];
+    const { g, adet } = t.birimler;
+    let miktar, not = "";
+    if (m.gramPerAdet && g && adet) {
+      miktar = "≈ " + miktarYaz(g + adet * m.gramPerAdet, "g");
+      not = `${miktarYaz(g, "g")} + ${miktarYaz(adet, "adet", true)} (1 adet ≈ ${m.gramPerAdet} g)`;
+    } else {
+      miktar = Object.entries(t.birimler).map(([b, d]) => miktarYaz(d, b, true)).join(" + ");
+    }
+    return { anahtar, ad: m.ad, kategori: m.kategori, miktar, not, yemekler: t.yemekler };
+  });
+}
+
+function kisiOku(metin) {
+  const s = metin.trim();
+  if (s === "") return { hata: "Lütfen kişi sayısını girin." };
+  if (/^-/.test(s)) return { hata: "Kişi sayısı negatif olamaz." };
+  if (!/^\d+$/.test(s)) return { hata: "Lütfen yalnızca tam sayı girin (örnek: 150)." };
+  const kisi = Number(s);
+  if (kisi === 0) return { hata: "Kişi sayısı sıfır olamaz. En az 1 girin." };
+  if (kisi > EN_FAZLA_KISI) return { hata: `En fazla ${bicim.format(EN_FAZLA_KISI)} kişi girebilirsiniz.` };
+  return { kisi };
+}
+
+/* ===================== ARAYÜZ ===================== */
+const $ = (id) => document.getElementById(id);
+const durumBilgisi = {
+  kisi: TEMEL_KISI,                 // geçersiz girişte null
+  filtre: "hepsi",
+  secili: new Set(YEMEKLER.map(y => y.id)),
+  isaretli: new Set()
+};
+
+function kartlariCiz() {
+  const { kisi, filtre } = durumBilgisi;
+  const gosterilen = YEMEKLER.filter(y => filtre === "hepsi" || y.id === filtre);
+  $("kartlar").classList.toggle("tek", filtre !== "hepsi");
+  $("kartlar").innerHTML = gosterilen.map(y => `
+    <article class="kart" data-yemek="${y.id}">
+      <div class="kart-ust" style="--renk:${y.renk}">
+        <span class="ikon" aria-hidden="true">${y.ikon}</span>
+        <div><h3>${y.ad}</h3><small>${kisi ? bicim.format(kisi) + " kişilik" : "Kişi sayısı bekleniyor"}</small></div>
+      </div>
+      <ul class="malzemeler">
+        ${y.malzemeler.map(([a, m, b]) => `
+          <li data-malzeme="${a}"><span>${MALZEMELER[a].ad}</span>
+          <span class="miktar">${kisi ? miktarYaz(olcekle(m, kisi), b) : "—"}</span></li>`).join("")}
+      </ul>
+      <button type="button" data-filtre="${filtre === "hepsi" ? y.id : "hepsi"}">
+        ${filtre === "hepsi" ? "Bu yemeği incele" : "← Tüm yemeklere dön"}
+      </button>
+    </article>`).join("");
+
+  document.querySelectorAll("#filtre button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.filtre === filtre));
+}
+
+function listeyiCiz() {
+  const { kisi, secili, isaretli } = durumBilgisi;
+  const yemekler = YEMEKLER.filter(y => secili.has(y.id));
+  const hazir = Boolean(kisi) && yemekler.length > 0;
+  $("kopyala").disabled = $("yazdir").disabled = $("temizle").disabled = !hazir;
+  $("bildirim").textContent = "";
+
+  if (!hazir) {
+    $("listeOzet").textContent = "";
+    $("listeIcerik").innerHTML = `<p class="hata">${!kisi
+      ? "Listeyi görmek için geçerli bir kişi sayısı girin."
+      : "Listeyi görmek için en az bir yemek seçin."}</p>`;
+    return;
+  }
+
+  const liste = alisverisListesi(yemekler, kisi);
+  $("listeOzet").textContent =
+    `${bicim.format(kisi)} kişi · ${yemekler.length} yemek · ${liste.length} malzeme`;
+
+  const kategoriler = [...new Set(Object.values(MALZEMELER).map(m => m.kategori))];
+  $("listeIcerik").innerHTML = kategoriler.map(kategori => {
+    const satirlar = liste.filter(s => s.kategori === kategori);
+    if (!satirlar.length) return "";
+    return `<div class="kategori"><h3>${kategori}</h3><ul>${satirlar.map(s => `
+      <li data-malzeme="${s.anahtar}"><label>
+        <input type="checkbox" value="${s.anahtar}" ${isaretli.has(s.anahtar) ? "checked" : ""}>
+        <span class="ad">${s.ad}
+          ${s.not ? `<small>${s.not}</small>` : ""}
+          <small>${s.yemekler.join(", ")}</small></span>
+        <span class="miktar">${s.miktar}</span>
+      </label></li>`).join("")}</ul></div>`;
+  }).join("");
+}
+
+function guncelle() {
+  const giris = $("kisi");
+  const { kisi, hata } = kisiOku(giris.value);
+  if (durumBilgisi.kisi !== (kisi || null)) durumBilgisi.isaretli.clear(); // miktar değişti
+  durumBilgisi.kisi = kisi || null;
+
+  giris.setAttribute("aria-invalid", Boolean(hata));
+  $("hata").hidden = !hata;
+  $("hata").textContent = hata || "";
+  $("durum").textContent = hata ? "" :
+    `10 kişilik temel tarifin ${bicim.format(kisi / TEMEL_KISI)} katı hesaplandı.`;
+  document.querySelectorAll("#hizli button").forEach(b =>
+    b.setAttribute("aria-pressed", Number(b.dataset.kisi) === kisi));
+
+  kartlariCiz();
+  listeyiCiz();
+}
+
+function listeMetni() {
+  const yemekler = YEMEKLER.filter(y => durumBilgisi.secili.has(y.id));
+  const satirlar = alisverisListesi(yemekler, durumBilgisi.kisi)
+    .map(s => `- ${s.ad}: ${s.miktar}${s.not ? ` [${s.not}]` : ""}`);
+  return [`ALIŞVERİŞ LİSTESİ (${bicim.format(durumBilgisi.kisi)} kişi)`,
+          `Menü: ${yemekler.map(y => y.ad).join(", ")}`, "", ...satirlar].join("\n");
+}
+
+async function kopyala() {
+  const metin = listeMetni();
+  let basarili = false;
+  try {
+    await navigator.clipboard.writeText(metin);
+    basarili = true;
+  } catch {
+    const alan = document.createElement("textarea");   // eski tarayıcılar için yedek yöntem
+    alan.value = metin;
+    document.body.append(alan);
+    alan.select();
+    basarili = document.execCommand("copy");
+    alan.remove();
+  }
+  $("bildirim").textContent = basarili
+    ? "✅ Liste panoya kopyalandı."
+    : "Kopyalanamadı. Lütfen Yazdır düğmesini kullanın.";
+}
+
+/* ===================== KURULUM ===================== */
+$("hizli").innerHTML = [10, 25, 50, 100, 250, 500].map(n =>
+  `<button type="button" data-kisi="${n}">${n} kişi</button>`).join("");
+
+$("filtre").innerHTML = `<button type="button" data-filtre="hepsi">Tümü</button>` +
+  YEMEKLER.map(y => `<button type="button" data-filtre="${y.id}">${y.ikon} ${y.ad}</button>`).join("");
+
+$("secim").insertAdjacentHTML("beforeend", YEMEKLER.map(y =>
+  `<label><input type="checkbox" value="${y.id}" checked> ${y.ikon} ${y.ad}</label>`).join(""));
+
+$("kisi").addEventListener("input", guncelle);
+
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("button");
+  if (!d) return;
+  if (d.dataset.kisi) { $("kisi").value = d.dataset.kisi; guncelle(); }
+  if (d.dataset.adim) {
+    const simdiki = durumBilgisi.kisi || 0;
+    $("kisi").value = Math.min(EN_FAZLA_KISI, Math.max(1, simdiki + Number(d.dataset.adim)));
+    guncelle();
+  }
+  if (d.dataset.filtre) { durumBilgisi.filtre = d.dataset.filtre; kartlariCiz(); }
+  if (d.dataset.gorunum) {
+    document.querySelectorAll("[data-gorunum]").forEach(b => b.setAttribute("aria-pressed", b === d));
+    $("yemekler").hidden = d.dataset.gorunum !== "yemekler";
+    $("liste").hidden = d.dataset.gorunum !== "liste";
+  }
+});
+
+$("secim").addEventListener("change", (e) => {
+  durumBilgisi.secili[e.target.checked ? "add" : "delete"](e.target.value);
+  listeyiCiz();
+});
+$("listeIcerik").addEventListener("change", (e) => {
+  durumBilgisi.isaretli[e.target.checked ? "add" : "delete"](e.target.value);
+});
+$("hepsi").addEventListener("click", () => {
+  YEMEKLER.forEach(y => durumBilgisi.secili.add(y.id));
+  document.querySelectorAll("#secim input").forEach(i => i.checked = true);
+  listeyiCiz();
+});
+$("temizle").addEventListener("click", () => { durumBilgisi.isaretli.clear(); listeyiCiz(); });
+$("kopyala").addEventListener("click", kopyala);
+$("yazdir").addEventListener("click", () => window.print());
+
+guncelle();
+</script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İmece Sofrası | Toplu yemek malzeme hesabı</title>
+<style>
+/* ===== 1. Renkler ve yazı tipleri ===== */
+:root{
+  --krem:#f7eedc;
+  --kagit:#fffaf0;
+  --kahve:#3f2618;
+  --toprak:#7a5138;
+  --kiremit:#96401f;
+  --bakir:#c46a2b;
+  --turuncu:#f0a95a;
+  --cizgi:#dfcba8;
+  --hata:#a3200f;
+  --baslik:"Palatino Linotype","Book Antiqua",Palatino,"TeX Gyre Pagella",Georgia,serif;
+  --metin:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--krem);color:var(--kahve);font:16px/1.55 var(--metin)}
+h1,h2,h3{font-family:var(--baslik);line-height:1.2;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--bakir);outline-offset:2px}
+.sar{max-width:1180px;margin:0 auto;padding:0 20px}
+.gizli-etiket{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Kilim şeridi: sayfanın imzası */
+.kilim{
+  height:18px;
+  background:var(--kiremit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M18 1h3v3h3v3h3v4h-3v3h-3v3h-6v-3h-3v-3H9V7h3V4h3V1z' fill='%23f0a95a'/%3E%3Cpath d='M16 7h4v4h-4z' fill='%233f2618'/%3E%3Cpath d='M0 6h3v6H0zM33 6h3v6h-3z' fill='%23f7eedc'/%3E%3C/svg%3E") repeat-x;
+}
+
+/* ===== 2. Üst bölüm ve sini ===== */
+header.ust{background:var(--kahve);color:var(--krem)}
+.ust .sar{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding-top:34px;padding-bottom:34px}
+.ust h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:700}
+.ust p{max-width:46ch;margin:14px 0 0;color:#ecd9bb;font-size:1.08rem}
+
+.sini{
+  width:290px;height:290px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:var(--kahve);
+  background:
+    radial-gradient(circle,var(--kagit) 0 57%,transparent 57.5%),
+    repeating-conic-gradient(#e69b50 0 6deg,#c46a2b 6deg 12deg);
+  border:8px solid var(--bakir);
+  box-shadow:0 0 0 3px var(--turuncu),0 18px 30px rgba(0,0,0,.35);
+}
+.sini label{font-family:var(--baslik);font-size:1.05rem}
+.sayac{display:flex;align-items:center;gap:4px}
+.sayac input{width:100px;text-align:center;border:0;border-bottom:2px solid var(--bakir);background:transparent;font:700 2.5rem var(--baslik);padding:0}
+.sayac button{width:34px;height:34px;border-radius:50%;border:1px solid var(--bakir);background:var(--krem);cursor:pointer;font-size:1.25rem;line-height:1}
+.hazir{display:flex;gap:4px}
+.hazir button{border:0;background:none;cursor:pointer;padding:2px 6px;color:var(--kiremit);text-decoration:underline;font-size:.9rem}
+#kisiHata{color:#ffd0a8;grid-column:1/-1;margin:-20px 0 0;text-align:right;font-weight:600}
+#kisiHata:empty{display:none}
+
+/* ===== 3. Ana yerleşim ===== */
+main.sar{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;padding-top:30px;padding-bottom:50px;align-items:start}
+.bolum-bas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bolum-bas h2{font-size:1.75rem}
+.dugme{border:1px solid var(--kiremit);background:var(--kiremit);color:var(--kagit);padding:9px 16px;border-radius:6px;cursor:pointer;font-weight:600}
+.dugme:hover{background:#7d3317}
+.dugme.ikincil{background:transparent;color:var(--kiremit)}
+.dugme.ikincil:hover{background:#eeddbd}
+.dugme:disabled{opacity:.45;cursor:not-allowed}
+.kucuk{padding:4px 10px;font-size:.86rem}
+
+/* Yemek kartları: lokanta listesi gibi noktalı satırlar */
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px}
+.kart{background:var(--kagit);border:1px solid var(--cizgi);border-top:6px solid var(--bakir);border-radius:4px 4px 14px 14px;padding:16px 18px;display:flex;flex-direction:column}
+.kart h3{font-size:1.3rem;overflow-wrap:anywhere}
+.tarif-bilgi{margin:2px 0 10px;font-size:.87rem;color:var(--toprak)}
+.kart ul{list-style:none;margin:0 0 14px;padding:0;flex:1}
+.kart li{display:flex;align-items:baseline;gap:6px;padding:3px 0}
+.kart li .ad{overflow-wrap:anywhere}
+.kart li .nokta{flex:1;border-bottom:2px dotted var(--cizgi);min-width:12px}
+.kart li .miktar{font-weight:700;text-align:right}
+.miktar small{display:block;font-weight:400;color:var(--toprak);font-size:.8rem}
+.kart-alt{display:flex;gap:8px;justify-content:flex-end}
+.bos{border:2px dashed var(--cizgi);border-radius:10px;padding:28px;text-align:center;grid-column:1/-1}
+.ipucu{font-size:.9rem;color:var(--toprak);margin:18px 0 0;max-width:70ch}
+
+/* ===== 4. Alışveriş listesi: bakkal pusulası ===== */
+.pusula{background:var(--kagit);border:1px solid var(--cizgi);border-radius:8px;padding:20px;box-shadow:0 8px 20px rgba(63,38,24,.12)}
+.pusula h2{font-size:1.6rem}
+#listeOzet{margin:4px 0 14px;color:var(--toprak);font-size:.92rem}
+.grup h3{font-size:1.08rem;color:var(--kiremit);border-bottom:2px solid var(--kiremit);margin:16px 0 4px;padding-bottom:2px}
+.grup ul{list-style:none;margin:0;padding:0}
+.grup li{border-bottom:1px solid var(--cizgi);padding:7px 0;break-inside:avoid}
+.grup label{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;cursor:pointer}
+.grup input{width:18px;height:18px;margin-top:3px;accent-color:var(--kiremit)}
+.grup .kaynak{display:block;font-size:.77rem;color:var(--toprak)}
+.grup .miktar{font-weight:700;text-align:right}
+.grup input:checked ~ span{text-decoration:line-through;opacity:.5}
+#yazdirBtn{width:100%;margin-top:18px}
+.yaz-baslik{display:none}
+
+/* ===== 5. Yemek ekleme penceresi ===== */
+dialog{width:min(660px,calc(100vw - 20px));max-height:92vh;border:0;border-radius:12px;padding:0;background:var(--kagit);color:var(--kahve);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(40,22,10,.6)}
+dialog form{padding:22px}
+dialog h2{margin-bottom:14px}
+.alan{display:flex;flex-direction:column;gap:3px;font-size:.88rem;font-weight:600;min-width:0}
+.alan input,.alan select{width:100%;border:1px solid #bfa477;border-radius:6px;padding:8px 10px;background:#fff;font-size:1rem;font-weight:400}
+[aria-invalid="true"]{border-color:var(--hata)!important;background:#fff0ec!important}
+.ust-alanlar{display:grid;grid-template-columns:1fr 150px;gap:12px}
+.satir{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1.2fr) auto;gap:8px;align-items:end;margin-bottom:8px}
+.satir .sil{height:40px;width:40px;border:1px solid var(--cizgi);background:none;border-radius:6px;cursor:pointer;font-size:1.3rem}
+.malzeme-baslik{margin:18px 0 8px;font-size:1.15rem}
+#formHata{color:var(--hata);font-weight:600;margin:12px 0 0;padding-left:18px}
+#formHata:empty{display:none}
+.form-alt{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+#bildirim{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--kahve);color:var(--krem);padding:12px 18px;border-radius:8px;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100vw - 24px);z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#bildirim[hidden]{display:none}
+#bildirim button{background:none;border:0;color:var(--turuncu);font-weight:700;cursor:pointer;text-decoration:underline}
+.listeye-git{display:none}
+
+/* ===== 6. Mobil ===== */
+@media (max-width:900px){
+  main.sar{grid-template-columns:minmax(0,1fr)}
+  .ust .sar{grid-template-columns:1fr;gap:26px}
+  .sini{justify-self:center}
+  #kisiHata{text-align:center;margin-top:-10px}
+  .listeye-git{display:inline-block;margin-top:14px;color:var(--turuncu);font-weight:600}
+}
+@media (max-width:520px){
+  .sar{padding:0 14px}
+  .ust-alanlar{grid-template-columns:1fr}
+  .satir{grid-template-columns:1fr 1fr auto;padding-bottom:10px;border-bottom:1px solid var(--cizgi)}
+  .satir .alan:first-child{grid-column:1/-1}
+  dialog form{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== 7. Yazdırma: yalnızca alışveriş listesi ===== */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000;font-size:11pt}
+  header,.menu,#yazdirBtn,#bildirim,dialog,.kilim{display:none!important}
+  main.sar{display:block;padding:0;max-width:none}
+  .pusula{border:0;box-shadow:none;padding:0;background:#fff}
+  .yaz-baslik{display:block;font-family:var(--baslik);margin-bottom:10px}
+  .grup h3{color:#000;border-color:#000;break-after:avoid}
+  .grup .kaynak,#listeOzet{color:#333}
+}
+</style>
+</head>
+<body>
+
+<div class="kilim"></div>
+<header class="ust">
+  <div class="sar">
+    <div>
+      <h1>İmece Sofrası</h1>
+      <p>Düğün, mevlit, davet ya da okul şenliği: kaç kişi geleceğini yazın, kazana ne kadar malzeme gireceği ve çarşıdan ne alınacağı hazır olsun.</p>
+      <a class="listeye-git" href="#alisveris">Alışveriş listesine git</a>
+    </div>
+    <div class="sini">
+      <label for="kisi">Sofrada kaç kişi?</label>
+      <div class="sayac">
+        <button type="button" data-adim="-10" aria-label="10 kişi azalt">−</button>
+        <input id="kisi" type="text" inputmode="numeric" autocomplete="off" aria-describedby="kisiHata">
+        <button type="button" data-adim="10" aria-label="10 kişi artır">+</button>
+      </div>
+      <div class="hazir" aria-label="Hazır kişi sayıları">
+        <button type="button" data-kisi="50">50</button>
+        <button type="button" data-kisi="100">100</button>
+        <button type="button" data-kisi="250">250</button>
+        <button type="button" data-kisi="500">500</button>
+      </div>
+    </div>
+    <p id="kisiHata" role="alert"></p>
+  </div>
+</header>
+<div class="kilim"></div>
+
+<main class="sar">
+  <section class="menu" aria-labelledby="menuBaslik">
+    <div class="bolum-bas">
+      <h2 id="menuBaslik">Yemek listesi</h2>
+      <div>
+        <button type="button" class="dugme ikincil" id="geriYukle">Örnek yemekleri geri getir</button>
+        <button type="button" class="dugme" id="yeniBtn">Yemek ekle</button>
+      </div>
+    </div>
+    <div class="kartlar" id="kartlar"></div>
+    <p class="ipucu">Miktarlar kişi sayısıyla doğru orantılı hesaplanır ve yaklaşıktır. Büyük kazanda su, tuz ve baharatı azar azar ekleyip tadına bakın.</p>
+  </section>
+
+  <section class="pusula" id="alisveris" aria-labelledby="listeBaslik">
+    <div class="yaz-baslik" id="yazBaslik"></div>
+    <h2 id="listeBaslik">Alışveriş listesi</h2>
+    <p id="listeOzet" aria-live="polite"></p>
+    <div id="liste"></div>
+    <button type="button" class="dugme" id="yazdirBtn">Listeyi yazdır</button>
+  </section>
+</main>
+
+<dialog id="pencere" aria-labelledby="formBaslik">
+  <form id="form" novalidate>
+    <h2 id="formBaslik">Yemek ekle</h2>
+    <div class="ust-alanlar">
+      <label class="alan">Yemeğin adı <input id="fAd" maxlength="60" placeholder="Örn. Etli nohut"></label>
+      <label class="alan">Tarif kaç kişilik? <input id="fKisi" inputmode="numeric" placeholder="Örn. 10"></label>
+    </div>
+    <h3 class="malzeme-baslik">Malzemeler</h3>
+    <div id="satirlar"></div>
+    <button type="button" class="dugme ikincil kucuk" id="satirEkle">Malzeme satırı ekle</button>
+    <ul id="formHata" role="alert"></ul>
+    <div class="form-alt">
+      <button type="button" class="dugme ikincil" id="vazgec">Vazgeç</button>
+      <button type="submit" class="dugme">Yemeği kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="bildirim" role="status" hidden></div>
+<noscript><p class="sar">Hesaplama için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+
+<script>
+"use strict";
+
+/* ===== Birimler =====
+   tur: aynı türdeki birimler birbirine çevrilebilir.
+   k: temel birime (g, ml veya kendisi) çevirme katsayısı. */
+const BIRIMLER = {
+  "g":            {tur:"kutle", k:1},
+  "kg":           {tur:"kutle", k:1000},
+  "ml":           {tur:"hacim", k:1},
+  "litre":        {tur:"hacim", k:1000},
+  "su bardağı":   {tur:"hacim", k:200},
+  "çay bardağı":  {tur:"hacim", k:100},
+  "yemek kaşığı": {tur:"hacim", k:15},
+  "tatlı kaşığı": {tur:"hacim", k:10},
+  "çay kaşığı":   {tur:"hacim", k:5},
+  "adet":         {tur:"adet",  k:1},
+  "diş":          {tur:"diş",   k:1},
+  "demet":        {tur:"demet", k:1},
+  "paket":        {tur:"paket", k:1},
+  "tutam":        {tur:"tutam", k:1}
+};
+
+/* Kuru malzemelerde 1 ml yaklaşık kaç gram? Bardak/kaşık ölçüsünü
+   çarşıda alınacak ağırlığa çevirmek için kullanılır. */
+const YOGUNLUK = {
+  "pirinç":0.9, "bulgur":0.85, "un":0.6, "toz şeker":0.9, "irmik":0.85,
+  "tuz":1.2, "domates salçası":1.2, "biber salçası":1.2, "tereyağı":0.95,
+  "kuru nane":0.2, "pul biber":0.45, "karabiber":0.5, "kuru fasulye":0.9,
+  "nohut":0.9, "kırmızı mercimek":0.9, "aşurelik buğday":0.9, "yoğurt":1.05
+};
+
+/* Farklı yazımlar alışveriş listesinde tek satırda toplansın. */
+const ESANLAM = {
+  "kuru soğan":"soğan", "şeker":"toz şeker", "sıvıyağ":"sıvı yağ",
+  "ayçiçek yağı":"sıvı yağ", "salça":"domates salçası",
+  "pirinc":"pirinç", "yogurt":"yoğurt", "tereyağ":"tereyağı", "tere yağı":"tereyağı"
+};
+
+const GRUPLAR = [
+  ["Et, tavuk ve balık", /(^| )(et|eti|kıyma|kuşbaşı|tavuk|hindi|kuzu|dana|balık|sucuk)( |$)/],
+  ["Süt ürünleri ve yumurta", /yoğurt|(^| )süt( |$)|tereyağ|peynir|kaymak|yumurta|krema/],
+  ["Yağ, salça, baharat ve tatlandırıcı", /yağ|salça|tuz|pul biber|toz biber|karabiber|nane|kimyon|kekik|şeker|bal$|sirke|tarçın|fıstık|fındık|ceviz/],
+  ["Sebze ve meyve", /soğan|sarımsak|domates|biber|salatalık|patates|havuç|maydanoz|limon|patlıcan|kabak|ıspanak|dereotu|elma|üzüm|kayısı/],
+  ["Bakliyat, tahıl ve kuru gıda", /pirinç|bulgur|fasulye|nohut|mercimek|buğday|(^| )un( |$)|irmik|makarna|şehriye|nişasta|yufka|ekmek/],
+  ["Diğer", /./]
+];
+
+/* ===== Örnek yemekler (her biri 10 kişilik) ===== */
+const m = (ad, miktar, birim) => ({ad, miktar, birim});
+const ORNEKLER = [
+  {id:"yayla", ad:"Yayla çorbası", kisi:10, malzemeler:[
+    m("Yoğurt",1,"kg"), m("Pirinç",1,"su bardağı"), m("Un",3,"yemek kaşığı"), m("Yumurta",1,"adet"),
+    m("Su",2.5,"litre"), m("Tereyağı",60,"g"), m("Kuru nane",1,"yemek kaşığı"), m("Tuz",1.5,"yemek kaşığı")]},
+  {id:"fasulye", ad:"Etli kuru fasulye", kisi:10, malzemeler:[
+    m("Kuru fasulye",800,"g"), m("Dana kuşbaşı",600,"g"), m("Soğan",3,"adet"), m("Domates salçası",3,"yemek kaşığı"),
+    m("Sıvı yağ",100,"ml"), m("Tereyağı",50,"g"), m("Su",2,"litre"), m("Tuz",1.5,"yemek kaşığı")]},
+  {id:"pilav", ad:"Tereyağlı pirinç pilavı", kisi:10, malzemeler:[
+    m("Pirinç",5,"su bardağı"), m("Tereyağı",100,"g"), m("Sıvı yağ",50,"ml"),
+    m("Su",7.5,"su bardağı"), m("Tuz",1,"yemek kaşığı")]},
+  {id:"keskek", ad:"Düğün keşkeği", kisi:10, malzemeler:[
+    m("Aşurelik buğday",750,"g"), m("Dana gerdan",1,"kg"), m("Tereyağı",150,"g"),
+    m("Su",3,"litre"), m("Tuz",1.5,"yemek kaşığı"), m("Pul biber",2,"tatlı kaşığı")]},
+  {id:"cacik", ad:"Cacık", kisi:10, malzemeler:[
+    m("Yoğurt",1.5,"kg"), m("Salatalık",6,"adet"), m("Su",1,"litre"), m("Sarımsak",3,"diş"),
+    m("Zeytinyağı",3,"yemek kaşığı"), m("Kuru nane",2,"tatlı kaşığı"), m("Tuz",2,"tatlı kaşığı")]},
+  {id:"helva", ad:"İrmik helvası", kisi:10, malzemeler:[
+    m("İrmik",500,"g"), m("Toz şeker",400,"g"), m("Süt",1,"litre"),
+    m("Tereyağı",150,"g"), m("Çam fıstığı",30,"g")]}
+];
+
+/* ===== Durum ve kayıt ===== */
+const ANAHTAR = "imece-sofrasi-v1";
+const $ = id => document.getElementById(id);
+const kopya = x => JSON.parse(JSON.stringify(x));
+let yemekler = kopya(ORNEKLER);
+let kisiSayisi = 100;          // geçersiz girişte null olur
+let duzenlenenId = null;
+const isaretli = new Set();    // alışverişte üstü çizilenler
+
+const gecerliKisi = n => Number.isInteger(n) && n >= 1 && n <= 100000;
+const gecerliYemek = y => y && typeof y.ad === "string" && gecerliKisi(y.kisi) && Array.isArray(y.malzemeler) &&
+  y.malzemeler.every(x => x && typeof x.ad === "string" && x.miktar > 0 && Object.hasOwn(BIRIMLER, x.birim));
+
+function yukle(){
+  try{
+    const v = JSON.parse(localStorage.getItem(ANAHTAR));
+    if(v && Array.isArray(v.yemekler)) yemekler = v.yemekler.filter(gecerliYemek);
+    if(v && gecerliKisi(v.kisi)) kisiSayisi = v.kisi;
+  }catch(e){ /* kayıt yoksa örneklerle devam */ }
+}
+function kaydet(){
+  try{ localStorage.setItem(ANAHTAR, JSON.stringify({yemekler, kisi:kisiSayisi ?? 100})); }catch(e){}
+}
+
+/* ===== Yardımcılar ===== */
+function el(etiket, ozellik = {}, ...cocuklar){
+  const e = Object.assign(document.createElement(etiket), ozellik);
+  e.append(...cocuklar.filter(c => c !== null && c !== ""));
+  return e;
+}
+const sayi = (n, hane = 2) => n > 0 && n < 0.01 ? "<0,01" : n.toLocaleString("tr-TR", {maximumFractionDigits:hane});
+const sade = s => s.trim().replace(/\s+/g," ").toLocaleLowerCase("tr-TR");
+const anahtarAd = s => ESANLAM[sade(s)] || sade(s);
+const basHarf = s => s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1);
+const yukari = n => Math.ceil(n - 1e-9);   // kayan nokta hatasına karşı pay
+
+/* "1,5", "1.5", "1/2", "1.500" (bin beş yüz) biçimlerini okur. */
+function sayiOku(metin){
+  let t = metin.trim();
+  const kesir = t.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if(kesir) return +kesir[1] / +kesir[2];
+  if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g,"");
+  t = t.replace(",",".");
+  return /^(\d+(\.\d*)?|\.\d+)$/.test(t) ? Number(t) : NaN;
+}
+
+const agirlik = g => g >= 1000 ? `${sayi(g/1000)} kg` : `${sayi(g, g < 10 ? 1 : 0)} g`;
+const sivi = ml => ml >= 1000 ? `${sayi(ml/1000)} litre` : `${sayi(ml, ml < 10 ? 1 : 0)} ml`;
+
+/* Kart üzerindeki miktar: tarifteki ölçü korunur, büyük değerlere karşılığı eklenir. */
+function kartMiktari(mal, oran){
+  const b = BIRIMLER[mal.birim];
+  const miktar = mal.miktar * oran;
+  const temel = miktar * b.k;
+  if(b.tur === "kutle") return {ana:agirlik(temel)};
+  if(mal.birim === "ml" || mal.birim === "litre") return {ana:sivi(temel)};
+  if(b.tur !== "hacim") return {ana:`${sayi(yukari(miktar),0)} ${mal.birim}`};
+  const yog = YOGUNLUK[anahtarAd(mal.ad)];
+  const ek = temel >= 500 ? "≈ " + (yog ? agirlik(temel*yog) : sivi(temel)) : null;
+  return {ana:`${sayi(miktar)} ${mal.birim}`, ek};
+}
+
+/* ===== Alışveriş listesi hesabı ===== */
+function alisverisHesapla(){
+  const harita = new Map();
+  for(const y of yemekler){
+    const oran = kisiSayisi / y.kisi;
+    for(const mal of y.malzemeler){
+      const ad = anahtarAd(mal.ad), b = BIRIMLER[mal.birim];
+      if(!harita.has(ad)) harita.set(ad, {ad, toplam:{}, yemekler:new Set()});
+      const k = harita.get(ad);
+      k.toplam[b.tur] = (k.toplam[b.tur] || 0) + mal.miktar * b.k * oran;
+      k.yemekler.add(y.ad);
+    }
+  }
+  return [...harita.values()].sort((a,b) => a.ad.localeCompare(b.ad,"tr"));
+}
+
+/* Bir malzemenin toplamını yazıya döker. Yoğunluğu bilinen kuru
+   malzemelerde bardak/kaşık ölçüsü ağırlığa çevrilip toplanır. */
+function toplamYaz({ad, toplam}){
+  const t = {...toplam};
+  const yog = YOGUNLUK[ad];
+  let yaklasik = false;
+  if(yog && t.hacim){
+    t.kutle = (t.kutle || 0) + t.hacim * yog;
+    delete t.hacim;
+    yaklasik = true;
+  }
+  return Object.entries(t).map(([tur, n]) => {
+    if(tur === "kutle") return (yaklasik ? "≈ " : "") + agirlik(n);
+    if(tur === "hacim") return sivi(n);
+    return `${sayi(yukari(n),0)} ${tur}`;   // bölünmeyen ürünler yukarı yuvarlanır
+  }).join(" + ");
+}
+
+/* ===== Ekrana çizim ===== */
+function kartlariCiz(){
+  const alan = $("kartlar");
+  alan.replaceChildren();
+  if(!yemekler.length){
+    alan.append(el("div",{className:"bos"}, "Listede yemek yok. \"Yemek ekle\" ile kendi tarifinizi yazın ya da örnek yemekleri geri getirin."));
+    return;
+  }
+  for(const y of yemekler){
+    const ul = el("ul");
+    for(const mal of y.malzemeler){
+      const q = kisiSayisi ? kartMiktari(mal, kisiSayisi / y.kisi) : {ana:"—"};
+      ul.append(el("li",{},
+        el("span",{className:"ad", textContent:mal.ad}),
+        el("span",{className:"nokta"}),
+        el("span",{className:"miktar"}, q.ana, q.ek ? el("small",{textContent:q.ek}) : null)));
+    }
+    const duzenle = el("button",{type:"button", className:"dugme ikincil kucuk", textContent:"Düzenle", onclick:() => formAc(y)});
+    const cikar = el("button",{type:"button", className:"dugme ikincil kucuk", textContent:"Listeden çıkar", onclick:() => yemekCikar(y.id)});
+    duzenle.setAttribute("aria-label", `${y.ad}: düzenle`);
+    cikar.setAttribute("aria-label", `${y.ad}: listeden çıkar`);
+    const bilgi = kisiSayisi ? `${sayi(kisiSayisi,0)} kişi için (tarif ${sayi(y.kisi,0)} kişilik)` : "Geçerli bir kişi sayısı girin";
+    alan.append(el("article",{className:"kart"},
+      el("h3",{textContent:y.ad}),
+      el("p",{className:"tarif-bilgi", textContent:bilgi}),
+      ul,
+      el("div",{className:"kart-alt"}, duzenle, cikar)));
+  }
+}
+
+function listeCiz(){
+  const alan = $("liste");
+  alan.replaceChildren();
+  const hazir = Boolean(kisiSayisi && yemekler.length);
+  $("yazdirBtn").disabled = !hazir;
+  $("yazBaslik").textContent = "";
+  if(!hazir){
+    $("listeOzet").textContent = !kisiSayisi ? "Listeyi görmek için geçerli bir kişi sayısı girin." : "Listeyi oluşturmak için en az bir yemek ekleyin.";
+    return;
+  }
+  const kalemler = alisverisHesapla();
+  $("listeOzet").textContent = `${sayi(kisiSayisi,0)} kişi, ${yemekler.length} yemek, ${kalemler.length} kalem malzeme`;
+  $("yazBaslik").textContent = `İmece Sofrası, ${new Date().toLocaleDateString("tr-TR")}. Menü: ${yemekler.map(y => y.ad).join(", ")}`;
+
+  const gruplu = new Map();
+  for(const k of kalemler){
+    const grup = k.ad === "su" ? "Mutfakta hazır olsun" : GRUPLAR.find(g => g[1].test(k.ad))[0];
+    if(!gruplu.has(grup)) gruplu.set(grup, []);
+    gruplu.get(grup).push(k);
+  }
+  const sira = ["Et, tavuk ve balık","Bakliyat, tahıl ve kuru gıda","Sebze ve meyve","Süt ürünleri ve yumurta",
+                "Yağ, salça, baharat ve tatlandırıcı","Diğer","Mutfakta hazır olsun"];
+  for(const grup of sira){
+    if(!gruplu.has(grup)) continue;
+    const ul = el("ul");
+    for(const k of gruplu.get(grup)){
+      const kutu = el("input",{type:"checkbox", checked:isaretli.has(k.ad)});
+      kutu.onchange = () => kutu.checked ? isaretli.add(k.ad) : isaretli.delete(k.ad);
+      ul.append(el("li",{}, el("label",{}, kutu,
+        el("span",{}, basHarf(k.ad), el("span",{className:"kaynak", textContent:[...k.yemekler].join(", ")})),
+        el("span",{className:"miktar", textContent:toplamYaz(k)}))));
+    }
+    alan.append(el("div",{className:"grup"}, el("h3",{textContent:grup}), ul));
+  }
+}
+
+function ciz(){ kartlariCiz(); listeCiz(); }
+
+/* ===== Kişi sayısı ===== */
+function kisiOku(){
+  const n = sayiOku($("kisi").value);
+  const gecerli = gecerliKisi(n);
+  kisiSayisi = gecerli ? n : null;
+  $("kisi").setAttribute("aria-invalid", !gecerli);
+  $("kisiHata").textContent = gecerli ? "" :
+    $("kisi").value.trim() === "" ? "Kişi sayısını yazın." : "Kişi sayısı 1 ile 100.000 arasında bir tam sayı olmalı.";
+  if(gecerli) kaydet();
+  ciz();
+}
+function kisiAyarla(n){ $("kisi").value = n; kisiOku(); }
+
+/* ===== Bildirim, çıkarma ve geri alma ===== */
+let zamanlayici;
+function bildir(mesaj, geriAl){
+  const kutu = $("bildirim");
+  kutu.replaceChildren(el("span",{textContent:mesaj}));
+  if(geriAl) kutu.append(el("button",{type:"button", textContent:"Geri al", onclick:() => { geriAl(); kutu.hidden = true; }}));
+  kutu.hidden = false;
+  clearTimeout(zamanlayici);
+  zamanlayici = setTimeout(() => kutu.hidden = true, 7000);
+}
+function yemekCikar(id){
+  const i = yemekler.findIndex(y => y.id === id);
+  if(i < 0) return;
+  const [silinen] = yemekler.splice(i,1);
+  kaydet(); ciz();
+  bildir(`${silinen.ad} listeden çıkarıldı.`, () => {
+    if(yemekler.some(y => y.id === silinen.id)) return;
+    yemekler.splice(i,0,silinen); kaydet(); ciz();
+  });
+}
+
+/* ===== Yemek ekleme ve düzenleme formu ===== */
+function satirEkle(mal){
+  const ad = el("input",{className:"m-ad", maxLength:50, value:mal?.ad || "", placeholder:"Örn. Nohut"});
+  const miktar = el("input",{className:"m-miktar", inputMode:"decimal", value:mal ? String(mal.miktar).replace(".",",") : "", placeholder:"1,5"});
+  const birim = el("select",{className:"m-birim"}, ...Object.keys(BIRIMLER).map(b => el("option",{value:b, textContent:b})));
+  birim.value = mal?.birim || "g";
+  const sil = el("button",{type:"button", className:"sil", textContent:"×", title:"Satırı sil"});
+  sil.setAttribute("aria-label","Malzeme satırını sil");
+  const satir = el("div",{className:"satir"},
+    el("label",{className:"alan"},"Malzeme", ad),
+    el("label",{className:"alan"},"Miktar", miktar),
+    el("label",{className:"alan"},"Birim", birim), sil);
+  sil.onclick = () => satir.remove();
+  $("satirlar").append(satir);
+  return ad;
+}
+
+function formAc(yemek){
+  duzenlenenId = yemek?.id || null;
+  $("form").reset();
+  $("formBaslik").textContent = yemek ? "Yemeği düzenle" : "Yemek ekle";
+  $("fAd").value = yemek?.ad || "";
+  $("fKisi").value = yemek?.kisi || "";
+  $("satirlar").replaceChildren();
+  $("formHata").replaceChildren();
+  $("form").querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
+  (yemek ? yemek.malzemeler : [null,null,null]).forEach(satirEkle);
+  $("pencere").showModal();
+  $("fAd").focus();
+}
+
+function formKaydet(olay){
+  olay.preventDefault();
+  const hatalar = [];
+  let ilkHatali = null;
+  $("form").querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
+  const hata = (alan, mesaj) => {
+    hatalar.push(mesaj);
+    if(alan){ alan.setAttribute("aria-invalid","true"); ilkHatali ||= alan; }
+  };
+
+  const ad = $("fAd").value.trim().replace(/\s+/g," ");
+  if(!ad) hata($("fAd"), "Yemeğin adını yazın.");
+  else if(yemekler.some(y => y.id !== duzenlenenId && sade(y.ad) === sade(ad)))
+    hata($("fAd"), "Bu adda bir yemek zaten var. Farklı bir ad yazın.");
+
+  const kisi = sayiOku($("fKisi").value);
+  if(!gecerliKisi(kisi)) hata($("fKisi"), "Tarifin kaç kişilik olduğunu tam sayı olarak yazın (en az 1).");
+
+  const malzemeler = [];
+  let doluSatir = 0;
+  [...$("satirlar").children].forEach((satir, i) => {
+    const adAlan = satir.querySelector(".m-ad"), mikAlan = satir.querySelector(".m-miktar");
+    const mAd = adAlan.value.trim().replace(/\s+/g," "), yazi = mikAlan.value.trim();
+    if(!mAd && !yazi) return;               // tamamen boş satır sayılmaz
+    doluSatir++;
+    const miktar = sayiOku(yazi);
+    if(!mAd) hata(adAlan, `${i+1}. satır: malzeme adını yazın.`);
+    if(!(miktar > 0 && miktar <= 1e6)) hata(mikAlan, `${i+1}. satır: miktar 0'dan büyük bir sayı olmalı (örn. 2 veya 1,5).`);
+    malzemeler.push({ad:mAd, miktar, birim:satir.querySelector(".m-birim").value});
+  });
+  if(!doluSatir) hata($("satirlar").querySelector(".m-ad"), "En az bir malzeme ekleyin.");
+
+  $("formHata").replaceChildren(...hatalar.map(h => el("li",{textContent:h})));
+  if(hatalar.length){ ilkHatali?.focus(); return; }
+
+  const yeni = {id:duzenlenenId || "y" + Date.now(), ad, kisi, malzemeler};
+  const i = yemekler.findIndex(y => y.id === duzenlenenId);
+  i >= 0 ? yemekler[i] = yeni : yemekler.push(yeni);
+  kaydet(); ciz();
+  $("pencere").close();
+  bildir(`${ad} kaydedildi.`);
+}
+
+/* ===== Başlangıç ===== */
+document.querySelectorAll("[data-adim]").forEach(d => d.onclick = () => {
+  const simdiki = kisiSayisi ?? 0;
+  kisiAyarla(Math.min(100000, Math.max(1, simdiki + Number(d.dataset.adim))));
+});
+document.querySelectorAll("[data-kisi]").forEach(d => d.onclick = () => kisiAyarla(d.dataset.kisi));
+$("kisi").addEventListener("input", kisiOku);
+$("yeniBtn").onclick = () => formAc(null);
+$("satirEkle").onclick = () => satirEkle().focus();
+$("vazgec").onclick = () => $("pencere").close();
+$("form").addEventListener("submit", formKaydet);
+$("yazdirBtn").onclick = () => window.print();
+$("geriYukle").onclick = () => {
+  const eksik = ORNEKLER.filter(o => !yemekler.some(y => y.id === o.id || sade(y.ad) === sade(o.ad)));
+  yemekler.push(...kopya(eksik));
+  kaydet(); ciz();
+  bildir(eksik.length ? `${eksik.length} örnek yemek geri getirildi.` : "Örnek yemeklerin hepsi zaten listede.");
+};
+
+yukle();
+$("kisi").value = kisiSayisi;
+ciz();
+</script>
+</body>
+</html>
