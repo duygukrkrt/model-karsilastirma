@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toplu Yemek Malzeme Hesaplayıcı</title>
+  <style>
+    :root {
+      --primary: #c45c26;
+      --primary-dark: #a34a1e;
+      --bg: #faf6f1;
+      --card: #ffffff;
+      --text: #2c2c2c;
+      --muted: #6b6b6b;
+      --border: #e8ddd3;
+      --accent: #2d6a4f;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #d4783a 100%);
+      color: white;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .controls {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .control-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .person-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .person-input-wrap input[type="number"] {
+      width: 110px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.5rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      color: var(--primary);
+      background: #fffaf5;
+      transition: border-color 0.2s;
+    }
+
+    .person-input-wrap input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-step {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-step:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-step:active {
+      transform: scale(0.95);
+    }
+
+    .base-info {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .base-info strong {
+      color: var(--accent);
+    }
+
+    .dishes {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .dish-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .dish-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      background: linear-gradient(90deg, #fff8f0 0%, #fff 100%);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dish-icon {
+      font-size: 2rem;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .dish-title {
+      flex: 1;
+    }
+
+    .dish-title h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .dish-title span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .dish-toggle {
+      font-size: 1.3rem;
+      color: var(--muted);
+      transition: transform 0.25s;
+    }
+
+    .dish-card.open .dish-toggle {
+      transform: rotate(180deg);
+    }
+
+    .dish-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .dish-card.open .dish-body {
+      max-height: 800px;
+    }
+
+    .ingredients {
+      padding: 1.2rem 1.4rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.6rem 1.5rem;
+    }
+
+    .ingredient {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+
+    .ingredient:last-child {
+      border-bottom: none;
+    }
+
+    .ing-name {
+      color: var(--text);
+    }
+
+    .ing-amount {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      margin-left: 0.75rem;
+    }
+
+    .portion-note {
+      padding: 0 1.4rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 560px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .person-input-wrap {
+        justify-content: center;
+      }
+      .ingredients {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍲 Toplu Yemek Malzeme Hesaplayıcı</h1>
+    <p>Kişi sayısını girin, malzemeler otomatik ayarlansın</p>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <div class="control-group">
+        <label>Kişi Sayısı</label>
+        <div class="person-input-wrap">
+          <button class="btn-step" onclick="changePeople(-1)" aria-label="Azalt">−</button>
+          <input type="number" id="people" value="20" min="1" max="500" oninput="updateAll()">
+          <button class="btn-step" onclick="changePeople(1)" aria-label="Artır">+</button>
+        </div>
+      </div>
+      <div class="base-info">
+        Tarifler <strong>4 kişilik</strong> baz alınarak hesaplanır.<br>
+        Miktarlar yuvarlanarak gösterilir.
+      </div>
+    </div>
+
+    <div class="dishes" id="dishes"></div>
+  </div>
+
+  <footer>
+    Cemiyet, düğün, iftar ve toplu yemekler için pratik malzeme hesabı
+  </footer>
+
+  <script>
+    // 4 kişilik baz tarifler
+    const recipes = [
+      {
+        id: 'mercimek',
+        name: 'Mercimek Çorbası',
+        icon: '🥣',
+        note: 'Yanında limon ve kırmızı biber yağı ile servis edilir.',
+        ingredients: [
+          { name: 'Kırmızı mercimek', base: 200, unit: 'g' },
+          { name: 'Soğan', base: 1, unit: 'adet' },
+          { name: 'Havuç', base: 1, unit: 'adet' },
+          { name: 'Patates', base: 1, unit: 'adet' },
+          { name: 'Sıvı yağ', base: 3, unit: 'yemek kaşığı' },
+          { name: 'Tuz', base: 1, unit: 'çay kaşığı' },
+          { name: 'Karabiber', base: 0.5, unit: 'çay kaşığı' },
+          { name: 'Kimyon', base: 0.5, unit: 'çay kaşığı' },
+          { name: 'Su / et suyu', base: 1.5, unit: 'litre' },
+        ]
+      },
+      {
+        id: 'pilav',
+        name: 'Tereyağlı Pilav',
+        icon: '🍚',
+        note: 'Şehriyeli veya sade olarak tercih edilebilir.',
+        ingredients: [
+          { name: 'Pirinç (baldo / osmancık)', base: 400, unit: 'g' },
+          { name: 'Tereyağı', base: 60, unit: 'g' },
+          { name: 'Sıvı yağ', base: 2, unit: 'yemek kaşığı' },
+          { name: 'Tuz', base: 1.5, unit: 'çay kaşığı' },
+          { name: 'Su', base: 600, unit: 'ml' },
+          { name: 'Şehriye (isteğe bağlı)', base: 40, unit: 'g' },
+        ]
+      },
+      {
+        id: 'kofte',
+        name: 'İzmir Köfte',
+        icon: '🍖',
+        note: 'Fırında pişirilir. Yanına patates ve domates eklenir.',
+        ingredients: [
+          { name: 'Kıyma (dana / karışık)', base: 500, unit: 'g' },
+          { name: 'Soğan', base: 1, unit: 'adet' },
+          { name: 'Bayat ekmek içi', base: 2, unit: 'dilim' },
+          { name: 'Yumurta', base: 1, unit: 'adet' },
+          { name: 'Maydanoz', base: 0.5, unit: 'demet' },
+          { name: 'Tuz', base: 1.5, unit: 'çay kaşığı' },
+          { name: 'Karabiber', base: 1, unit: 'çay kaşığı' },
+          { name: 'Kimyon', base: 1, unit: 'çay kaşığı' },
+          { name: 'Patates', base: 4, unit: 'adet' },
+          { name: 'Domates', base: 3, unit: 'adet' },
+          { name: 'Biber', base: 2, unit: 'adet' },
+          { name: 'Sıvı yağ', base: 4, unit: 'yemek kaşığı' },
+        ]
+      },
+      {
+        id: 'salata',
+        name: 'Mevsim Salata',
+        icon: '🥗',
+        note: 'Nar ekşisi veya limon ile soslanabilir.',
+        ingredients: [
+          { name: 'Marul / kıvırcık', base: 1, unit: 'adet' },
+          { name: 'Domates', base: 3, unit: 'adet' },
+          { name: 'Salatalık', base: 2, unit: 'adet' },
+          { name: 'Soğan', base: 0.5, unit: 'adet' },
+          { name: 'Maydanoz', base: 0.5, unit: 'demet' },
+          { name: 'Zeytinyağı', base: 4, unit: 'yemek kaşığı' },
+          { name: 'Limon suyu', base: 2, unit: 'yemek kaşığı' },
+          { name: 'Tuz', base: 1, unit: 'çay kaşığı' },
+          { name: 'Nar ekşisi (isteğe bağlı)', base: 1, unit: 'yemek kaşığı' },
+        ]
+      },
+      {
+        id: 'cacik',
+        name: 'Cacık',
+        icon: '🥒',
+        note: 'Soğuk servis edilir. Nane ile süslenir.',
+        ingredients: [
+          { name: 'Yoğurt', base: 500, unit: 'g' },
+          { name: 'Salatalık', base: 2, unit: 'adet' },
+          { name: 'Sarımsak', base: 2, unit: 'diş' },
+          { name: 'Nane (kuru veya taze)', base: 1, unit: 'çay kaşığı' },
+          { name: 'Tuz', base: 1, unit: 'çay kaşığı' },
+          { name: 'Zeytinyağı', base: 1, unit: 'yemek kaşığı' },
+          { name: 'Su (kıvam için)', base: 100, unit: 'ml' },
+        ]
+      },
+      {
+        id: 'sutlac',
+        name: 'Fırın Sütlaç',
+        icon: '🍮',
+        note: 'Tatlı olarak ideal. Üzeri kızarana kadar fırınlanır.',
+        ingredients: [
+          { name: 'Süt', base: 1, unit: 'litre' },
+          { name: 'Pirinç', base: 80, unit: 'g' },
+          { name: 'Şeker', base: 150, unit: 'g' },
+          { name: 'Nişasta', base: 20, unit: 'g' },
+          { name: 'Vanilya', base: 1, unit: 'paket' },
+          { name: 'Tarçın (üzerine)', base: 0.5, unit: 'çay kaşığı' },
+        ]
+      }
+    ];
+
+    function formatAmount(value, unit) {
+      // Akıllı yuvarlama
+      if (unit === 'adet' || unit === 'diş' || unit === 'dilim' || unit === 'demet' || unit === 'paket') {
+        // Küçük sayılarda yarım göster, büyükte yuvarla
+        if (value < 1) return (Math.round(value * 2) / 2).toLocaleString('tr-TR');
+        if (value < 10) return (Math.round(value * 2) / 2).toLocaleString('tr-TR');
+        return Math.round(value).toLocaleString('tr-TR');
+      }
+      if (unit === 'litre' || unit === 'ml') {
+        if (value >= 1000 && unit === 'ml') {
+          return (Math.round(value / 100) / 10).toLocaleString('tr-TR') + ' litre';
+        }
+        if (value < 1) return (Math.round(value * 100) / 100).toLocaleString('tr-TR');
+        return (Math.round(value * 10) / 10).toLocaleString('tr-TR');
+      }
+      // gram, kaşık vs.
+      if (value < 10) return (Math.round(value * 10) / 10).toLocaleString('tr-TR');
+      if (value < 100) return Math.round(value).toLocaleString('tr-TR');
+      return Math.round(value / 5) * 5; // 5'in katlarına yuvarla
+    }
+
+    function getDisplayUnit(value, unit) {
+      if (unit === 'ml' && value >= 1000) return '';
+      return unit;
+    }
+
+    function changePeople(delta) {
+      const input = document.getElementById('people');
+      let val = parseInt(input.value) || 1;
+      val = Math.max(1, Math.min(500, val + delta));
+      input.value = val;
+      updateAll();
+    }
+
+    function updateAll() {
+      const people = Math.max(1, parseInt(document.getElementById('people').value) || 1);
+      const scale = people / 4;
+
+      const container = document.getElementById('dishes');
+      container.innerHTML = '';
+
+      recipes.forEach((recipe, idx) => {
+        const card = document.createElement('div');
+        card.className = 'dish-card' + (idx === 0 ? ' open' : '');
+        card.id = recipe.id;
+
+        const ingredientsHtml = recipe.ingredients.map(ing => {
+          const scaled = ing.base * scale;
+          const amount = formatAmount(scaled, ing.unit);
+          const unit = getDisplayUnit(scaled, ing.unit);
+          return `
+            <div class="ingredient">
+              <span class="ing-name">${ing.name}</span>
+              <span class="ing-amount">${amount} ${unit}</span>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="dish-header" onclick="toggleDish('${recipe.id}')">
+            <div class="dish-icon">${recipe.icon}</div>
+            <div class="dish-title">
+              <h2>${recipe.name}</h2>
+              <span>${people} kişilik miktar</span>
+            </div>
+            <div class="dish-toggle">▼</div>
+          </div>
+          <div class="dish-body">
+            <div class="ingredients">${ingredientsHtml}</div>
+            <div class="portion-note">${recipe.note}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleDish(id) {
+      const card = document.getElementById(id);
+      card.classList.toggle('open');
+    }
+
+    // Başlangıç
+    updateAll();
+  </script>
+</body>
+</html>
