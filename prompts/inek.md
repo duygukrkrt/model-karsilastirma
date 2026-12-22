@@ -1,7 +1,7 @@
 # İnekler (ürün)
 
 ## P0
-Küçük çiftliklerdeki ineklerin sağlığını takip eden bir uygulama yapıyorum. Uygulamanın içindeki yazıları yazar mısın? 3 tane karşılama ekranı, 2 hata mesajı ve 1 tane de aşı hatırlatma bildirimi lazım.
+küçük çiftliklerdeki ineklerin sağlığını takip eden bir uygulama yapmak istiyorum. uygulamanın içindeki yazıları yaz. 3 tane karşılama ekranı. 2 hata mesajı. 1 tane de aşı hatırlatma bildirimi olsun istiyorum.
 
 ## P1
 - Prompt'u yazdıran model: ChatGPT
