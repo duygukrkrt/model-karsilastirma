@@ -2,7 +2,7 @@
 
 ## P0
 topluluk gezisi için bi afiş istiyorum.a4 boyutunda olsun. başlığı "Topluluk Gezisi" olsun. yer abant gölü, tarih 17 ocak pazar, saat 08.30, buluşma yeri okul önü. bir de konuya uygun bir çizim olsun. 
-## P1
+## P1 
 - Prompt'u yazdıran model: ChatGPT
 - Modele verdiğim metin:
   
