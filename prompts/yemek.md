@@ -1,7 +1,7 @@
 # Toplu yemekler (kod)
 
 ## P0
-Toplu yemeklerde, mesela cemiyetlerde, kişi sayısına göre yemek hazırlanıyor. Bunun için bir web sayfası yapar mısın? En az 5 yemek göstersin, kişi sayısını yazınca her yemeğin malzeme miktarları ona göre değişsin. Tek sayfa olsun.
+cemiyet gibi toplu yemeklerde kişi sayısına göre yemek hazırlanıyor ya bunun için bir web sayfası yap. en az 5 yemek göstersin. kişi sayısını yazınca her yemeğin malzeme miktarları ona göre değişsin. tek sayfa olsun.
 
 ## P1
 - Prompt'u yazdıran model: ChatGPT
