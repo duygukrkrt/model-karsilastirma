@@ -11,7 +11,7 @@ Toplu yemeklerde, mesela cemiyetlerde, kişi sayısına göre yemek hazırlanıy
 Cemiyet, düğün, okul gibi toplu yemeklerde yemekler kişi sayısına göre hazırlanıyor. Bir yapay zeka modeline tek sayfalık bir web sayfası yaptırmak istiyorum: kişi sayısı girilince en az 5 yemeğin malzeme miktarlarını ölçekleyen bir sayfa. Bunun için en iyi promptu yaz. Yalnızca promptu ver.
 ```
 
-- Modelin yazdığı prompt:
+- Modelin yazdığı prompt:ChatGPT
   
 ```
 Tek sayfalık, modern, kullanıcı dostu ve tamamen işlevsel bir **Toplu Yemek Malzeme Hesaplama Web Uygulaması** geliştir.
@@ -109,7 +109,7 @@ Son olarak, oluşturduğun kodu tek bir `index.html` dosyası olarak sun ve nas�
   
 
 ## P2
-- Prompt'u yazdıran model:
+- Prompt'u yazdıran model:ChatGPT
 - Modele verdiğim metin:
 
 ```
@@ -178,7 +178,7 @@ Uygulamada şu özellikler bulunmalı:
 - Kodun ardından uygulamanın nasıl çalıştırılacağını kısaca açıkla.
 ```
 ## P3
-- Prompt'u yazdıran model:
+- Prompt'u yazdıran model:ChatGPT
 - Modele verdiğim metin:
 ```
 Cemiyet, düğün, okul gibi toplu yemeklerde yemekler kişi sayısına göre hazırlanıyor. Bir yapay zeka modeline tek sayfalık bir web sayfası yaptıracağım: kişi sayısı girilince en az 5 yemeğin malzeme miktarlarını ölçekleyen bir sayfa. Bunun için bir prompt yaz. Promptta şu beş bölüm olsun:
