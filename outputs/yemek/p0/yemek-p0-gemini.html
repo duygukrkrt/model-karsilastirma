@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cemiyet Mutfağı — Toplu Yemek Hesaplayıcı</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            sage: {
+              DEFAULT: '#7A9A7E',
+              light: '#EAF0EB',
+              dark: '#5D7A61',
+            },
+            terracotta: {
+              DEFAULT: '#D98A6C',
+              light: '#F7EAE4',
+              dark: '#BA6D50',
+            },
+            sand: '#EAE3D9',
+            charcoal: '#3A3532',
+            muted: '#6E6660',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -4px rgba(58, 53, 50, 0.06)',
+            card: '0 2px 12px -2px rgba(58, 53, 50, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #3A3532;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-image: radial-gradient(rgba(122, 154, 126, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Hide number input spinners for cleaner look */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDFBF7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8CFC2;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7A9A7E;
+    }
+
+    /* Print Styles for clean PDF / Shopping List printing */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #1F1B18 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .dish-card.excluded-dish {
+        display: none !important;
+      }
+      .shadow-soft, .shadow-card {
+        box-shadow: none !important;
+      }
+      .sticky-control {
+        position: static !important;
+        border: 1px solid #EAE3D9 !important;
+        margin-bottom: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sage-light selection:text-sage-dark">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 ease-out">
+    <div class="flex items-center gap-3 rounded-2xl bg-charcoal px-5 py-3.5 text-cream shadow-lg">
+      <svg class="h-5 w-5 text-sage shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message" class="text-sm font-medium">Alışveriş listesi panoya kopyalandı!</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- Header / Hero -->
+    <header class="mb-8 text-center">
+      <div class="mx-auto mb-3 inline-flex items-center gap-2 rounded-full border border-sand bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-sage-dark shadow-card">
+        <svg class="h-3.5 w-3.5 text-terracotta" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span>Geleneksel Toplu Yemek Planlayıcı</span>
+      </div>
+      <h1 class="font-display text-4xl font-bold tracking-tight text-charcoal sm:text-5xl">
+        Cemiyet Mutfağı
+      </h1>
+      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Düğün, mevlüt, sünnet ve hayır yemekleri için kişi sayısını girin; her yemeğin malzeme miktarları ve toplam alışveriş listeniz anında hesaplansın.
+      </p>
+    </header>
+
+    <!-- Sticky Control Bar -->
+    <section class="sticky-control sticky top-3 z-30 mb-8 rounded-3xl border border-sand bg-white/95 p-4 shadow-soft backdrop-blur-md sm:p-5">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        
+        <!-- Guest Count Input -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <label for="guest-count" class="flex items-center gap-2 text-sm font-semibold text-charcoal">
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-sage-light text-sage-dark">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </span>
+            Kişi Sayısı:
+          </label>
+          <div class="relative flex items-center">
+            <button type="button" onclick="adjustGuests(-10)" class="no-print flex h-11 w-10 items-center justify-center rounded-l-2xl border border-r-0 border-sand bg-cream text-muted transition hover:bg-sage-light hover:text-sage-dark" aria-label="10 azalt">
+              −
+            </button>
+            <input
+              id="guest-count"
+              type="number"
+              min="1"
+              max="10000"
+              value="100"
+              class="h-11 w-24 border border-sand bg-white text-center text-lg font-bold text-charcoal outline-none transition focus:border-sage focus:ring-2 focus:ring-sage-light"
+            />
+            <button type="button" onclick="adjustGuests(10)" class="no-print flex h-11 w-10 items-center justify-center rounded-r-2xl border border-l-0 border-sand bg-cream text-muted transition hover:bg-sage-light hover:text-sage-dark" aria-label="10 artır">
+              +
+            </button>
+          </div>
+          <span class="hidden text-sm font-medium text-muted sm:inline">kişilik</span>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <span class="mr-1 text-xs font-medium text-muted">Hızlı Seçim:</span>
+          <button type="button" data-preset="50" class="preset-btn rounded-xl border border-sand bg-cream px-3 py-1.5 text-sm font-semibold text-charcoal transition hover:border-sage hover:bg-sage-light">50</button>
+          <button type="button" data-preset="100" class="preset-btn rounded-xl border border-sage bg-sage px-3 py-1.5 text-sm font-semibold text-white transition">100</button>
+          <button type="button" data-preset="250" class="preset-btn rounded-xl border border-sand bg-cream px-3 py-1.5 text-sm font-semibold text-charcoal transition hover:border-sage hover:bg-sage-light">250</button>
+          <button type="button" data-preset="500" class="preset-btn rounded-xl border border-sand bg-cream px-3 py-1.5 text-sm font-semibold text-charcoal transition hover:border-sage hover:bg-sage-light">500</button>
+          <button type="button" data-preset="1000" class="preset-btn rounded-xl border border-sand bg-cream px-3 py-1.5 text-sm font-semibold text-charcoal transition hover:border-sage hover:bg-sage-light">1.000</button>
+        </div>
+
+        <!-- Unit Toggle -->
+        <div class="no-print flex items-center gap-2 border-t border-sand pt-3 lg:border-t-0 lg:border-l lg:pl-4 lg:pt-0">
+          <label class="flex cursor-pointer items-center gap-2 text-xs font-semibold text-muted select-none">
+            <input id="auto-unit-toggle" type="checkbox" checked class="h-4 w-4 rounded border-sand accent-sage" />
+            <span>Otomatik birim (kg / L)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters & Info Strip -->
+    <div class="no-print mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-2" id="category-filters">
+        <button type="button" data-category="Tümü" class="filter-chip rounded-full border border-charcoal bg-charcoal px-4 py-1.5 text-sm font-medium text-white transition">Tümü (6)</button>
+        <button type="button" data-category="Ana Yemek" class="filter-chip rounded-full border border-sand bg-white px-4 py-1.5 text-sm font-medium text-charcoal transition hover:border-sage">Ana Yemek</button>
+        <button type="button" data-category="Çorba" class="filter-chip rounded-full border border-sand bg-white px-4 py-1.5 text-sm font-medium text-charcoal transition hover:border-sage">Çorba</button>
+        <button type="button" data-category="Yardımcı" class="filter-chip rounded-full border border-sand bg-white px-4 py-1.5 text-sm font-medium text-charcoal transition hover:border-sage">Yardımcı</button>
+        <button type="button" data-category="Salata" class="filter-chip rounded-full border border-sand bg-white px-4 py-1.5 text-sm font-medium text-charcoal transition hover:border-sage">Salata</button>
+        <button type="button" data-category="Tatlı" class="filter-chip rounded-full border border-sand bg-white px-4 py-1.5 text-sm font-medium text-charcoal transition hover:border-sage">Tatlı</button>
+      </div>
+      <div class="text-xs font-medium text-muted">
+        <span id="selected-count-label" class="font-bold text-sage-dark">6</span> yemek alışveriş listesine dahil
+      </div>
+    </div>
+
+    <!-- Dishes Grid -->
+    <main id="dishes-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <!-- Cards rendered dynamically by JS -->
+    </main>
+
+    <!-- Aggregated Shopping List Section -->
+    <section id="shopping-list-section" class="print-break-inside-avoid mt-12 rounded-3xl border border-sand bg-white p-6 shadow-soft sm:p-8">
+      <div class="mb-6 flex flex-col gap-4 border-b border-sand pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-terracotta-light px-3 py-1 text-xs font-semibold text-terracotta-dark">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Birleştirilmiş İhtiyaç Tablosu
+          </span>
+          <h2 class="mt-2 font-display text-2xl font-bold text-charcoal sm:text-3xl">
+            Toplam Alışveriş Listesi
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Menünüzde seçili olan <strong id="summary-dish-count" class="text-charcoal">6</strong> yemek için <strong id="summary-guest-count" class="text-charcoal">100</strong> kişilik toplam malzeme miktarları.
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="copyShoppingList()" class="inline-flex items-center gap-2 rounded-2xl border border-sage bg-sage-light px-4 py-2.5 text-sm font-semibold text-sage-dark transition hover:bg-sage hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Listeyi Kopyala
+          </button>
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 rounded-2xl bg-charcoal px-4 py-2.5 text-sm font-semibold text-cream transition hover:bg-sage-dark">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Yazdır / PDF Al
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-shopping-list" class="hidden rounded-2xl border border-dashed border-sand bg-cream p-10 text-center">
+        <p class="font-medium text-muted">Alışveriş listesi oluşturmak için yukarıdaki kartlardan en az bir yemek seçin.</p>
+      </div>
+
+      <!-- Aggregated Grid -->
+      <div id="shopping-list-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="no-print mt-10 border-t border-sand pt-6 text-center text-xs text-muted">
+      <p>Miktarlar standart toplu yemek porsiyonları baz alınarak tahmini olarak hesaplanmıştır. Kazanın boyutuna ve ikram cömertliğine göre %5–10 fire payı eklemeniz önerilir.</p>
+    </footer>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Recipe Data (quantities are per 1 person)
+    const DISHES = [
+      {
+        id: 'etli-nohut',
+        name: 'Etli Nohut',
+        category: 'Ana Yemek',
+        badgeColor: 'bg-terracotta-light text-terracotta-dark',
+        note: '1 porsiyon ~250 g (sulu)',
+        selected: true,
+        ingredients: [
+          { name: 'Nohut (kuru)', qtyPerPerson: 70, unit: 'g' },
+          { name: 'Kuşbaşı Dana Eti', qtyPerPerson: 45, unit: 'g' },
+          { name: 'Kuru Soğan', qtyPerPerson: 30, unit: 'g' },
+          { name: 'Domates Salçası', qtyPerPerson: 8, unit: 'g' },
+          { name: 'Biber Salçası', qtyPerPerson: 3, unit: 'g' },
+          { name: 'Sıvı Yağ', qtyPerPerson: 10, unit: 'ml' },
+          { name: 'Tereyağı', qtyPerPerson: 5, unit: 'g' },
+          { name: 'Tuz', qtyPerPerson: 2.5, unit: 'g' },
+          { name: 'Su', qtyPerPerson: 180, unit: 'ml' },
+        ]
+      },
+      {
+        id: 'pirinc-pilavi',
+        name: 'Pirinç Pilavı (Şehriyeli)',
+        category: 'Yardımcı',
+        badgeColor: 'bg-sage-light text-sage-dark',
+        note: '1 porsiyon ~180 g',
+        selected: true,
+        ingredients: [
+          { name: 'Baldo Pirinç', qtyPerPerson: 80, unit: 'g' },
+          { name: 'Arpa Şehriye', qtyPerPerson: 10, unit: 'g' },
+          { name: 'Tereyağı', qtyPerPerson: 10, unit: 'g' },
+          { name: 'Sıvı Yağ', qtyPerPerson: 8, unit: 'ml' },
+          { name: 'Tuz', qtyPerPerson: 2, unit: 'g' },
+          { name: 'Et / Tavuk Suyu', qtyPerPerson: 140, unit: 'ml' },
+        ]
+      },
+      {
+        id: 'ezogelin-corbasi',
+        name: 'Ezogelin Çorbası',
+        category: 'Çorba',
+        badgeColor: 'bg-amber-50 text-amber-800',
+        note: '1 kase ~250 ml',
+        selected: true,
+        ingredients: [
+          { name: 'Kırmızı Mercimek', qtyPerPerson: 30, unit: 'g' },
+          { name: 'Pirinç (çorbalık)', qtyPerPerson: 8, unit: 'g' },
+          { name: 'Bulgur (ince)', qtyPerPerson: 8, unit: 'g' },
+          { name: 'Kuru Soğan', qtyPerPerson: 20, unit: 'g' },
+          { name: 'Domates Salçası', qtyPerPerson: 5, unit: 'g' },
+          { name: 'Sıvı Yağ', qtyPerPerson: 8, unit: 'ml' },
+          { name: 'Tereyağı', qtyPerPerson: 4, unit: 'g' },
+          { name: 'Kuru Nane', qtyPerPerson: 1, unit: 'g' },
+          { name: 'Tuz', qtyPerPerson: 2, unit: 'g' },
+          { name: 'Su', qtyPerPerson: 220, unit: 'ml' },
+        ]
+      },
+      {
+        id: 'etli-keskek',
+        name: 'Etli Keşkek',
+        category: 'Ana Yemek',
+        badgeColor: 'bg-terracotta-light text-terracotta-dark',
+        note: 'Geleneksel düğün usulü ~250 g',
+        selected: true,
+        ingredients: [
+          { name: 'Aşurelik Buğday (yarma)', qtyPerPerson: 75, unit: 'g' },
+          { name: 'Kuşbaşı Dana Eti', qtyPerPerson: 60, unit: 'g' },
+          { name: 'Tereyağı', qtyPerPerson: 15, unit: 'g' },
+          { name: 'Sıvı Yağ', qtyPerPerson: 6, unit: 'ml' },
+          { name: 'Toz Kırmızı Biber', qtyPerPerson: 1.5, unit: 'g' },
+          { name: 'Tuz', qtyPerPerson: 2.5, unit: 'g' },
+          { name: 'Su', qtyPerPerson: 240, unit: 'ml' },
+        ]
+      },
+      {
+        id: 'irmik-helvasi',
+        name: 'İrmik Helvası',
+        category: 'Tatlı',
+        badgeColor: 'bg-rose-50 text-rose-800',
+        note: '1 porsiyon ~110 g',
+        selected: true,
+        ingredients: [
+          { name: 'İrmik', qtyPerPerson: 35, unit: 'g' },
+          { name: 'Toz Şeker', qtyPerPerson: 35, unit: 'g' },
+          { name: 'Tereyağı', qtyPerPerson: 12, unit: 'g' },
+          { name: 'Sıvı Yağ', qtyPerPerson: 5, unit: 'ml' },
+          { name: 'Süt', qtyPerPerson: 60, unit: 'ml' },
+          { name: 'Su', qtyPerPerson: 40, unit: 'ml' },
+          { name: 'Çam Fıstığı', qtyPerPerson: 3, unit: 'g' },
+        ]
+      },
+      {
+        id: 'coban-salata',
+        name: 'Çoban Salata',
+        category: 'Salata',
+        badgeColor: 'bg-emerald-50 text-emerald-800',
+        note: '1 porsiyon ~130 g',
+        selected: true,
+        ingredients: [
+          { name: 'Domates', qtyPerPerson: 60, unit: 'g' },
+          { name: 'Salatalık', qtyPerPerson: 45, unit: 'g' },
+          { name: 'Yeşil Biber', qtyPerPerson: 15, unit: 'g' },
+          { name: 'Kuru Soğan', qtyPerPerson: 15, unit: 'g' },
+          { name: 'Maydanoz', qtyPerPerson: 0.04, unit: 'demet' },
+          { name: 'Zeytinyağı', qtyPerPerson: 8, unit: 'ml' },
+          { name: 'Limon', qtyPerPerson: 0.15, unit: 'adet' },
+          { name: 'Tuz', qtyPerPerson: 1, unit: 'g' },
+        ]
+      }
+    ];
+
+    // State
+    let guestCount = 100;
+    let activeCategory = 'Tümü';
+    let autoUnit = true;
+
+    // DOM Elements
+    const guestInput = document.getElementById('guest-count');
+    const autoUnitToggle = document.getElementById('auto-unit-toggle');
+    const dishesGrid = document.getElementById('dishes-grid');
+    const shoppingListGrid = document.getElementById('shopping-list-grid');
+    const emptyShoppingList = document.getElementById('empty-shopping-list');
+    const summaryDishCount = document.getElementById('summary-dish-count');
+    const summaryGuestCount = document.getElementById('summary-guest-count');
+    const selectedCountLabel = document.getElementById('selected-count-label');
+
+    // Turkish number formatter (comma for decimals, dot for thousands)
+    function formatNumber(num, maxDecimals = 2) {
+      return num.toLocaleString('tr-TR', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: maxDecimals
+      });
+    }
+
+    // Smart unit scaling
+    function formatQuantity(amount, unit) {
+      if (autoUnit) {
+        if (unit === 'g' && amount >= 1000) {
+          return `${formatNumber(amount / 1000, 2)} kg`;
+        }
+        if (unit === 'ml' && amount >= 1000) {
+          return `${formatNumber(amount / 1000, 2)} L`;
+        }
+      }
+      if (unit === 'adet' || unit === 'demet') {
+        const rounded = Math.ceil(amount);
+        return `${formatNumber(rounded, 0)} ${unit}`;
+      }
+      return `${formatNumber(amount, amount < 10 ? 1 : 0)} ${unit}`;
+    }
+
+    // Adjust guests with +/- buttons
+    function adjustGuests(delta) {
+      let next = guestCount + delta;
+      if (next < 1) next = 1;
+      if (next > 10000) next = 10000;
+      setGuestCount(next);
+    }
+
+    function setGuestCount(val) {
+      guestCount = Math.max(1, Math.min(10000, parseInt(val, 10) || 1));
+      guestInput.value = guestCount;
+      updatePresetButtons();
+      renderAll();
+    }
+
+    function updatePresetButtons() {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const presetVal = parseInt(btn.dataset.preset, 10);
+        if (presetVal === guestCount) {
+          btn.className = 'preset-btn rounded-xl border border-sage bg-sage px-3 py-1.5 text-sm font-semibold text-white transition';
+        } else {
+          btn.className = 'preset-btn rounded-xl border border-sand bg-cream px-3 py-1.5 text-sm font-semibold text-charcoal transition hover:border-sage hover:bg-sage-light';
+        }
+      });
+    }
+
+    // Toggle dish selection for shopping list
+    function toggleDish(dishId) {
+      const dish = DISHES.find(d => d.id === dishId);
+      if (dish) {
+        dish.selected = !dish.selected;
+        renderAll();
+      }
+    }
+
+    // Render Dish Cards
+    function renderDishes() {
+      const filtered = activeCategory === 'Tümü'
+        ? DISHES
+        : DISHES.filter(d => d.category === activeCategory);
+
+      dishesGrid.innerHTML = filtered.map(dish => {
+        const ingredientsHtml = dish.ingredients.map(ing => {
+          const total = ing.qtyPerPerson * guestCount;
+          return `
+            <li class="flex items-center justify-between gap-3 border-b border-dashed border-sand/80 py-2 last:border-b-0">
+              <span class="text-sm text-charcoal/90">${ing.name}</span>
+              <span class="shrink-0 rounded-lg bg-cream px-2.5 py-0.5 text-sm font-bold text-charcoal tabular-nums">
+                ${formatQuantity(total, ing.unit)}
+              </span>
+            </li>
+          `;
+        }).join('');
+
+        return `
+          <article class="dish-card print-break-inside-avoid flex flex-col rounded-3xl border transition-all duration-200 ${
+            dish.selected
+              ? 'border-sand bg-white shadow-card'
+              : 'excluded-dish border-sand/60 bg-cream/60 opacity-70'
+          }">
+            <div class="flex items-start justify-between gap-3 border-b border-sand/70 p-5 pb-4">
+              <div>
+                <span class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${dish.badgeColor}">
+                  ${dish.category}
+                </span>
+                <h3 class="mt-2 font-display text-xl font-bold text-charcoal">${dish.name}</h3>
+                <p class="mt-0.5 text-xs text-muted">${dish.note}</p>
+              </div>
+              <label class="no-print flex cursor-pointer items-center gap-1.5 rounded-xl border border-sand bg-cream px-2.5 py-1.5 text-xs font-semibold text-charcoal transition hover:border-sage" title="Menüye / Listeye dahil et">
+                <input
+                  type="checkbox"
+                  ${dish.selected ? 'checked' : ''}
+                  onchange="toggleDish('${dish.id}')"
+                  class="h-4 w-4 rounded border-sand accent-sage"
+                />
+                <span>Ekle</span>
+              </label>
+            </div>
+            <div class="flex-1 p-5 pt-3">
+              <ul>${ingredientsHtml}</ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Aggregate & Render Shopping List
+    function getAggregatedIngredients() {
+      const map = new Map();
+      DISHES.filter(d => d.selected).forEach(dish => {
+        dish.ingredients.forEach(ing => {
+          const key = `${ing.name}__${ing.unit}`;
+          const prev = map.get(key) || { name: ing.name, unit: ing.unit, total: 0 };
+          prev.total += ing.qtyPerPerson * guestCount;
+          map.set(key, prev);
+        });
+      });
+      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+    }
+
+    function renderShoppingList() {
+      const selectedDishes = DISHES.filter(d => d.selected);
+      const aggregated = getAggregatedIngredients();
+
+      selectedCountLabel.textContent = selectedDishes.length;
+      summaryDishCount.textContent = selectedDishes.length;
+      summaryGuestCount.textContent = formatNumber(guestCount, 0);
+
+      if (aggregated.length === 0) {
+        emptyShoppingList.classList.remove('hidden');
+        shoppingListGrid.innerHTML = '';
+        return;
+      }
+
+      emptyShoppingList.classList.add('hidden');
+      shoppingListGrid.innerHTML = aggregated.map(item => `
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-sand bg-cream/70 px-4 py-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-sage"></span>
+            <span class="truncate text-sm font-medium text-charcoal">${item.name}</span>
+          </div>
+          <span class="shrink-0 text-sm font-bold text-sage-dark tabular-nums">
+            ${formatQuantity(item.total, item.unit)}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderDishes();
+      renderShoppingList();
+    }
+
+    // Copy Shopping List to Clipboard
+    function copyShoppingList() {
+      const selectedDishes = DISHES.filter(d => d.selected);
+      const aggregated = getAggregatedIngredients();
+
+      if (aggregated.length === 0) {
+        showToast('Önce en az bir yemek seçmelisiniz.');
+        return;
+      }
+
+      const lines = [
+        `🍽️ CEMİYET MUTFAĞI — ALIŞVERİŞ LİSTESİ`,
+        `Kişi Sayısı: ${formatNumber(guestCount, 0)} kişilik`,
+        `Seçili Yemekler: ${selectedDishes.map(d => d.name).join(', ')}`,
+        `----------------------------------------`,
+        ...aggregated.map(item => `• ${item.name}: ${formatQuantity(item.total, item.unit)}`),
+        `----------------------------------------`,
+        `Not: Fire payı olarak %5–10 fazla almanız önerilir.`
+      ];
+
+      const text = lines.join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Alışveriş listesi panoya kopyalandı!');
+      } catch (err) {
+        showToast('Kopyalama başarısız oldu.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    // Event Listeners
+    guestInput.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val) && val >= 1) {
+        guestCount = Math.min(10000, val);
+        updatePresetButtons();
+        renderAll();
+      }
+    });
+
+    guestInput.addEventListener('blur', () => {
+      if (!guestInput.value || parseInt(guestInput.value, 10) < 1) {
+        setGuestCount(1);
+      }
+    });
+
+    autoUnitToggle.addEventListener('change', (e) => {
+      autoUnit = e.target.checked;
+      renderAll();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setGuestCount(parseInt(btn.dataset.preset, 10));
+      });
+    });
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeCategory = chip.dataset.category;
+        document.querySelectorAll('.filter-chip').forEach(c => {
+          if (c.dataset.category === activeCategory) {
+            c.className = 'filter-chip rounded-full border border-charcoal bg-charcoal px-4 py-1.5 text-sm font-medium text-white transition';
+          } else {
+            c.className = 'filter-chip rounded-full border border-sand bg-white px-4 py-1.5 text-sm font-medium text-charcoal transition hover:border-sage';
+          }
+        });
+        renderDishes();
+      });
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
