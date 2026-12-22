@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toplu Yemek Malzeme Hesaplayıcı</title>
+<style>
+  :root { --zemin:#faf6ef; --kart:#fff; --yazi:#2f2a24; --soluk:#6f665b; --ana:#3f6b4f; --vurgu:#b4532a; --cizgi:#e7ded0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--zemin); color:var(--yazi); line-height:1.5; }
+  header { background:var(--ana); color:#fff; text-align:center; padding:28px 16px; }
+  header h1 { margin:0 0 4px; font-size:clamp(1.4rem,4vw,2.1rem); }
+  header p { margin:0; }
+  main { max-width:1100px; margin:auto; padding:16px; }
+  .panel, .kart { background:var(--kart); border:1px solid var(--cizgi); border-radius:14px; padding:18px; }
+  .panel { margin-bottom:16px; }
+  h2 { margin:0 0 10px; font-size:1.2rem; }
+  .secimler { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .secimler label { border:2px solid var(--cizgi); border-radius:30px; padding:9px 14px; cursor:pointer; user-select:none; }
+  .secimler label:has(input:checked) { border-color:var(--ana); background:#eaf2ec; }
+  .satir { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  input[type=text] { width:100px; min-height:44px; padding:8px 12px; font-size:1.05rem; border:2px solid var(--cizgi); border-radius:10px; }
+  input[aria-invalid=true] { border-color:#b3261e; }
+  button { min-height:44px; padding:8px 18px; font-size:1rem; border:0; border-radius:10px; background:var(--vurgu); color:#fff; cursor:pointer; }
+  button:hover { filter:brightness(1.08); }
+  button.ikincil { background:var(--ana); }
+  :focus-visible { outline:3px solid #e0a82e; outline-offset:2px; }
+  .hata { color:#b3261e; min-height:1.5em; margin:4px 0; font-size:.95rem; }
+  .izgara { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:16px; margin-bottom:16px; }
+  .bilgi { color:var(--soluk); font-size:.92rem; margin:0 0 10px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--cizgi); }
+  li strong { text-align:right; }
+  li small { display:block; font-weight:400; color:var(--soluk); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍲 Toplu Yemek Malzeme Hesaplayıcı</h1>
+  <p>Yemekleri seçin, kişi sayısını yazın, malzemeler hazır.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>1. Yemekleri seçin</h2>
+    <div class="secimler" id="secimler"></div>
+    <h2>2. Kişi sayısı</h2>
+    <form id="genelForm" class="satir" novalidate>
+      <label for="genelKisi">Seçili tüm yemekler için:</label>
+      <input type="text" id="genelKisi" inputmode="numeric" autocomplete="off" placeholder="Örn. 50">
+      <button type="submit">Hepsine uygula</button>
+    </form>
+    <p class="hata" id="genelHata" role="alert"></p>
+    <p class="bilgi">İsterseniz her yemeğin kişi sayısını aşağıdan ayrı ayrı da değiştirebilirsiniz.</p>
+  </section>
+
+  <div class="izgara" id="kartlar"></div>
+
+  <section class="panel">
+    <h2>🛒 Toplam alışveriş listesi</h2>
+    <p class="bilgi">Seçili yemeklerin ortak malzemeleri toplanır. Su listeye eklenmez.</p>
+    <ul id="alisveris"></ul>
+  </section>
+  <p class="bilgi">Ölçüler yaklaşık tariflerdir. Büyük miktarlarda tuz ve baharatı azar azar ekleyip tadına bakın. Pişirme süresi kişi sayısıyla aynı oranda artmaz.</p>
+</main>
+
+<script>
+"use strict";
+const EN_FAZLA_KISI = 5000;
+
+// Her malzeme: [ad, başlangıç miktarı, birim]
+const TARIFLER = [
+  { ad:"Mercimek Çorbası", simge:"🥣", kisi:6, malzemeler:[
+    ["Kırmızı mercimek",250,"g"], ["Kuru soğan",1,"adet"], ["Havuç",1,"adet"], ["Patates",1,"adet"],
+    ["Tereyağı",2,"yemek kaşığı"], ["Un",1,"yemek kaşığı"], ["Domates salçası",1,"yemek kaşığı"],
+    ["Su",1.5,"L"], ["Tuz",2,"çay kaşığı"], ["Karabiber",0.5,"çay kaşığı"] ]},
+  { ad:"Pirinç Pilavı", simge:"🍚", kisi:4, malzemeler:[
+    ["Pirinç",350,"g"], ["Arpa şehriye",2,"yemek kaşığı"], ["Tereyağı",2,"yemek kaşığı"],
+    ["Sıvı yağ",1,"yemek kaşığı"], ["Sıcak su",600,"ml"], ["Tuz",1.5,"çay kaşığı"] ]},
+  { ad:"Etli Nohut", simge:"🍲", kisi:6, malzemeler:[
+    ["Kuru nohut (bir gece ıslatılmış)",400,"g"], ["Dana kuşbaşı",500,"g"], ["Kuru soğan",2,"adet"],
+    ["Domates salçası",2,"yemek kaşığı"], ["Sıvı yağ",4,"yemek kaşığı"], ["Sıcak su",1.2,"L"],
+    ["Tuz",2,"çay kaşığı"], ["Pul biber",1,"çay kaşığı"] ]},
+  { ad:"Tavuk Sote", simge:"🍗", kisi:4, malzemeler:[
+    ["Tavuk göğsü",600,"g"], ["Kuru soğan",1,"adet"], ["Yeşil biber",3,"adet"], ["Domates",2,"adet"],
+    ["Sarımsak",2,"diş"], ["Sıvı yağ",3,"yemek kaşığı"], ["Domates salçası",1,"yemek kaşığı"],
+    ["Tuz",1.5,"çay kaşığı"], ["Kekik",1,"çay kaşığı"], ["Karabiber",0.5,"çay kaşığı"] ]},
+  { ad:"Mevsim Salatası", simge:"🥗", kisi:4, malzemeler:[
+    ["Marul",1,"adet"], ["Domates",3,"adet"], ["Salatalık",2,"adet"], ["Havuç",1,"adet"],
+    ["Kırmızı lahana",100,"g"], ["Maydanoz",0.5,"demet"], ["Limon",1,"adet"],
+    ["Zeytinyağı",0.5,"çay bardağı"], ["Nar ekşisi",1,"yemek kaşığı"], ["Tuz",1,"çay kaşığı"] ]}
+];
+
+// Her tarifin durumu ayrı tutulur; hesaplamalar birbirini etkilemez
+const durumlar = TARIFLER.map((tarif, i) => ({ kisi: tarif.kisi, secili: i < 2 }));
+
+const sayiYaz = (sayi, basamak = 2) => sayi.toLocaleString("tr-TR", { maximumFractionDigits: basamak });
+
+// Geçerli kişi sayısını döndürür, geçersizse null
+function kisiOku(metin) {
+  const temiz = metin.trim();
+  if (!/^\d+$/.test(temiz)) return null;
+  const sayi = Number(temiz);
+  return sayi >= 1 && sayi <= EN_FAZLA_KISI ? sayi : null;
+}
+const HATA_METNI = `Lütfen 1 ile ${EN_FAZLA_KISI} arasında tam sayı girin.`;
+
+// Miktarı mutfakta kullanılabilir biçime çevirir; yuvarlama büyükse tam değeri de gösterir
+function miktarYaz(miktar, birim) {
+  if (birim === "g" || birim === "ml") {
+    if (miktar >= 999.5) return { metin: `${sayiYaz(miktar / 1000)} ${birim === "g" ? "kg" : "L"}` };
+    return { metin: `${sayiYaz(miktar, miktar < 10 ? 1 : 0)} ${birim}` };
+  }
+  if (birim === "L") {
+    return miktar < 1 ? miktarYaz(miktar * 1000, "ml") : { metin: `${sayiYaz(miktar)} L` };
+  }
+  // Kaşık, bardak: çeyreklere; adet, diş, demet: yarımlara yuvarlanır
+  const adim = ["adet", "diş", "demet"].includes(birim) ? 0.5 : 0.25;
+  const yuvarlak = Math.max(adim, Math.round(miktar / adim) * adim);
+  const tam = Math.floor(yuvarlak);
+  const kesir = { 0.25: "¼", 0.5: "½", 0.75: "¾" }[yuvarlak - tam] || "";
+  const sonuc = { metin: `${tam ? sayiYaz(tam, 0) : ""}${kesir} ${birim}` };
+  const notlar = [];
+  if (Math.abs(yuvarlak - miktar) > 0.001) notlar.push(`hesaplanan: ${sayiYaz(miktar)}`);
+  // Çok sayıda kaşık/bardak saymamak için yaklaşık hacim karşılığı
+  const ml = miktar * ({ "yemek kaşığı":15, "çay kaşığı":5, "çay bardağı":100 }[birim] || 0);
+  if (ml >= 200) notlar.push("≈ " + miktarYaz(ml, "ml").metin);
+  if (notlar.length) sonuc.not = notlar.join(" · ");
+  return sonuc;
+}
+
+function satirOlustur(ad, miktar, birim) {
+  const { metin, not } = miktarYaz(miktar, birim);
+  return `<li><span>${ad}</span><strong>${metin}${not ? `<small>${not}</small>` : ""}</strong></li>`;
+}
+
+const olcekle = (miktar, tarif, yeniKisi) => miktar * (yeniKisi / tarif.kisi);
+
+function kartGuncelle(i) {
+  const tarif = TARIFLER[i], { kisi } = durumlar[i];
+  document.getElementById(`sonucBaslik${i}`).textContent = `${sayiYaz(kisi, 0)} kişilik malzemeler`;
+  document.getElementById(`liste${i}`).innerHTML = tarif.malzemeler
+    .map(([ad, miktar, birim]) => satirOlustur(ad, olcekle(miktar, tarif, kisi), birim)).join("");
+}
+
+function alisverisGuncelle() {
+  const toplamlar = new Map();
+  TARIFLER.forEach((tarif, i) => {
+    if (!durumlar[i].secili) return;
+    tarif.malzemeler.forEach(([ad, miktar, birim]) => {
+      if (ad === "Su" || ad === "Sıcak su") return;
+      const anahtar = `${ad}|${birim}`;
+      toplamlar.set(anahtar, (toplamlar.get(anahtar) || 0) + olcekle(miktar, tarif, durumlar[i].kisi));
+    });
+  });
+  document.getElementById("alisveris").innerHTML = toplamlar.size
+    ? [...toplamlar].sort((a, b) => a[0].localeCompare(b[0], "tr"))
+        .map(([anahtar, miktar]) => { const [ad, birim] = anahtar.split("|"); return satirOlustur(ad, miktar, birim); }).join("")
+    : "<li>Henüz yemek seçmediniz.</li>";
+}
+
+// Girişi doğrular; geçerliyse tarifi günceller. Geçersizse son geçerli sonuç kalır.
+function kisiUygula(i, hataGoster) {
+  const girdi = document.getElementById(`kisi${i}`);
+  const sayi = kisiOku(girdi.value);
+  girdi.setAttribute("aria-invalid", sayi === null && hataGoster);
+  document.getElementById(`hata${i}`).textContent = sayi === null && hataGoster ? HATA_METNI : "";
+  if (sayi === null) return;
+  durumlar[i].kisi = sayi;
+  kartGuncelle(i);
+  alisverisGuncelle();
+}
+
+TARIFLER.forEach((tarif, i) => {
+  document.getElementById("secimler").insertAdjacentHTML("beforeend",
+    `<label><input type="checkbox" id="sec${i}" ${durumlar[i].secili ? "checked" : ""}> ${tarif.simge} ${tarif.ad}</label>`);
+  document.getElementById("kartlar").insertAdjacentHTML("beforeend", `
+    <article class="kart" id="kart${i}" ${durumlar[i].secili ? "" : "hidden"}>
+      <h2>${tarif.simge} ${tarif.ad}</h2>
+      <p class="bilgi">Temel tarif: ${tarif.kisi} kişilik</p>
+      <form class="satir" id="form${i}" novalidate>
+        <label for="kisi${i}">Kişi:</label>
+        <input type="text" id="kisi${i}" inputmode="numeric" autocomplete="off" value="${tarif.kisi}">
+        <button type="submit" class="ikincil">Hesapla</button>
+      </form>
+      <p class="hata" id="hata${i}" role="alert"></p>
+      <strong id="sonucBaslik${i}"></strong>
+      <ul id="liste${i}"></ul>
+    </article>`);
+});
+
+TARIFLER.forEach((tarif, i) => {
+  document.getElementById(`sec${i}`).addEventListener("change", olay => {
+    durumlar[i].secili = olay.target.checked;
+    document.getElementById(`kart${i}`).hidden = !olay.target.checked;
+    alisverisGuncelle();
+  });
+  // Yazarken anında güncelle; hata mesajını Hesapla'da veya alandan çıkınca göster
+  document.getElementById(`kisi${i}`).addEventListener("input", () => kisiUygula(i, false));
+  document.getElementById(`kisi${i}`).addEventListener("change", () => kisiUygula(i, true));
+  document.getElementById(`form${i}`).addEventListener("submit", olay => { olay.preventDefault(); kisiUygula(i, true); });
+  kartGuncelle(i);
+});
+
+document.getElementById("genelForm").addEventListener("submit", olay => {
+  olay.preventDefault();
+  const girdi = document.getElementById("genelKisi");
+  const sayi = kisiOku(girdi.value);
+  const secilenler = durumlar.map((d, i) => d.secili ? i : -1).filter(i => i >= 0);
+  const hata = sayi === null ? HATA_METNI : secilenler.length ? "" : "Önce en az bir yemek seçin.";
+  girdi.setAttribute("aria-invalid", sayi === null);
+  document.getElementById("genelHata").textContent = hata;
+  if (hata) return;
+  secilenler.forEach(i => { document.getElementById(`kisi${i}`).value = sayi; kisiUygula(i, true); });
+});
+
+alisverisGuncelle();
+</script>
+</body>
+</html>
