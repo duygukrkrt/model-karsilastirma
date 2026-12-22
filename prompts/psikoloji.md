@@ -1,7 +1,7 @@
 # Psikoloji (proje)
 
 ## P0
-bilişsel yanılgıları öğreten bir python programı. terminalde çalışsın. 8 tane örnek durum göstersin, ben hangi yanılgı olduğunu seçeyim. sonunda puanımı ve her soru için kısa bir açıklama göstersin.
+bilişsel yanılgıları öğreten bir python programı yaz. terminalde çalışsın. 8 tane örnek durum göstersin, ben hangi yanılgı olduğunu seçeyim. sonunda puanımı ve her soru için kısa bir açıklama göstersin.
 
 ## P1
 - Prompt'u yazdıran model: ChatGPT
