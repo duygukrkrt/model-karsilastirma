@@ -1,6 +1,6 @@
 # model-karsilastirma
 
-Bu repo, aynı 4 görevi 4 farklı prompt yöntemiyle 5 yapay zeka modeline yaptırdığım bir deneyi içerir. Her çıktı aynı ölçütlerle puanlanıyor; puan tabloları, maliyet ve benchmark notları da burada.
+Bu repo, 4 farklı görevi, her biri için 4 farklı prompt yöntemiyle, 5 yapay zeka modeline yaptırdığım bir deneyi içerir.
 
 ## Prompt yöntemleri
 
