@@ -16,7 +16,7 @@ Bu repo, aynı 4 görevi 4 farklı prompt yöntemiyle 5 yapay zeka modeline yapt
 | Konu | Çıktı türü | Görev |
 |---|---|---|
 | Toplu yemekler | Kod | Kişi sayısına göre en az 5 yemeğin malzemelerini ölçekleyen tek sayfalık web sayfası |
-| Arılar | Resim (SVG) | "Arılar olmasa ne olur?" başlıklı A4 kulüp afişi |
+| Topluluk gezisi | Resim (SVG) | "Topluluk Gezisi" başlıklı, verilen yer/tarih/saat bilgilerini içeren A4 afiş |
 | İnekler | Ürün | İnek sağlık takip uygulaması için 3 karşılama ekranı, 2 hata mesajı ve 1 bildirim metni |
 | Psikoloji | Proje | Bilişsel yanılgılar üzerine 8 soruluk Python komut satırı quiz'i |
 
