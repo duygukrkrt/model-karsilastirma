@@ -31,7 +31,13 @@ Kriterler:
 
 ### Yorum
 
+> **TASLAK.** Bu yorumu Claude yazdı, ortalamalar yukarıdaki taslak puanlardan hesaplandı. Puan değişirse yorum da güncellenmeli.
 
+- **Modeller:** Ortalamada ChatGPT ve Claude 4,75 ile önde. Grok 4,38, Qwen 4, Gemini 3,5 aldı. 20 sayfanın hepsi açılıyor ve kişi sayısı 20'den 40'a çıkınca miktarlar 2 katına çıkıyor (bazılarında küçük yuvarlama farkı var).
+- **Prompt yöntemi:** En yüksek ortalama P1'de (4,4), sonra P2 (4,3), P0 ve P3 (4,2) geliyor. Fark küçük.
+- **En net fark:** P0'da -5 yazınca hiçbir model hata uyarısı vermedi. P1 promptu bu uyarıyı açıkça istiyordu ve beş model de ekledi. Yani özelliği promptta yazmak işe yaradı.
+- **En ciddi hata:** Gemini P1'in alışveriş listesi miktarları 10 kat fazla gösteriyor. Aynı prompt diğer dört modelde doğru çalıştı. Gemini P2'de ise 5/5 aldı.
+- **P3'te dikkat çeken:** Prompt metninin başlığında "maliyet" geçiyor. Gemini buna uyup istenmeyen bir fiyat bölümü ekledi.
 
 ## İnekler (ürün metni)
 
@@ -53,7 +59,13 @@ Kriterler:
 
 ### Yorum
 
+> **TASLAK.** Bu yorumu Claude yazdı, ortalamalar yukarıdaki taslak puanlardan hesaplandı. Puan değişirse yorum da güncellenmeli.
 
+- **Modeller:** Claude 4,75 ile önde. Gemini 4,38, Grok 4, ChatGPT ve Qwen 3,88 aldı. 20 çıktının hepsinde istenen 6 öğe var, fark ayrıntılarda.
+- **Prompt yöntemi:** En yüksek ortalama P1'de (4,5), sonra P3 (4,2), P0 ve P2 (4) geliyor.
+- **Fazladan yazı:** P0'da beş modelin dördü giriş, slogan ya da not ekledi. P1 "ek açıklama, giriş ekleme" diyordu ve hiçbir model eklemedi.
+- **Karakter sınırı:** Sınır (40/120/80) yalnızca P3'te vardı ve hiçbir model aşmadı. Ama yazdıkları karakter sayılarında yanlış var: Gemini'de 9 sayının 7'si, Grok'ta 5'i, Qwen'de 1'i yanlış. ChatGPT ve Claude'da hepsi doğru. Modelin kendi sayımına güvenmemek gerekiyor.
+- **Emin olunamayan nokta:** ChatGPT P2 bildiriminde inek adı ve aşı tarihi alanları boş. Bu, metin kopyalanırken silinmiş de olabilir.
 
 ## Topluluk gezisi afişi (resim, SVG)
 
@@ -71,11 +83,17 @@ Kriterler:
 | Claude | **5/5** (1 · 1 · 1 · 1 · 1) [aç](outputs/gezi/p0/gezi-p0-claude.svg): Açılıyor, başlık ve 4 bilgi doğru, uydurma bilgi yok, göl çizimi tanınıyor. | **5/5** (1 · 1 · 1 · 1 · 1) [aç](outputs/gezi/p1/gezi-p1-claude.svg): Açılıyor, bilgiler doğru, fazladan yazı yok; iskele, kulübe ve çamlar okunaklı. | **4,5/5** (1 · 1 · 1 · 0,5 · 1) [aç](outputs/gezi/p2/gezi-p2-claude.svg): Bilgiler ve 3 boş alan tam; başlığın iki satırı çok yakın, İ noktaları üst satıra değiyor. | **5/5** (1 · 1 · 1 · 1 · 1) [aç](outputs/gezi/p3/gezi-p3-claude.svg): Başlık ve 4 bilgi harfi harfine doğru, fazladan yazı yok, uzaktan okunuyor. | 0 TL (ücretsiz sürüm) |  | Bilgiyi aynen koruyan, okunaklı afiş (P0, P1, P3) |
 | Gemini | **3,5/5** (0,5 · 0,5 · 1 · 1 · 0,5) [aç](outputs/gezi/p0/gezi-p0-gemini.svg): Çizim çok başarılı, bilgiler doğru; dosya aslında JPEG olduğu için .svg adıyla açılmıyor, oran A4 değil (3:4), 2 fazladan cümle var. | **3,5/5** (1 · 0,5 · 1 · 0,5 · 0,5) [aç](outputs/gezi/p1/gezi-p1-gemini.svg): Açılıyor, bilgiler doğru; "kalın giysi tavsiye edilir" gibi verilmemiş bilgiler uydurmuş, küçük etiketlerde yazı kutudan taşıyor. | **4,5/5** (1 · 0,5 · 1 · 1 · 1) [aç](outputs/gezi/p2/gezi-p2-gemini.svg): Bilgiler ve 3 boş alan tam, düzen temiz; "Kış doğa etkinliği" gibi 2 fazladan yazı var. | **5/5** (1 · 1 · 1 · 1 · 1) [aç](outputs/gezi/p3/gezi-p3-gemini.svg): Başlık ve 4 bilgi harfi harfine doğru, fazladan yazı ve taşma yok. | 0 TL (ücretsiz sürüm) |  | Resim üretimi (P0) ve kısıtlı SVG (P3) |
 | Grok | **3,5/5** (1 · 0,5 · 0,5 · 1 · 0,5) [aç](outputs/gezi/p0/gezi-p0-grok.svg): Açılıyor, bilgiler doğru; "Hepiniz davetlisiniz!" eklenmiş, bilgi kutusu gölü kapatıyor. | **4,5/5** (1 · 0,5 · 1 · 1 · 1) [aç](outputs/gezi/p1/gezi-p1-grok.svg): Bilgiler doğru, uydurma yok; tarih ve saat ayrı alanlarda istenmişken tek satırda. | **3/5** (1 · 0,5 · 0,5 · 0,5 · 0,5) [aç](outputs/gezi/p2/gezi-p2-grok.svg): Bilgiler ve 3 boş alan var; boş alan kutuları beyaz kartın dışına taşıyor, altta istenmeyen bir slogan var. | **3,5/5** (1 · 1 · 0,5 · 0,5 · 0,5) [aç](outputs/gezi/p3/gezi-p3-grok.svg): Metinler harfi harfine doğru; "Okul önü" kutunun alt kenarına yapışık, mavi "Abant Gölü" gri dağda zor okunuyor. | 0 TL (ücretsiz sürüm) |  | Sade, uydurmasız afiş (P1) |
-| Qwen | **Puan yok** [aç](outputs/gezi/p0/gezi-p0-qwen.svg): Dosya 0 bayt, yükleme eksik. Yeniden yüklenince puanlanacak. | **Puan yok** [aç](outputs/gezi/p1/gezi-p1-qwen.svg): Dosya 0 bayt, yükleme eksik. Yeniden yüklenince puanlanacak. | **4/5** (1 · 1 · 0,5 · 1 · 0,5) [aç](outputs/gezi/p2/gezi-p2-qwen.svg): Bilgiler ve 3 boş alan tam; sayfanın alt yarısı boş kalmış, buluşma yazısı kutuya zor sığıyor. | **3/5** (1 · 0,5 · 0,5 · 0,5 · 0,5) [aç](outputs/gezi/p3/gezi-p3-qwen.svg): Açılıyor; metinler harfi harfine istenmişken hepsi büyük harf, simge tarihe biniyor, "OKUL ÖNÜ" kutu kenarına yapışık. | 0 TL (ücretsiz sürüm) |  | Boş alanlı şablon (P2); P0 ve P1 eksik |
+| Qwen | **3,5/5** (1 · 0,5 · 0,5 · 1 · 0,5) [aç](outputs/gezi/p0/gezi-p0-qwen.svg): Açılıyor, bilgiler doğru; istenmeyen slogan ve uydurma bir "Topluluk Kulübü" logosu var, karlı zemin gölün önünü ve ağaçların altını kapatıyor. | **4/5** (1 · 1 · 0,5 · 1 · 0,5) [aç](outputs/gezi/p1/gezi-p1-qwen.svg): Açılıyor, bilgiler doğru, fazladan yazı yok; bazı çam ağaçları dağın üstünde havada duruyor. | **4/5** (1 · 1 · 0,5 · 1 · 0,5) [aç](outputs/gezi/p2/gezi-p2-qwen.svg): Bilgiler ve 3 boş alan tam; sayfanın alt yarısı boş kalmış, buluşma yazısı kutuya zor sığıyor. | **3/5** (1 · 0,5 · 0,5 · 0,5 · 0,5) [aç](outputs/gezi/p3/gezi-p3-qwen.svg): Açılıyor; metinler harfi harfine istenmişken hepsi büyük harf, simge tarihe biniyor, "OKUL ÖNÜ" kutu kenarına yapışık. | 0 TL (ücretsiz sürüm) |  | Uydurmasız afiş (P1), boş alanlı şablon (P2) |
 
 ### Yorum
 
+> **TASLAK.** Bu yorumu Claude yazdı, ortalamalar yukarıdaki taslak puanlardan hesaplandı. Puan değişirse yorum da güncellenmeli.
 
+- **Modeller:** Claude 4,88 ile önde, Gemini 4,13 ile ikinci. ChatGPT, Grok ve Qwen 3,63 aldı. 20 afişin hepsinde başlık ve 4 bilgi doğru.
+- **Prompt yöntemi:** En yüksek ortalama P1'de (4,2). P0, P2 ve P3 aynı (3,9).
+- **Fazladan yazı:** P0'da beş modelin dördü istenmeyen slogan ya da cümle ekledi. P3 bunu açıkça yasakladı ve yalnızca ChatGPT ekledi ("Bilgisayar Mühendisliği"). Bu ifade P3 promptunun bağlam bölümünden geliyor.
+- **P3 herkese yaramadı:** Gemini ve Claude P3'te 5/5 aldı. ChatGPT ve Qwen'de ise P3 en düşük puanlı afiş, çünkü simgeler tarih yazısının üstüne biniyor.
+- **Dosya sorunu:** Gemini P0 aslında bir JPEG resim, bu yüzden .svg adıyla açılmıyor. P0'da SVG istenmemişti, diğer promptlarda isteniyordu.
 
 ## Psikoloji quiz'i (proje)
 
@@ -96,3 +114,11 @@ Kriterler:
 | Qwen | **3,5/5** (1 · 1 · 0,5 · 0,5 · 0,5) [aç](outputs/psikoloji/p0/psikoloji-p0-qwen.py): Çalışıyor, puan doğru; seçenekler A-D yazıyor ama program 0-3 istiyor, kullanıcıyı yanıltıyor. | **4/5** (1 · 1 · 1 · 0,5 · 0,5) [aç](outputs/psikoloji/p1/psikoloji-p1-qwen.py): Çalışıyor, puan doğru; onaylama yanlılığını "belief bias" diye ayrı ve yanlış tanımlamış. | **2,5/5** (1 · 0,5 · 0,5 · 0 · 0,5) [aç](outputs/psikoloji/p2/psikoloji-p2-qwen.py): Çalışıyor ama "batık maliyet" yazınca B şıkkı sayıyor; kumarbaz yanılgısına "küme yanılgısı", batık maliyete "geride kalma maliyeti" demiş. | **4/5** (1 · 1 · 0,5 · 0,5 · 1) [aç](outputs/psikoloji/p3/psikoloji-p3-qwen.py): Çalışıyor, puan doğru; 6. soru arabayı uçaktan daha güvenli gösteriyor (yanlış bilgi), 2. soruda "çalışkan" yazım hatası var. | 0 TL (ücretsiz sürüm) |  | Tarifi belirli, basit akış (P1, P3 eşit) |
 
 ### Yorum
+
+> **TASLAK.** Bu yorumu Claude yazdı, ortalamalar yukarıdaki taslak puanlardan hesaplandı. Puan değişirse yorum da güncellenmeli.
+
+- **Modeller:** Claude dört promptta da 5/5 aldı. Grok 4,25, Gemini 4, ChatGPT 3,75, Qwen 3,5 aldı. 20 quizin 19'u çalışıyor ve bilerek 3 yanlış verilince doğru puanı (5/8) gösteriyor.
+- **Prompt yöntemi:** En yüksek ortalama P3'te (4,6), sonra P1 (4,4) ve P0 (4,2) geliyor. P2 en düşük (3,2).
+- **P2 neden düştü:** P2 promptu, kullanıcının cevabı kendi yazabilmesini de istiyordu. Bu ek özellik üç modelde hata çıkardı: Gemini "doğrulama" cevabını yanlış sayıyor, Grok "e" yazınca doğru sayıyor, Qwen "batık maliyet" yazısını B şıkkı sanıyor. Claude'da çalıştı.
+- **Çalışmayan tek quiz:** ChatGPT P2, 252. satırdaki yazım hatası yüzünden hiç başlamıyor. Prompt "kodun hatasız çalıştığını kontrol et" dediği halde hata kalmış.
+- **İçerik hataları:** Prompttaki hata çıktıya da geçebiliyor. P1 promptu aynı yanılgıyı iki adla (doğrulama ve onaylama yanlılığı) saydı. Claude bunu fark edip birleştirdi, ChatGPT ve Qwen iki ayrı yanılgı gibi sordu.
