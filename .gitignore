@@ -1,0 +1,21 @@
+# Python (outputs/psikoloji)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Günlük ve geçici dosyalar
+*.log
+*.tmp
