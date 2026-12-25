@@ -1,0 +1,127 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 794 1123">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5f1ef"/>
+      <stop offset="1" stop-color="#f9f6eb"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#6aabb4"/>
+      <stop offset="1" stop-color="#174f63"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="794" height="1123" fill="url(#bg)"/>
+  <rect x="22" y="22" width="750" height="1079" rx="18"
+        fill="none" stroke="#315b52" stroke-width="3"/>
+  <rect x="32" y="32" width="730" height="1059" rx="13"
+        fill="none" stroke="#a9bdb0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="397" y="100" text-anchor="middle"
+        font-family="Georgia,serif" font-size="23"
+        letter-spacing="6" fill="#54776c">BİRLİKTE KEŞFE ÇIKIYORUZ</text>
+
+  <text x="397" y="181" text-anchor="middle"
+        font-family="Georgia,serif" font-weight="bold"
+        font-size="65" fill="#214e43">Topluluk</text>
+  <text x="397" y="253" text-anchor="middle"
+        font-family="Georgia,serif" font-weight="bold"
+        font-size="76" fill="#214e43">Gezisi</text>
+
+  <path d="M250 278 Q397 305 544 278"
+        fill="none" stroke="#b58b54" stroke-width="3"/>
+
+  <text x="397" y="324" text-anchor="middle"
+        font-family="Arial,sans-serif" font-size="21"
+        letter-spacing="3" fill="#57766b">KIŞIN GÜZELLİĞİNDE</text>
+
+  <!-- Landscape -->
+  <rect x="55" y="355" width="684" height="390" rx="15"
+        fill="#d5e8e9"/>
+
+  <!-- Sky -->
+  <circle cx="610" cy="430" r="45" fill="#f7e7b7"/>
+
+  <!-- Mountains -->
+  <path d="M55 570 L190 420 L305 550 L425 395 L575 565 L680 420 L739 520 L739 745 L55 745Z"
+        fill="#91b5b3"/>
+  <path d="M130 486 L190 420 L246 489 L207 477 L190 453 L171 477Z"
+        fill="#ffffff"/>
+  <path d="M365 470 L425 395 L491 478 L450 457 L425 428 L401 461Z"
+        fill="#ffffff"/>
+  <path d="M625 480 L680 420 L725 474 L690 456 L680 444 L663 463Z"
+        fill="#ffffff"/>
+
+  <!-- Forest -->
+  <g fill="#244e46">
+    <path d="M55 680 L105 520 L155 680Z"/>
+    <path d="M115 700 L170 515 L225 700Z"/>
+    <path d="M215 690 L260 540 L305 690Z"/>
+    <path d="M550 690 L600 510 L650 690Z"/>
+    <path d="M620 700 L675 510 L730 700Z"/>
+    <path d="M490 690 L530 550 L570 690Z"/>
+  </g>
+  <g fill="#e9f1e9">
+    <path d="M105 520 L119 566 L91 558Z"/>
+    <path d="M170 515 L184 563 L156 556Z"/>
+    <path d="M260 540 L272 580 L247 573Z"/>
+    <path d="M600 510 L614 557 L585 549Z"/>
+    <path d="M675 510 L689 557 L660 550Z"/>
+  </g>
+
+  <!-- Lake -->
+  <path d="M55 625 Q190 595 310 630 Q480 665 739 620 L739 745 L55 745Z"
+        fill="url(#lake)"/>
+  <path d="M90 666 Q210 650 330 673 M390 686 Q520 666 680 678"
+        fill="none" stroke="#c1e0dc" stroke-width="4"
+        stroke-linecap="round"/>
+  <path d="M140 713 Q245 701 340 714 M460 722 Q560 705 660 718"
+        fill="none" stroke="#a9d0ce" stroke-width="3"
+        stroke-linecap="round"/>
+
+  <!-- Snow -->
+  <path d="M55 733 Q170 705 275 735 Q410 700 540 735 Q650 706 739 730 L739 745 L55 745Z"
+        fill="#f5f5e9"/>
+
+  <!-- Snowflakes -->
+  <g fill="#ffffff" font-size="25" font-family="Arial">
+    <text x="95" y="410">✳</text>
+    <text x="300" y="440">✳</text>
+    <text x="520" y="390">✳</text>
+    <text x="700" y="580">✳</text>
+    <text x="365" y="510">✳</text>
+  </g>
+
+  <!-- Location -->
+  <text x="397" y="795" text-anchor="middle"
+        font-family="Georgia,serif" font-size="34"
+        font-weight="bold" fill="#214e43">ABANT GÖLÜ</text>
+  <text x="397" y="830" text-anchor="middle"
+        font-family="Arial,sans-serif" font-size="17"
+        letter-spacing="3" fill="#718a7d">DOĞANIN KALBİNE YOLCULUK</text>
+
+  <!-- Details card -->
+  <rect x="85" y="865" width="624" height="165" rx="18"
+        fill="#ffffff" stroke="#b6c9bc" stroke-width="2"/>
+
+  <g font-family="Arial,sans-serif" fill="#31584d">
+    <text x="130" y="914" font-size="22">📅</text>
+    <text x="175" y="914" font-size="21" font-weight="bold">17 Ocak Pazar</text>
+
+    <text x="130" y="960" font-size="22">🕣</text>
+    <text x="175" y="960" font-size="21" font-weight="bold">08.30</text>
+
+    <text x="130" y="1005" font-size="22">📍</text>
+    <text x="175" y="1005" font-size="21" font-weight="bold">Okul Önü</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M250 1050 H544" stroke="#b58b54" stroke-width="2"/>
+  <text x="397" y="1078" text-anchor="middle"
+        font-family="Georgia,serif" font-size="17"
+        font-style="italic" fill="#54776c">
+    Güzel anılar biriktirmek için buluşalım!
+  </text>
+</svg>

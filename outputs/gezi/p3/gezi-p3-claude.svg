@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08304f"/>
+      <stop offset="0.5" stop-color="#1d6590"/>
+      <stop offset="0.72" stop-color="#a9d8e8"/>
+      <stop offset="1" stop-color="#ffe0b5"/>
+    </linearGradient>
+    <linearGradient id="gol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fc1d3"/>
+      <stop offset="1" stop-color="#14547a"/>
+    </linearGradient>
+    <clipPath id="golAlani">
+      <rect x="0" y="175" width="210" height="55"/>
+    </clipPath>
+    <path id="cam" d="M0 0 L7 12 H3.5 L10 23 H5.5 L13 35 H2 V40 H-2 V35 H-13 L-5.5 23 H-10 L-3.5 12 H-7 Z"/>
+    <path id="kar" d="M0 0 L4.8 8.2 L2 7 L0 9 L-2 7 L-4.8 8.2 Z"/>
+  </defs>
+
+  <!-- Gökyüzü -->
+  <rect x="0" y="0" width="210" height="180" fill="url(#gok)"/>
+
+  <!-- Kar taneleri -->
+  <g fill="#ffffff" opacity="0.75">
+    <circle cx="10" cy="14" r="1"/>
+    <circle cx="31" cy="8" r="0.6"/>
+    <circle cx="72" cy="11" r="0.8"/>
+    <circle cx="124" cy="7" r="1"/>
+    <circle cx="165" cy="13" r="0.7"/>
+    <circle cx="199" cy="23" r="1.1"/>
+    <circle cx="12" cy="62" r="0.7"/>
+    <circle cx="37" cy="74" r="1.1"/>
+    <circle cx="24" cy="100" r="0.8"/>
+    <circle cx="181" cy="68" r="1"/>
+    <circle cx="197" cy="92" r="0.7"/>
+    <circle cx="184" cy="108" r="0.9"/>
+    <circle cx="14" cy="128" r="0.9"/>
+    <circle cx="66" cy="134" r="0.6"/>
+  </g>
+
+  <!-- Güneş -->
+  <circle cx="166" cy="139" r="17" fill="#ffd27a" opacity="0.35"/>
+  <circle cx="166" cy="139" r="11" fill="#ffc857"/>
+
+  <!-- Uzak dağlar -->
+  <path d="M0 158 L34 131 L55 149 L94 127 L127 156 L157 140 L181 153 L210 135 V176 H0 Z" fill="#5f8fac"/>
+  <g fill="#f7fcff">
+    <path d="M22 140.5 L34 131 L45 140.5 L39 139 L35 143 L30 138.500 Z"/>
+    <path d="M80 135 L94 127 L106 137.5 L99 136 L95 141 L89 135 Z"/>
+    <path d="M197 144 L210 135 V145 L205 142.5 L202 146 Z"/>
+  </g>
+
+  <!-- Ormanlık yamaçlar -->
+  <path d="M0 153 Q28 145 55 162 Q80 174 105 164 Q133 152 157 163 Q182 154 210 149 V176 H0 Z" fill="#2f6b62"/>
+  <g fill="#1d5148">
+    <use xlink:href="#cam" transform="translate(30 154) scale(0.5)"/>
+    <use xlink:href="#cam" transform="translate(42 158) scale(0.42)"/>
+    <use xlink:href="#cam" transform="translate(54 160) scale(0.4)"/>
+    <use xlink:href="#cam" transform="translate(64 162) scale(0.36)"/>
+    <use xlink:href="#cam" transform="translate(74 164) scale(0.3)"/>
+    <use xlink:href="#cam" transform="translate(84 160) scale(0.42)"/>
+    <use xlink:href="#cam" transform="translate(95 163) scale(0.34)"/>
+    <use xlink:href="#cam" transform="translate(107 157) scale(0.46)"/>
+    <use xlink:href="#cam" transform="translate(118 154) scale(0.52)"/>
+    <use xlink:href="#cam" transform="translate(129 160) scale(0.4)"/>
+    <use xlink:href="#cam" transform="translate(167 156) scale(0.48)"/>
+    <use xlink:href="#cam" transform="translate(178 153) scale(0.56)"/>
+  </g>
+
+  <!-- Göl evi -->
+  <g>
+    <rect x="140" y="165" width="18" height="11" fill="#a95f38"/>
+    <path d="M136.5 166 L149 156 L161.5 166 Z" fill="#7b3f28"/>
+    <path d="M136.5 166 L149 156 L161.5 166 L158 165.500 L149 159 L140 165.500 Z" fill="#ffffff"/>
+    <rect x="143" y="168" width="4" height="4" fill="#ffd166"/>
+    <rect x="151" y="168" width="4" height="8" fill="#ffd166"/>
+  </g>
+
+  <!-- Abant Gölü -->
+  <rect x="0" y="175" width="210" height="55" fill="url(#gol)"/>
+  <g clip-path="url(#golAlani)">
+    <path d="M0 175 V193 Q28 204 55 185 Q80 177 105 187 Q133 200 157 187 Q182 198 210 205 V175 Z" fill="#1d5a5c" opacity="0.45"/>
+    <rect x="140" y="176" width="18" height="10" fill="#a95f38" opacity="0.4"/>
+    <path d="M136.5 186 L149 195 L161.5 186 Z" fill="#7b3f28" opacity="0.4"/>
+    <g stroke="#ffffff" stroke-width="0.7" stroke-linecap="round" opacity="0.65">
+      <path d="M38 181 H62 M70 181 H76 M112 184 H134 M156 180 H172 M52 194 H70 M126 199 H153 M84 207 H96 M157 212 H170"/>
+    </g>
+    <path d="M154 190 H178 M158 194 H174 M162 198 H170" stroke="#ffd27a" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Kıyı -->
+  <path d="M0 175 Q45 172.5 105 175.5 Q160 178 210 174 V177 Q160 180 105 177.500 Q45 175.500 0 178 Z" fill="#f4fbff"/>
+  <path d="M0 194 Q30 196 49 212 Q68 224 105 227 H0 Z" fill="#eef8fc"/>
+  <path d="M210 196 Q181 197 164 213 Q146 225 112 227 H210 Z" fill="#eef8fc"/>
+
+  <!-- Ahşap iskele -->
+    <!-- Ahşap iskele -->
+  <g>
+    <path d="M97 196 H111 L122 228 H86 Z" fill="#b97942"/>
+    <path d="M96 200 H112 M94.5 205 H113.5 M93 211 H115 M90.5 218 H118" stroke="#7a4a29" stroke-width="0.9"/>
+    <path d="M97 196 V202 M111 196 V202 M92 212 V221 M116 212 V221" stroke="#5d371f" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Ön plandaki çamlar -->
+  <g fill="#0f3d35">
+    <use xlink:href="#cam" transform="translate(17 141) scale(1.9)"/>
+    <use xlink:href="#cam" transform="translate(41 174) scale(1.2)"/>
+    <use xlink:href="#cam" transform="translate(195 148) scale(1.75)"/>
+    <use xlink:href="#cam" transform="translate(174 181) scale(1.05)"/>
+  </g>
+  <g fill="#f4fbff">
+    <use xlink:href="#kar" transform="translate(17 141) scale(1.9)"/>
+    <use xlink:href="#kar" transform="translate(41 174) scale(1.2)"/>
+    <use xlink:href="#kar" transform="translate(195 148) scale(1.75)"/>
+    <use xlink:href="#kar" transform="translate(174 181) scale(1.05)"/>
+  </g>
+
+  <!-- Başlık -->
+  <g font-family="sans-serif" font-weight="900" text-anchor="middle">
+    <text x="105" y="46" font-size="38" fill="#ffffff" textLength="170" lengthAdjust="spacingAndGlyphs">Topluluk</text>
+    <text x="105" y="90" font-size="46" fill="#ffc857" textLength="142" lengthAdjust="spacingAndGlyphs">Gezisi</text>
+  </g>
+
+  <!-- Gezi yeri -->
+  <rect x="39" y="98" width="132" height="29" rx="14.5" fill="#bd4b1b" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="105" y="119" font-family="sans-serif" font-size="19" font-weight="800" text-anchor="middle" fill="#ffffff" textLength="108" lengthAdjust="spacingAndGlyphs">Abant Gölü</text>
+
+  <!-- Bilgi alanı -->
+  <path d="M0 227 Q52 220 105 226 Q158 232 210 224 V297 H0 Z" fill="#0c332e"/>
+  <path d="M0 227 Q52 220 105 226 Q158 232 210 224" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Takvim simgesi -->
+  <g fill="none" stroke="#ffc857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="23" y="238" width="15" height="14" rx="2"/>
+    <path d="M23 242.5 H38 M27 235.5 V239.5 M34 235.5 V239.5"/>
+    <path d="M27 247 H27.1 M30.5 247 H30.6 M34 247 H34.1" stroke-width="2.2"/>
+  </g>
+  <text x="46" y="251" font-family="sans-serif" font-size="19" font-weight="800" fill="#ffffff" textLength="141" lengthAdjust="spacingAndGlyphs">17 Ocak Pazar</text>
+
+  <path d="M23 261 H187 M101 269 V288" stroke="#5f9188" stroke-width="0.8" stroke-linecap="round"/>
+
+  <!-- Saat simgesi -->
+  <g fill="none" stroke="#ffc857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="28" cy="278" r="7"/>
+    <path d="M28 273.5 V278 L31.5 280"/>
+  </g>
+  <text x="40" y="285" font-family="sans-serif" font-size="19" font-weight="800" fill="#ffffff" textLength="48" lengthAdjust="spacingAndGlyphs">08.30</text>
+
+  <!-- Konum simgesi -->
+  <path d="M116 287 C113 282 109.5 279 109.5 275.5 A6.5 6.5 0 1 1 122.5 275.5 C122.5 279 119 282 116 287 Z" fill="#ffc857"/>
+  <circle cx="116" cy="275.5" r="2.4" fill="#0c332e"/>
+  <text x="127" y="285" font-family="sans-serif" font-size="19" font-weight="800" fill="#ffffff" textLength="66" lengthAdjust="spacingAndGlyphs">Okul önü</text>
+</svg>

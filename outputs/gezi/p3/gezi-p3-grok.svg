@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87CEEB"/>
+      <stop offset="55%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#B2EBF2"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4FC3F7"/>
+      <stop offset="50%" stop-color="#0288D1"/>
+      <stop offset="100%" stop-color="#01579B"/>
+    </linearGradient>
+    <linearGradient id="mountain1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#546E7A"/>
+      <stop offset="100%" stop-color="#37474F"/>
+    </linearGradient>
+    <linearGradient id="mountain2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78909C"/>
+      <stop offset="100%" stop-color="#455A64"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background sky -->
+  <rect width="210" height="297" fill="url(#sky)"/>
+
+  <!-- Soft sun -->
+  <circle cx="168" cy="48" r="22" fill="url(#sun)" opacity="0.9"/>
+  <circle cx="168" cy="48" r="28" fill="#FFF59D" opacity="0.25"/>
+
+  <!-- Distant mountains -->
+  <path d="M0 115 L35 70 L55 95 L80 55 L110 85 L140 50 L170 80 L195 60 L210 75 L210 145 L0 145 Z" fill="url(#mountain2)" opacity="0.85"/>
+  <path d="M0 130 L25 95 L50 120 L75 80 L105 110 L130 75 L160 105 L185 85 L210 100 L210 160 L0 160 Z" fill="url(#mountain1)"/>
+
+  <!-- Lake surface -->
+  <path d="M0 155 C40 148 70 162 105 155 C140 148 170 162 210 155 L210 210 C170 218 140 205 105 212 C70 218 40 205 0 210 Z" fill="url(#lake)"/>
+  <!-- Soft lake reflection highlight -->
+  <path d="M20 168 C50 162 80 175 110 168 C140 162 170 175 190 168" fill="none" stroke="#B3E5FC" stroke-width="1.8" opacity="0.6"/>
+  <path d="M35 185 C65 180 95 192 125 185 C155 180 175 192 195 185" fill="none" stroke="#81D4FA" stroke-width="1.2" opacity="0.45"/>
+
+  <!-- Foreground shoreline -->
+  <path d="M0 205 C30 198 60 212 90 205 C120 198 150 212 180 205 C195 202 210 208 210 208 L210 297 L0 297 Z" fill="#2E7D32"/>
+
+  <!-- Pine trees - left group -->
+  <g transform="translate(18,175)">
+    <polygon points="0,55 12,10 24,55" fill="#1B5E20"/>
+    <polygon points="4,45 12,18 20,45" fill="#2E7D32"/>
+    <rect x="10" y="55" width="4" height="12" fill="#5D4037"/>
+  </g>
+  <g transform="translate(38,185)">
+    <polygon points="0,48 10,5 20,48" fill="#1B5E20"/>
+    <polygon points="3,40 10,12 17,40" fill="#388E3C"/>
+    <rect x="8.5" y="48" width="3" height="10" fill="#5D4037"/>
+  </g>
+  <g transform="translate(55,178)">
+    <polygon points="0,52 11,8 22,52" fill="#1B5E20"/>
+    <polygon points="3.5,42 11,15 18.5,42" fill="#2E7D32"/>
+    <rect x="9.5" y="52" width="3" height="11" fill="#5D4037"/>
+  </g>
+
+  <!-- Pine trees - right group -->
+  <g transform="translate(155,180)">
+    <polygon points="0,50 11,6 22,50" fill="#1B5E20"/>
+    <polygon points="3.5,40 11,14 18.5,40" fill="#388E3C"/>
+    <rect x="9.5" y="50" width="3" height="11" fill="#5D4037"/>
+  </g>
+  <g transform="translate(175,172)">
+    <polygon points="0,55 13,8 26,55" fill="#1B5E20"/>
+    <polygon points="4,45 13,16 22,45" fill="#2E7D32"/>
+    <rect x="11" y="55" width="4" height="12" fill="#5D4037"/>
+  </g>
+  <g transform="translate(192,185)">
+    <polygon points="0,45 9,4 18,45" fill="#1B5E20"/>
+    <polygon points="3,37 9,11 15,37" fill="#388E3C"/>
+    <rect x="7.5" y="45" width="3" height="9" fill="#5D4037"/>
+  </g>
+
+  <!-- Additional mid-ground trees for depth -->
+  <g transform="translate(95,192)" opacity="0.9">
+    <polygon points="0,40 8,2 16,40" fill="#1B5E20"/>
+    <rect x="6.5" y="40" width="3" height="8" fill="#5D4037"/>
+  </g>
+  <g transform="translate(115,195)" opacity="0.85">
+    <polygon points="0,36 7,0 14,36" fill="#2E7D32"/>
+    <rect x="5.5" y="36" width="3" height="7" fill="#5D4037"/>
+  </g>
+
+  <!-- Soft grass accents -->
+  <path d="M8 240 Q12 232 16 240 Q12 236 8 240" fill="#66BB6A"/>
+  <path d="M28 255 Q33 245 38 255 Q33 250 28 255" fill="#81C784"/>
+  <path d="M175 248 Q180 238 185 248 Q180 243 175 248" fill="#66BB6A"/>
+  <path d="M195 262 Q200 252 205 262 Q200 257 195 262" fill="#81C784"/>
+
+  <!-- Title area background panel for readability -->
+  <rect x="18" y="18" width="174" height="38" rx="6" fill="#FFFFFF" opacity="0.82"/>
+
+  <!-- Main title -->
+  <text x="105" y="42" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#1B5E20">Topluluk Gezisi</text>
+
+  <!-- Destination - strongest hierarchy -->
+  <text x="105" y="92" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="800" fill="#01579B">Abant Gölü</text>
+
+  <!-- Info panel at bottom -->
+  <rect x="22" y="225" width="166" height="58" rx="8" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="22" y="225" width="166" height="6" rx="3" fill="#0288D1"/>
+
+  <!-- Date -->
+  <text x="105" y="248" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#37474F">17 Ocak Pazar</text>
+
+  <!-- Time -->
+  <text x="105" y="266" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#01579B">08.30</text>
+
+  <!-- Meeting point -->
+  <text x="105" y="282" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#2E7D32">Okul önü</text>
+</svg>

@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 2970" width="210mm" height="297mm" role="img" aria-label="Topluluk Gezisi - Abant Gölü Kış Afişi">
+  <defs>
+    
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#071936" />
+      <stop offset="48%" stop-color="#123561" />
+      <stop offset="82%" stop-color="#2c6394" />
+      <stop offset="100%" stop-color="#76b2d9" />
+    </linearGradient>
+
+    <linearGradient id="auroraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9fe0ff" stop-opacity="0" />
+      <stop offset="35%" stop-color="#8ad7f5" stop-opacity="0.16" />
+      <stop offset="70%" stop-color="#d4f2ff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9fe0ff" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="lakeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b6894" />
+      <stop offset="38%" stop-color="#183f66" />
+      <stop offset="75%" stop-color="#0d2542" />
+      <stop offset="100%" stop-color="#07162b" />
+    </linearGradient>
+
+    <linearGradient id="snowBankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#e3f2fa" />
+      <stop offset="100%" stop-color="#b4d5ea" />
+    </linearGradient>
+
+    <linearGradient id="mountainFarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c6d99" />
+      <stop offset="100%" stop-color="#1a395c" />
+    </linearGradient>
+
+    <linearGradient id="mountainNearGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c4166" />
+      <stop offset="100%" stop-color="#0c2038" />
+    </linearGradient>
+
+    <linearGradient id="pineGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b6b57" />
+      <stop offset="60%" stop-color="#18473c" />
+      <stop offset="100%" stop-color="#0d2b26" />
+    </linearGradient>
+
+    <linearGradient id="pineGreenLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c876e" />
+      <stop offset="100%" stop-color="#1c4f41" />
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d2545" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#08172c" stop-opacity="0.98" />
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="30%" stop-color="#bfe7ff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#bfe7ff" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <clipPath id="posterClip">
+      <rect x="0" y="0" width="2100" height="2970" />
+    </clipPath>
+
+    <clipPath id="landscapeClip">
+      <rect x="90" y="690" width="1920" height="1230" rx="36" />
+    </clipPath>
+
+    
+    <pattern id="snowDotPattern" width="180" height="180" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="30" r="3.2" fill="#ffffff" opacity="0.55" />
+      <circle cx="95" cy="18" r="2.1" fill="#d9f1ff" opacity="0.45" />
+      <circle cx="152" cy="64" r="4" fill="#ffffff" opacity="0.6" />
+      <circle cx="62" cy="112" r="2.5" fill="#ffffff" opacity="0.4" />
+      <circle cx="128" cy="148" r="3.4" fill="#e6f6ff" opacity="0.5" />
+      <circle cx="18" cy="162" r="1.8" fill="#ffffff" opacity="0.35" />
+    </pattern>
+
+    
+    <g id="pineTree">
+      <rect x="-5" y="62" width="10" height="22" fill="#0b1f1c" />
+      <polygon points="0,0 -28,36 28,36" fill="url(#pineGreen)" />
+      <polygon points="0,18 -36,56 36,56" fill="url(#pineGreen)" />
+      <polygon points="0,36 -44,72 44,72" fill="url(#pineGreenLight)" />
+      
+      <polygon points="0,0 -13,18 -4,14 0,21 5,14 14,18" fill="#f3fbff" />
+      <polygon points="0,20 -20,40 -9,35 0,43 10,35 21,40" fill="#e6f5fc" />
+      <polygon points="0,39 -26,57 -12,52 0,60 13,52 27,57" fill="#d9eff9" />
+    </g>
+
+    <g id="pineTreeDark">
+      <rect x="-5" y="62" width="10" height="22" fill="#071614" />
+      <polygon points="0,0 -26,35 26,35" fill="#10332b" />
+      <polygon points="0,18 -34,54 34,54" fill="#0d2923" />
+      <polygon points="0,36 -42,70 42,70" fill="#091f1b" />
+      <polygon points="0,0 -11,16 -3,13 0,19 4,13 12,16" fill="#d8effa" opacity="0.88" />
+      <polygon points="0,21 -18,38 -7,34 0,40 8,34 19,38" fill="#c6e6f5" opacity="0.8" />
+    </g>
+  </defs>
+
+  
+  <g clip-path="url(#posterClip)">
+    
+    <rect x="0" y="0" width="2100" height="2970" fill="url(#skyGrad)" />
+
+    
+    <rect x="0" y="0" width="2100" height="2970" fill="url(#snowDotPattern)" opacity="0.55" />
+
+    
+    <rect x="44" y="44" width="2012" height="2882" rx="44" fill="none" stroke="#9ad4f5" stroke-opacity="0.35" stroke-width="4" />
+    <rect x="64" y="64" width="1972" height="2842" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" />
+
+    
+    <g id="header-section">
+      
+      <rect x="780" y="135" width="540" height="54" rx="27" fill="#173d6b" stroke="#7ec7f0" stroke-opacity="0.5" stroke-width="2" />
+      <circle cx="822" cy="162" r="6" fill="#9fe0ff" />
+      <text x="1050" y="172" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="7" fill="#d8f2ff">KIŞ DOĞA ETKİNLİĞİ</text>
+
+      
+      <text x="1050" y="345" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="152" font-weight="900" letter-spacing="12" fill="#ffffff">TOPLULUK GEZİSİ</text>
+
+      
+      <line x1="590" y1="402" x2="940" y2="402" stroke="#7ec7f0" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" />
+      <polygon points="1050,384 1072,402 1050,420 1028,402" fill="#8fd6fc" />
+      <line x1="1160" y1="402" x2="1510" y2="402" stroke="#7ec7f0" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" />
+
+      
+      <text x="1050" y="528" text-anchor="middle" font-family="&#39;Playfair Display&#39;, &#39;Georgia&#39;, &#39;DejaVu Serif&#39;, serif" font-size="116" font-weight="700" letter-spacing="3" fill="#e6f6ff">Abant Gölü</text>
+      <text x="1050" y="608" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="34" font-weight="500" letter-spacing="10" fill="#9bd5f5">BOLU • KARLI ZİRVELER &amp; ÇAM ORMANI</text>
+    </g>
+
+    
+    <g id="landscape-frame" clip-path="url(#landscapeClip)">
+      
+      <rect x="90" y="690" width="1920" height="1230" fill="url(#skyGrad)" />
+
+      
+      <path d="M 90 830 Q 520 710 980 845 T 2010 780 L 2010 990 L 90 990 Z" fill="url(#auroraGrad)" />
+
+      
+      <circle cx="1590" cy="885" r="240" fill="url(#sunGlow)" />
+      <circle cx="1590" cy="885" r="68" fill="#ffffff" opacity="0.92" />
+      <circle cx="1590" cy="885" r="96" fill="none" stroke="#d8f2ff" stroke-opacity="0.35" stroke-width="3" />
+
+      
+      <g fill="#ffffff">
+        <circle cx="240" cy="770" r="3.5" opacity="0.8" />
+        <circle cx="390" cy="825" r="2.5" opacity="0.65" />
+        <circle cx="540" cy="755" r="4" opacity="0.85" />
+        <circle cx="710" cy="810" r="2.8" opacity="0.7" />
+        <circle cx="885" cy="760" r="3.2" opacity="0.75" />
+        <circle cx="1140" cy="785" r="2.4" opacity="0.6" />
+        <circle cx="1320" cy="745" r="3.8" opacity="0.85" />
+        <circle cx="1840" cy="765" r="3" opacity="0.7" />
+      </g>
+
+      
+      <path d="M 90 1255 L 360 970 L 580 1125 L 860 895 L 1185 1135 L 1465 955 L 1765 1140 L 2010 980 L 2010 1330 L 90 1330 Z" fill="url(#mountainFarGrad)" />
+      
+      <polygon points="360,970 282,1053 330,1044 360,1076 392,1042 442,1028" fill="#eef9ff" />
+      <polygon points="860,895 752,985 812,975 860,1016 908,972 975,980" fill="#f7fcff" />
+      <polygon points="1465,955 1370,1016 1425,1015 1465,1055 1510,1018 1565,1018" fill="#eef9ff" />
+      <polygon points="1765,1140 1690,1093 1735,1092 1765,1118 1805,1094 1850,1115" fill="#e6f5fc" />
+
+      
+      <path d="M 90 1330 L 265 1125 L 535 1275 L 795 1075 L 1095 1265 L 1390 1090 L 1695 1250 L 2010 1095 L 2010 1370 L 90 1370 Z" fill="url(#mountainNearGrad)" />
+      <polygon points="265,1125 215,1184 252,1176 265,1202 288,1178 330,1162" fill="#d9eef9" opacity="0.88" />
+      <polygon points="795,1075 712,1139 768,1132 795,1162 828,1134 892,1137" fill="#e5f5fc" opacity="0.9" />
+      <polygon points="1390,1090 1310,1138 1360,1138 1390,1165 1428,1138 1485,1144" fill="#d9eef9" opacity="0.85" />
+
+      
+      <path d="M 90 1320 Q 520 1285 1050 1315 T 2010 1300 L 2010 1385 L 90 1385 Z" fill="#173836" />
+
+      
+      <g transform="translate(145, 1255) scale(0.95)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(215, 1250) scale(1.1)"><use href="#pineTree" /></g>
+      <g transform="translate(295, 1256) scale(0.88)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(370, 1252) scale(1.02)"><use href="#pineTree" /></g>
+      <g transform="translate(460, 1260) scale(0.78)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(550, 1258) scale(0.85)"><use href="#pineTree" /></g>
+      <g transform="translate(650, 1264) scale(0.72)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(1320, 1262) scale(0.76)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(1410, 1255) scale(0.92)"><use href="#pineTree" /></g>
+      <g transform="translate(1510, 1250) scale(1.08)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(1610, 1254) scale(0.98)"><use href="#pineTree" /></g>
+      <g transform="translate(1705, 1246) scale(1.18)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(1805, 1250) scale(1.05)"><use href="#pineTree" /></g>
+      <g transform="translate(1895, 1245) scale(1.15)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(1965, 1252) scale(0.95)"><use href="#pineTree" /></g>
+
+      
+      <rect x="90" y="1335" width="1920" height="585" fill="url(#lakeGrad)" />
+
+      
+      <polygon points="1530,1335 1650,1335 1840,1780 1320,1780" fill="#bfe7ff" opacity="0.14" />
+      <polygon points="1560,1335 1620,1335 1705,1740 1465,1740" fill="#ffffff" opacity="0.12" />
+
+      
+      <g stroke="#b8e4fc" stroke-linecap="round" fill="none">
+        <line x1="250" y1="1385" x2="540" y2="1385" stroke-width="4" opacity="0.32" />
+        <line x1="780" y1="1410" x2="1120" y2="1410" stroke-width="3" opacity="0.24" />
+        <line x1="1290" y1="1396" x2="1520" y2="1396" stroke-width="4" opacity="0.38" />
+        <line x1="360" y1="1455" x2="720" y2="1455" stroke-width="5" opacity="0.28" />
+        <line x1="1180" y1="1478" x2="1670" y2="1478" stroke-width="5" opacity="0.35" />
+        <line x1="180" y1="1530" x2="620" y2="1530" stroke-width="4" opacity="0.22" />
+        <line x1="940" y1="1552" x2="1380" y2="1552" stroke-width="4" opacity="0.26" />
+        <line x1="1460" y1="1590" x2="1880" y2="1590" stroke-width="6" opacity="0.3" />
+        <line x1="420" y1="1645" x2="910" y2="1645" stroke-width="5" opacity="0.22" />
+      </g>
+
+      
+      <path d="M 90 1650 Q 430 1605 840 1665 T 1650 1645 Q 1850 1625 2010 1660 L 2010 1920 L 90 1920 Z" fill="url(#snowBankGrad)" />
+      <path d="M 90 1755 Q 580 1705 1120 1770 T 2010 1745 L 2010 1920 L 90 1920 Z" fill="#ffffff" />
+
+      
+      <path d="M 210 1835 Q 520 1785 880 1840" fill="none" stroke="#9fc7e0" stroke-width="4" opacity="0.45" />
+      <path d="M 1190 1825 Q 1560 1780 1910 1835" fill="none" stroke="#9fc7e0" stroke-width="4" opacity="0.45" />
+
+      
+      <g transform="translate(155, 1550) scale(1.85)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(275, 1595) scale(1.45)"><use href="#pineTree" /></g>
+      <g transform="translate(375, 1630) scale(1.15)"><use href="#pineTreeDark" /></g>
+
+      <g transform="translate(1870, 1545) scale(1.9)"><use href="#pineTreeDark" /></g>
+      <g transform="translate(1745, 1595) scale(1.5)"><use href="#pineTree" /></g>
+      <g transform="translate(1640, 1630) scale(1.12)"><use href="#pineTreeDark" /></g>
+
+      
+      <g stroke="#ffffff" stroke-linecap="round" opacity="0.82">
+        <line x1="340" y1="880" x2="340" y2="904" stroke-width="3" />
+        <line x1="328" y1="892" x2="352" y2="892" stroke-width="3" />
+        <line x1="331" y1="883" x2="349" y2="901" stroke-width="2.5" />
+        <line x1="349" y1="883" x2="331" y2="901" stroke-width="2.5" />
+
+        <line x1="1210" y1="860" x2="1210" y2="880" stroke-width="2.5" />
+        <line x1="1200" y1="870" x2="1220" y2="870" stroke-width="2.5" />
+
+        <line x1="620" y1="1010" x2="620" y2="1032" stroke-width="3" />
+        <line x1="609" y1="1021" x2="631" y2="1021" stroke-width="3" />
+        <line x1="612" y1="1013" x2="628" y2="1029" stroke-width="2" />
+        <line x1="628" y1="1013" x2="612" y2="1029" stroke-width="2" />
+
+        <line x1="1720" y1="985" x2="1720" y2="1005" stroke-width="2.5" />
+        <line x1="1710" y1="995" x2="1730" y2="995" stroke-width="2.5" />
+      </g>
+
+      
+      <g transform="translate(815, 1824)">
+        <rect x="0" y="0" width="470" height="62" rx="31" fill="#081c36" fill-opacity="0.88" stroke="#8fd6fc" stroke-opacity="0.65" stroke-width="2.5" />
+        <text x="235" y="40" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4.5" fill="#e6f6ff">ABANT GÖLÜ • KIŞ ROTASI</text>
+      </g>
+    </g>
+
+    
+    <rect x="90" y="690" width="1920" height="1230" rx="36" fill="none" stroke="#9ad4f5" stroke-opacity="0.55" stroke-width="4" />
+
+    
+    <g id="info-cards">
+      
+      <rect x="90" y="2010" width="608" height="440" rx="30" fill="url(#cardGrad)" stroke="#7ec7f0" stroke-opacity="0.5" stroke-width="3" />
+      <rect x="90" y="2010" width="608" height="14" rx="7" fill="#7ec7f0" />
+      
+      <circle cx="394" cy="2112" r="46" fill="#173f6e" stroke="#8fd6fc" stroke-width="3" />
+      <rect x="368" y="2088" width="52" height="48" rx="8" fill="none" stroke="#ffffff" stroke-width="4" />
+      <line x1="368" y1="2104" x2="420" y2="2104" stroke="#ffffff" stroke-width="4" />
+      <line x1="382" y1="2081" x2="382" y2="2095" stroke="#8fd6fc" stroke-width="4" stroke-linecap="round" />
+      <line x1="406" y1="2081" x2="406" y2="2095" stroke="#8fd6fc" stroke-width="4" stroke-linecap="round" />
+      <text x="394" y="2225" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="6" fill="#8fd6fc">TARİH</text>
+      <text x="394" y="2315" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">17 Ocak</text>
+      <text x="394" y="2382" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="42" font-weight="600" letter-spacing="3" fill="#cbeaff">Pazar</text>
+
+      
+      <rect x="746" y="2010" width="608" height="440" rx="30" fill="url(#cardGrad)" stroke="#7ec7f0" stroke-opacity="0.5" stroke-width="3" />
+      <rect x="746" y="2010" width="608" height="14" rx="7" fill="#3a947a" />
+      
+      <circle cx="1050" cy="2112" r="46" fill="#14453a" stroke="#63c7a8" stroke-width="3" />
+      <circle cx="1050" cy="2112" r="27" fill="none" stroke="#ffffff" stroke-width="4" />
+      <line x1="1050" y1="2112" x2="1050" y2="2094" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+      <line x1="1050" y1="2112" x2="1065" y2="2120" stroke="#63c7a8" stroke-width="4" stroke-linecap="round" />
+      <text x="1050" y="2225" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="6" fill="#7be0c0">SAAT</text>
+      <text x="1050" y="2325" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="2" fill="#ffffff">08.30</text>
+      <text x="1050" y="2382" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="34" font-weight="500" letter-spacing="2" fill="#cbeaff">Hareket Vakti</text>
+
+      
+      <rect x="1402" y="2010" width="608" height="440" rx="30" fill="url(#cardGrad)" stroke="#7ec7f0" stroke-opacity="0.5" stroke-width="3" />
+      <rect x="1402" y="2010" width="608" height="14" rx="7" fill="#7ec7f0" />
+      
+      <circle cx="1706" cy="2112" r="46" fill="#173f6e" stroke="#8fd6fc" stroke-width="3" />
+      <path d="M 1706 2081 C 1689 2081 1677 2094 1677 2110 C 1677 2131 1706 2147 1706 2147 C 1706 2147 1735 2131 1735 2110 C 1735 2094 1723 2081 1706 2081 Z" fill="none" stroke="#ffffff" stroke-width="4" />
+      <circle cx="1706" cy="2109" r="8" fill="#8fd6fc" />
+      <text x="1706" y="2225" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="6" fill="#8fd6fc">BULUŞMA YERİ</text>
+      <text x="1706" y="2318" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="64" font-weight="800" fill="#ffffff">Okul önü</text>
+      <text x="1706" y="2382" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="34" font-weight="500" letter-spacing="2" fill="#cbeaff">Toplanma Noktası</text>
+    </g>
+
+    
+    <g id="footer-section">
+      <line x1="90" y1="2545" x2="2010" y2="2545" stroke="#7ec7f0" stroke-opacity="0.32" stroke-width="2.5" />
+      <text x="1050" y="2642" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="6" fill="#ffffff">ABANT GÖLÜ • TOPLULUK GEZİSİ</text>
+      <text x="1050" y="2714" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="30" font-weight="500" letter-spacing="4" fill="#9bd5f5">KALIN GİYSİ VE SU GEÇİRMEZ AYAKKABI TAVSİYE EDİLİR</text>
+
+      
+      <rect x="735" y="2768" width="630" height="62" rx="31" fill="#13345c" stroke="#63c7a8" stroke-opacity="0.65" stroke-width="2.5" />
+      <circle cx="778" cy="2799" r="8" fill="#63c7a8" />
+      <text x="1065" y="2810" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;DejaVu Sans&#39;, &#39;Liberation Sans&#39;, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="5" fill="#d9f7ed">17 OCAK PAZAR • 08.30 • OKUL ÖNÜ</text>
+    </g>
+  </g>
+</svg>

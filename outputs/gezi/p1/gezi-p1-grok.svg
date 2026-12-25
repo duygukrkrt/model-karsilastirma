@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0A1F44"/>
+      <stop offset="45%" stop-color="#1A3A6B"/>
+      <stop offset="100%" stop-color="#3A6B9A"/>
+    </linearGradient>
+    <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8F0F8"/>
+      <stop offset="40%" stop-color="#A8C4D8"/>
+      <stop offset="100%" stop-color="#4A6B8A"/>
+    </linearGradient>
+    <linearGradient id="lakeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B8D4E8"/>
+      <stop offset="50%" stop-color="#6A9BC4"/>
+      <stop offset="100%" stop-color="#2A5A8A"/>
+    </linearGradient>
+    <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D8E8F4"/>
+    </linearGradient>
+    <linearGradient id="treeGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2A5A3A"/>
+      <stop offset="100%" stop-color="#0F2A1A"/>
+    </linearGradient>
+    <linearGradient id="titleBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0A1F44"/>
+      <stop offset="100%" stop-color="#0D2B55"/>
+    </linearGradient>
+    <!-- Soft glow for moon -->
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E0F0FF" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#E0F0FF" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Snow flake pattern -->
+    <g id="snowflake">
+      <line x1="0" y1="-3" x2="0" y2="3" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round"/>
+      <line x1="-2.6" y1="-1.5" x2="2.6" y2="1.5" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round"/>
+      <line x1="-2.6" y1="1.5" x2="2.6" y2="-1.5" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Background Sky -->
+  <rect width="210" height="297" fill="url(#skyGrad)"/>
+
+  <!-- Distant soft clouds -->
+  <ellipse cx="40" cy="38" rx="32" ry="10" fill="#2A4A6A" opacity="0.35"/>
+  <ellipse cx="55" cy="35" rx="22" ry="8" fill="#3A5A7A" opacity="0.3"/>
+  <ellipse cx="160" cy="28" rx="38" ry="11" fill="#2A4A6A" opacity="0.3"/>
+  <ellipse cx="175" cy="25" rx="25" ry="8" fill="#3A5A7A" opacity="0.25"/>
+
+  <!-- Moon -->
+  <circle cx="168" cy="42" r="14" fill="url(#moonGlow)"/>
+  <circle cx="168" cy="42" r="8.5" fill="#F8FCFF"/>
+  <circle cx="171" cy="39" r="2.2" fill="#E0E8F0" opacity="0.5"/>
+  <circle cx="164.5" cy="44" r="1.5" fill="#E0E8F0" opacity="0.4"/>
+
+  <!-- Distant mountains (back layer) -->
+  <path d="M0 118 L25 78 L48 98 L72 62 L95 88 L120 55 L145 82 L170 48 L195 75 L210 58 L210 140 L0 140 Z"
+        fill="#3A5A7A" opacity="0.55"/>
+
+  <!-- Mid mountains with snow -->
+  <path d="M0 135 L30 95 L55 115 L80 72 L110 105 L140 68 L165 98 L190 65 L210 90 L210 155 L0 155 Z"
+        fill="url(#mountainGrad)"/>
+  <!-- Snow caps -->
+  <path d="M80 72 L95 92 L110 105 L98 88 Z" fill="#FFFFFF" opacity="0.85"/>
+  <path d="M140 68 L155 90 L165 98 L150 82 Z" fill="#FFFFFF" opacity="0.8"/>
+  <path d="M30 95 L42 108 L55 115 L45 100 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Foreground mountain / hill left -->
+  <path d="M0 155 L40 120 L70 145 L0 170 Z" fill="#2A4A6A"/>
+  <path d="M0 155 L40 120 L55 138 L0 162 Z" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- Foreground mountain / hill right -->
+  <path d="M150 160 L180 125 L210 148 L210 175 L150 175 Z" fill="#2A4A6A"/>
+  <path d="M180 125 L195 140 L210 148 L200 132 Z" fill="#FFFFFF" opacity="0.7"/>
+
+  <!-- Lake -->
+  <ellipse cx="105" cy="178" rx="95" ry="32" fill="url(#lakeGrad)"/>
+  <!-- Lake reflection highlight -->
+  <ellipse cx="95" cy="170" rx="55" ry="12" fill="#C8E0F0" opacity="0.35"/>
+  <ellipse cx="120" cy="182" rx="40" ry="8" fill="#8AB0D0" opacity="0.3"/>
+  <!-- Soft shore snow -->
+  <path d="M10 175 Q40 168 70 172 Q105 165 140 172 Q175 168 200 178 L200 195 Q160 188 105 192 Q50 188 10 195 Z"
+        fill="url(#snowGrad)" opacity="0.9"/>
+
+  <!-- Pine trees - left group -->
+  <!-- Tree 1 -->
+  <g transform="translate(22,148)">
+    <polygon points="0,0 -9,18 9,18" fill="url(#treeGreen)"/>
+    <polygon points="0,8 -11,28 11,28" fill="url(#treeGreen)"/>
+    <polygon points="0,18 -13,40 13,40" fill="url(#treeGreen)"/>
+    <rect x="-2" y="38" width="4" height="8" fill="#3A2A1A"/>
+    <!-- snow on branches -->
+    <polygon points="-7,16 0,12 7,16" fill="#FFFFFF" opacity="0.75"/>
+    <polygon points="-9,26 0,21 9,26" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+  <!-- Tree 2 -->
+  <g transform="translate(38,155)">
+    <polygon points="0,0 -7,14 7,14" fill="url(#treeGreen)"/>
+    <polygon points="0,6 -9,22 9,22" fill="url(#treeGreen)"/>
+    <polygon points="0,14 -11,32 11,32" fill="url(#treeGreen)"/>
+    <rect x="-1.5" y="30" width="3" height="7" fill="#3A2A1A"/>
+    <polygon points="-5.5,12 0,9 5.5,12" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+  <!-- Tree 3 -->
+  <g transform="translate(12,160)">
+    <polygon points="0,0 -6,12 6,12" fill="url(#treeGreen)"/>
+    <polygon points="0,5 -8,20 8,20" fill="url(#treeGreen)"/>
+    <polygon points="0,12 -9,28 9,28" fill="url(#treeGreen)"/>
+    <rect x="-1.5" y="26" width="3" height="6" fill="#3A2A1A"/>
+  </g>
+
+  <!-- Pine trees - right group -->
+  <g transform="translate(185,150)">
+    <polygon points="0,0 -10,20 10,20" fill="url(#treeGreen)"/>
+    <polygon points="0,10 -12,32 12,32" fill="url(#treeGreen)"/>
+    <polygon points="0,22 -14,44 14,44" fill="url(#treeGreen)"/>
+    <rect x="-2.2" y="42" width="4.4" height="9" fill="#3A2A1A"/>
+    <polygon points="-8,18 0,13 8,18" fill="#FFFFFF" opacity="0.75"/>
+    <polygon points="-10,30 0,24 10,30" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+  <g transform="translate(168,158)">
+    <polygon points="0,0 -7,15 7,15" fill="url(#treeGreen)"/>
+    <polygon points="0,7 -9,24 9,24" fill="url(#treeGreen)"/>
+    <polygon points="0,15 -11,34 11,34" fill="url(#treeGreen)"/>
+    <rect x="-1.8" y="32" width="3.6" height="7" fill="#3A2A1A"/>
+    <polygon points="-6,13 0,10 6,13" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+  <g transform="translate(198,162)">
+    <polygon points="0,0 -6,13 6,13" fill="url(#treeGreen)"/>
+    <polygon points="0,6 -8,22 8,22" fill="url(#treeGreen)"/>
+    <polygon points="0,14 -9,30 9,30" fill="url(#treeGreen)"/>
+    <rect x="-1.5" y="28" width="3" height="6" fill="#3A2A1A"/>
+  </g>
+
+  <!-- Small distant trees silhouette -->
+  <g fill="#1A3A2A" opacity="0.6">
+    <polygon points="95,148 90,162 100,162"/>
+    <polygon points="108,145 102,160 114,160"/>
+    <polygon points="122,150 117,163 127,163"/>
+  </g>
+
+  <!-- Falling snowflakes -->
+  <use href="#snowflake" x="25" y="55" opacity="0.7"/>
+  <use href="#snowflake" x="48" y="72" opacity="0.5"/>
+  <use href="#snowflake" x="70" y="48" opacity="0.6"/>
+  <use href="#snowflake" x="95" y="65" opacity="0.45"/>
+  <use href="#snowflake" x="130" y="52" opacity="0.65"/>
+  <use href="#snowflake" x="155" y="78" opacity="0.5"/>
+  <use href="#snowflake" x="42" y="95" opacity="0.4"/>
+  <use href="#snowflake" x="180" y="60" opacity="0.55"/>
+  <use href="#snowflake" x="15" y="110" opacity="0.35"/>
+  <use href="#snowflake" x="200" y="95" opacity="0.4"/>
+  <use href="#snowflake" x="85" y="35" opacity="0.5"/>
+  <use href="#snowflake" x="145" y="100" opacity="0.3"/>
+
+  <!-- Bottom snow ground -->
+  <path d="M0 195 Q30 188 60 192 Q105 185 150 193 Q180 188 210 198 L210 297 L0 297 Z"
+        fill="url(#snowGrad)"/>
+  <!-- Subtle snow texture dots -->
+  <circle cx="30" cy="210" r="1.2" fill="#C8D8E8" opacity="0.5"/>
+  <circle cx="55" cy="205" r="0.9" fill="#C8D8E8" opacity="0.4"/>
+  <circle cx="90" cy="215" r="1.1" fill="#C8D8E8" opacity="0.45"/>
+  <circle cx="140" cy="208" r="1" fill="#C8D8E8" opacity="0.4"/>
+  <circle cx="175" cy="212" r="1.3" fill="#C8D8E8" opacity="0.5"/>
+  <circle cx="20" cy="230" r="0.8" fill="#C8D8E8" opacity="0.35"/>
+  <circle cx="70" cy="225" r="1" fill="#C8D8E8" opacity="0.4"/>
+  <circle cx="160" cy="228" r="0.9" fill="#C8D8E8" opacity="0.35"/>
+
+  <!-- Info panel background -->
+  <rect x="18" y="218" width="174" height="68" rx="6" ry="6" fill="#0A1F44" opacity="0.88"/>
+  <rect x="18" y="218" width="174" height="68" rx="6" ry="6" fill="none" stroke="#6A9BC4" stroke-width="0.8" opacity="0.6"/>
+
+  <!-- Decorative top line on panel -->
+  <line x1="30" y1="225" x2="180" y2="225" stroke="#8AB8D8" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- Title -->
+  <text x="105" y="28" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="2.5">TOPLULUK GEZİSİ</text>
+  <!-- Subtle underline under title -->
+  <line x1="55" y1="33" x2="155" y2="33" stroke="#8AB8D8" stroke-width="0.7" opacity="0.7"/>
+
+  <!-- Place name -->
+  <text x="105" y="245" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">Abant Gölü</text>
+
+  <!-- Date / Time / Meeting -->
+  <text x="105" y="258" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#B8D4E8" letter-spacing="0.5">17 Ocak Pazar  •  08.30</text>
+  <text x="105" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#A0C0D8">Buluşma Yeri: Okul önü</text>
+
+  <!-- Decorative bottom accent -->
+  <line x1="70" y1="278" x2="140" y2="278" stroke="#6A9BC4" stroke-width="0.6" opacity="0.5"/>
+</svg>

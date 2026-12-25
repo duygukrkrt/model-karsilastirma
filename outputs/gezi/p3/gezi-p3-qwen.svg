@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B0E0E6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="lakeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4682B4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5F9EA0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountainGradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A6B6B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2F4F4F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="mountainGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B5F5F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1F3F3F;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="210" height="297" fill="url(#skyGradient)"/>
+  
+  <rect x="15" y="12" width="180" height="28" fill="#FFFFFF" opacity="0.9" rx="6"/>
+  <text x="105" y="31" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#1B4332" letter-spacing="3">TOPLULUK GEZİSİ</text>
+  
+  <text x="105" y="62" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#2C5F2D">ABANT GÖLÜ</text>
+  
+  <polygon points="0,185 45,95 90,185" fill="url(#mountainGradient1)" opacity="0.75"/>
+  <polygon points="55,185 105,75 155,185" fill="url(#mountainGradient2)" opacity="0.85"/>
+  <polygon points="125,185 175,105 210,185" fill="url(#mountainGradient1)" opacity="0.75"/>
+  
+  <polygon points="45,95 38,108 52,108" fill="#FFFFFF" opacity="0.95"/>
+  <polygon points="105,75 95,92 115,92" fill="#FFFFFF" opacity="0.95"/>
+  <polygon points="175,105 166,118 184,118" fill="#FFFFFF" opacity="0.95"/>
+  
+  <polygon points="8,185 55,125 102,185" fill="#2F4F4F"/>
+  <polygon points="85,185 130,115 175,185" fill="#3B5F5F"/>
+  <polygon points="145,185 185,135 210,185" fill="#2F4F4F"/>
+  
+  <ellipse cx="105" cy="200" rx="95" ry="28" fill="url(#lakeGradient)"/>
+  <ellipse cx="105" cy="200" rx="95" ry="28" fill="#FFFFFF" opacity="0.12"/>
+  <ellipse cx="80" cy="195" rx="15" ry="3" fill="#FFFFFF" opacity="0.25"/>
+  <ellipse cx="130" cy="202" rx="18" ry="3" fill="#FFFFFF" opacity="0.2"/>
+  
+  <rect x="22" y="160" width="3.5" height="22" fill="#6B4423"/>
+  <polygon points="23.75,143 16,160 31.5,160" fill="#228B22"/>
+  <polygon points="23.75,132 14,149 33.5,149" fill="#2E8B57"/>
+  <polygon points="23.75,121 12,138 35.5,138" fill="#228B22"/>
+  
+  <rect x="38" y="165" width="3" height="19" fill="#6B4423"/>
+  <polygon points="39.5,150 33,165 46,165" fill="#228B22"/>
+  <polygon points="39.5,140 31,155 48,155" fill="#2E8B57"/>
+  <polygon points="39.5,130 29,145 50,145" fill="#228B22"/>
+  
+  <rect x="172" y="162" width="3.5" height="21" fill="#6B4423"/>
+  <polygon points="173.75,146 166,162 181.5,162" fill="#228B22"/>
+  <polygon points="173.75,136 164,151 183.5,151" fill="#2E8B57"/>
+  <polygon points="173.75,126 162,141 185.5,141" fill="#228B22"/>
+  
+  <rect x="188" y="168" width="3" height="17" fill="#6B4423"/>
+  <polygon points="189.5,154 183,168 196,168" fill="#228B22"/>
+  <polygon points="189.5,145 181,158 198,158" fill="#2E8B57"/>
+  <polygon points="189.5,136 179,149 200,149" fill="#228B22"/>
+  
+  <circle cx="172" cy="88" r="13" fill="#FFD700" opacity="0.85"/>
+  <circle cx="172" cy="88" r="17" fill="#FFD700" opacity="0.25"/>
+  
+  <rect x="18" y="232" width="174" height="55" fill="#FFFFFF" opacity="0.9" rx="6"/>
+  
+  <circle cx="45" cy="248" r="4" fill="none" stroke="#2C5F2D" stroke-width="1.5"/>
+  <line x1="45" y1="244" x2="45" y2="248" stroke="#2C5F2D" stroke-width="1.5"/>
+  <line x1="45" y1="248" x2="48" y2="248" stroke="#2C5F2D" stroke-width="1.5"/>
+  <text x="105" y="252" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B4332">17 OCAK PAZAR</text>
+  
+  <circle cx="45" cy="268" r="4" fill="none" stroke="#2C5F2D" stroke-width="1.5"/>
+  <line x1="45" y1="264" x2="45" y2="268" stroke="#2C5F2D" stroke-width="1.5"/>
+  <line x1="45" y1="268" x2="47" y2="270" stroke="#2C5F2D" stroke-width="1.5"/>
+  <text x="105" y="272" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B4332">08.30</text>
+  
+  <path d="M 45 285 L 45 280 Q 45 278 47 278 L 43 278 Q 45 278 45 280 Z" fill="#2C5F2D"/>
+  <circle cx="45" cy="283" r="1.5" fill="#FFFFFF"/>
+  <text x="105" y="287" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B4332">OKUL ÖNÜ</text>
+</svg>

@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a3a5c"/>
+      <stop offset="35%" stop-color="#3a6b8a"/>
+      <stop offset="70%" stop-color="#7eb8d4"/>
+      <stop offset="100%" stop-color="#c8e0ec"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a8c8d8"/>
+      <stop offset="50%" stop-color="#6a9bb8"/>
+      <stop offset="100%" stop-color="#3a6b8a"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8f0f5"/>
+    </linearGradient>
+    <linearGradient id="mountain1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5f9fc"/>
+      <stop offset="40%" stop-color="#d0e0ea"/>
+      <stop offset="100%" stop-color="#8aa8bc"/>
+    </linearGradient>
+    <linearGradient id="mountain2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eef4f8"/>
+      <stop offset="50%" stop-color="#b8cdd8"/>
+      <stop offset="100%" stop-color="#6a8a9e"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#f0f6fa" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1a3a5c" flood-opacity="0.18"/>
+    </filter>
+    <filter id="textShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0a1f33" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background sky -->
+  <rect width="794" height="1123" fill="url(#sky)"/>
+
+  <!-- Distant mountains -->
+  <path d="M0 420 L80 310 L160 380 L240 280 L320 350 L400 250 L480 340 L560 270 L640 360 L720 300 L794 380 L794 520 L0 520 Z" fill="url(#mountain2)" opacity="0.85"/>
+  <path d="M0 480 L100 360 L190 430 L290 320 L380 400 L470 300 L560 390 L650 330 L740 410 L794 370 L794 560 L0 560 Z" fill="url(#mountain1)"/>
+
+  <!-- Mid ground hills with snow -->
+  <path d="M0 540 L120 480 L220 530 L340 460 L450 520 L560 470 L670 530 L794 490 L794 620 L0 620 Z" fill="#d8e8f0"/>
+  <path d="M0 580 L150 530 L280 580 L420 510 L550 570 L680 520 L794 560 L794 680 L0 680 Z" fill="#e8f2f7"/>
+
+  <!-- Lake surface -->
+  <ellipse cx="397" cy="720" rx="380" ry="95" fill="url(#lake)" opacity="0.9"/>
+  <ellipse cx="397" cy="710" rx="340" ry="70" fill="#b8d4e4" opacity="0.5"/>
+  <!-- Soft reflection highlights -->
+  <ellipse cx="320" cy="705" rx="90" ry="18" fill="#ffffff" opacity="0.25"/>
+  <ellipse cx="480" cy="715" rx="70" ry="14" fill="#ffffff" opacity="0.2"/>
+
+  <!-- Snowy ground foreground -->
+  <path d="M0 680 Q200 650 400 670 Q600 690 794 660 L794 1123 L0 1123 Z" fill="url(#snow)"/>
+
+  <!-- Pine trees - left group -->
+  <g transform="translate(60,580)">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#2a4a3a"/>
+    <path d="M5 110 L25 30 L45 110 Z" fill="#3a6a4a"/>
+    <path d="M10 85 L25 15 L40 85 Z" fill="#4a7a5a"/>
+    <rect x="22" y="140" width="6" height="25" fill="#3a2a1a"/>
+    <!-- snow on branches -->
+    <path d="M8 85 L25 20 L42 85" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <g transform="translate(130,600) scale(0.85)">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#2a4a3a"/>
+    <path d="M5 110 L25 30 L45 110 Z" fill="#3a6a4a"/>
+    <path d="M10 85 L25 15 L40 85 Z" fill="#4a7a5a"/>
+    <rect x="22" y="140" width="6" height="25" fill="#3a2a1a"/>
+    <path d="M8 85 L25 20 L42 85" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <g transform="translate(40,640) scale(0.7)">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#2a4a3a"/>
+    <path d="M5 110 L25 30 L45 110 Z" fill="#3a6a4a"/>
+    <path d="M10 85 L25 15 L40 85 Z" fill="#4a7a5a"/>
+    <rect x="22" y="140" width="6" height="25" fill="#3a2a1a"/>
+  </g>
+
+  <!-- Pine trees - right group -->
+  <g transform="translate(680,590)">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#2a4a3a"/>
+    <path d="M5 110 L25 30 L45 110 Z" fill="#3a6a4a"/>
+    <path d="M10 85 L25 15 L40 85 Z" fill="#4a7a5a"/>
+    <rect x="22" y="140" width="6" height="25" fill="#3a2a1a"/>
+    <path d="M8 85 L25 20 L42 85" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <g transform="translate(720,620) scale(0.8)">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#2a4a3a"/>
+    <path d="M5 110 L25 30 L45 110 Z" fill="#3a6a4a"/>
+    <path d="M10 85 L25 15 L40 85 Z" fill="#4a7a5a"/>
+    <rect x="22" y="140" width="6" height="25" fill="#3a2a1a"/>
+  </g>
+  <g transform="translate(640,650) scale(0.65)">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#2a4a3a"/>
+    <path d="M5 110 L25 30 L45 110 Z" fill="#3a6a4a"/>
+    <path d="M10 85 L25 15 L40 85 Z" fill="#4a7a5a"/>
+    <rect x="22" y="140" width="6" height="25" fill="#3a2a1a"/>
+  </g>
+
+  <!-- Small distant pines -->
+  <g transform="translate(220,560) scale(0.45)" opacity="0.8">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#3a5a4a"/>
+    <path d="M8 100 L25 30 L42 100 Z" fill="#4a6a5a"/>
+    <rect x="22" y="140" width="6" height="20" fill="#3a2a1a"/>
+  </g>
+  <g transform="translate(280,545) scale(0.4)" opacity="0.75">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#3a5a4a"/>
+    <path d="M8 100 L25 30 L42 100 Z" fill="#4a6a5a"/>
+    <rect x="22" y="140" width="6" height="20" fill="#3a2a1a"/>
+  </g>
+  <g transform="translate(510,555) scale(0.42)" opacity="0.8">
+    <path d="M0 140 L25 40 L50 140 Z" fill="#3a5a4a"/>
+    <path d="M8 100 L25 30 L42 100 Z" fill="#4a6a5a"/>
+    <rect x="22" y="140" width="6" height="20" fill="#3a2a1a"/>
+  </g>
+
+  <!-- Falling snow particles -->
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="80" cy="120" r="2.5"/>
+    <circle cx="160" cy="80" r="2"/>
+    <circle cx="240" cy="150" r="1.8"/>
+    <circle cx="320" cy="60" r="2.2"/>
+    <circle cx="400" cy="110" r="1.5"/>
+    <circle cx="480" cy="70" r="2.5"/>
+    <circle cx="560" cy="140" r="1.8"/>
+    <circle cx="640" cy="90" r="2"/>
+    <circle cx="720" cy="130" r="2.3"/>
+    <circle cx="100" cy="200" r="1.6"/>
+    <circle cx="200" cy="180" r="2.1"/>
+    <circle cx="350" cy="190" r="1.7"/>
+    <circle cx="450" cy="160" r="2"/>
+    <circle cx="550" cy="200" r="1.5"/>
+    <circle cx="680" cy="170" r="2.2"/>
+    <circle cx="50" cy="280" r="1.8"/>
+    <circle cx="180" cy="260" r="2"/>
+    <circle cx="300" cy="240" r="1.6"/>
+    <circle cx="420" cy="270" r="2.3"/>
+    <circle cx="540" cy="250" r="1.7"/>
+    <circle cx="660" cy="290" r="2"/>
+    <circle cx="750" cy="220" r="1.9"/>
+    <circle cx="130" cy="320" r="1.5"/>
+    <circle cx="260" cy="310" r="2.1"/>
+    <circle cx="390" cy="330" r="1.8"/>
+    <circle cx="510" cy="300" r="2"/>
+    <circle cx="620" cy="340" r="1.6"/>
+    <circle cx="70" cy="380" r="2.2"/>
+    <circle cx="210" cy="370" r="1.7"/>
+    <circle cx="340" cy="400" r="2"/>
+    <circle cx="470" cy="360" r="1.5"/>
+    <circle cx="590" cy="390" r="2.3"/>
+    <circle cx="710" cy="370" r="1.8"/>
+  </g>
+
+  <!-- Main content card -->
+  <rect x="50" y="50" width="694" height="200" rx="16" fill="url(#cardBg)" filter="url(#softShadow)"/>
+  
+  <!-- Title -->
+  <text x="397" y="130" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#1a3a5c" filter="url(#textShadow)">Topluluk Gezisi</text>
+  
+  <!-- Decorative line under title -->
+  <line x1="220" y1="155" x2="574" y2="155" stroke="#3a6b8a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="397" cy="155" r="5" fill="#3a6b8a"/>
+
+  <!-- Subtitle place -->
+  <text x="397" y="200" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" fill="#2a5a7a">Abant Gölü</text>
+
+  <!-- Info section -->
+  <rect x="50" y="780" width="694" height="180" rx="14" fill="url(#cardBg)" filter="url(#softShadow)"/>
+
+  <!-- Date -->
+  <g transform="translate(90,820)">
+    <circle cx="18" cy="18" r="18" fill="#3a6b8a"/>
+    <path d="M12 10 H24 M18 10 V26 M12 18 H24" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <text x="50" y="16" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#5a7a8a">Tarih</text>
+    <text x="50" y="38" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#1a3a5c">17 Ocak Pazar</text>
+  </g>
+
+  <!-- Time -->
+  <g transform="translate(320,820)">
+    <circle cx="18" cy="18" r="18" fill="#3a6b8a"/>
+    <circle cx="18" cy="18" r="10" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <path d="M18 12 V18 L22 22" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <text x="50" y="16" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#5a7a8a">Saat</text>
+    <text x="50" y="38" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#1a3a5c">08.30</text>
+  </g>
+
+  <!-- Meeting point -->
+  <g transform="translate(520,820)">
+    <circle cx="18" cy="18" r="18" fill="#3a6b8a"/>
+    <path d="M18 8 C13 8 10 12 10 16 C10 22 18 28 18 28 C18 28 26 22 26 16 C26 12 23 8 18 8 Z" fill="#ffffff"/>
+    <circle cx="18" cy="16" r="3.5" fill="#3a6b8a"/>
+    <text x="50" y="16" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#5a7a8a">Buluşma</text>
+    <text x="50" y="38" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#1a3a5c">Okul önü</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="90" y1="890" x2="704" y2="890" stroke="#c0d4e0" stroke-width="1.5"/>
+
+  <!-- Placeholders row -->
+  <!-- Logo placeholder -->
+  <rect x="70" y="910" width="160" height="90" rx="10" fill="#f5fafc" stroke="#3a6b8a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="150" y="950" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6a8a9a">TOPLULUK</text>
+  <text x="150" y="970" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6a8a9a">LOGOSU</text>
+
+  <!-- Contact / participation placeholder -->
+  <rect x="250" y="910" width="290" height="90" rx="10" fill="#f5fafc" stroke="#3a6b8a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="395" y="945" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6a8a9a">KATILIM &amp; İLETİŞİM</text>
+  <text x="395" y="968" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#8aa0b0">Bilgi için boş alan</text>
+
+  <!-- Social media placeholder -->
+  <rect x="560" y="910" width="160" height="90" rx="10" fill="#f5fafc" stroke="#3a6b8a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="640" y="950" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6a8a9a">SOSYAL MEDYA</text>
+  <text x="640" y="970" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#8aa0b0">Hesap alanı</text>
+
+  <!-- Bottom decorative element -->
+  <rect x="0" y="1105" width="794" height="18" fill="#1a3a5c"/>
+  <text x="397" y="1118" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#a0c0d0">Doğanın Huzuru • Kışın Güzelliği</text>
+</svg>

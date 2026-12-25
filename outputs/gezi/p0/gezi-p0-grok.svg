@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" width="800" height="1120">
+  <defs>
+    
+    <clipPath id="cardClip">
+      <rect x="64" y="660" width="672" height="366" rx="16" ry="16" />
+    </clipPath>
+    
+    <pattern id="wavePattern" x="0" y="0" width="44" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 0 12 Q 11 0, 22 12 T 44 12 L 44 20 L 0 20 Z" fill="#517789" />
+    </pattern>
+  </defs>
+
+  
+  <rect x="0" y="0" width="800" height="480" fill="#C3D5E7" />
+  <rect x="0" y="480" width="800" height="58" fill="#B3C6DA" />
+  <rect x="0" y="538" width="800" height="48" fill="#C3D5E7" />
+
+  
+  <text x="400" y="150" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="44" font-weight="bold" fill="#212E21">Topluluk Gezisi</text>
+  <rect x="226" y="172" width="348" height="4" fill="#D5804A" />
+
+  
+  <g id="sun">
+    <circle cx="656" cy="196" r="52" fill="none" stroke="#EFE29B" stroke-width="5" />
+    <circle cx="656" cy="196" r="38" fill="#E9D16D" />
+  </g>
+
+  
+  <polygon points="0,538 116,356 221,506 334,310 440,470 560,275 681,447 800,334 800,538" fill="#55685A" />
+
+  
+  <polygon points="0,586 92,470 197,561 318,425 440,550 576,390 706,527 800,448 800,586" fill="#3E5B31" />
+
+  
+  <rect x="0" y="586" width="800" height="90" fill="#6490A5" />
+  <rect x="0" y="676" width="800" height="170" fill="#7EA1B2" />
+  <rect x="0" y="846" width="800" height="274" fill="#6490A5" />
+
+  
+  <g id="trees">
+    
+    <g transform="translate(92, 650)">
+      <rect x="-4" y="-10" width="8" height="12" fill="#594132" />
+      <polygon points="0,-32 -32,-6 32,-6" fill="#385A32" />
+      <polygon points="0,-48 -26,-24 26,-24" fill="#4F7741" />
+      <polygon points="0,-60 -18,-42 18,-42" fill="#385A32" />
+    </g>
+    
+    <g transform="translate(206, 652)">
+      <rect x="-4" y="-10" width="8" height="12" fill="#594132" />
+      <polygon points="0,-28 -25,-6 25,-6" fill="#385A32" />
+      <polygon points="0,-42 -21,-21 21,-21" fill="#4F7741" />
+      <polygon points="0,-54 -15,-36 15,-36" fill="#385A32" />
+    </g>
+    
+    <g transform="translate(340, 652)">
+      <rect x="-5" y="-12" width="10" height="15" fill="#594132" />
+      <polygon points="0,-36 -38,-8 38,-8" fill="#385A32" />
+      <polygon points="0,-54 -32,-28 32,-28" fill="#4F7741" />
+      <polygon points="0,-72 -24,-48 24,-48" fill="#385A32" />
+    </g>
+    
+    <g transform="translate(418, 660)">
+      <rect x="-3" y="-8" width="6" height="10" fill="#594132" />
+      <polygon points="0,-22 -20,-4 20,-4" fill="#4F7741" />
+      <polygon points="0,-34 -15,-18 15,-18" fill="#385A32" />
+    </g>
+    
+    <g transform="translate(495, 652)">
+      <rect x="-3" y="-10" width="6" height="12" fill="#594132" />
+      <polygon points="0,-26 -22,-6 22,-6" fill="#385A32" />
+      <polygon points="0,-38 -18,-19 18,-19" fill="#4F7741" />
+      <polygon points="0,-48 -14,-32 14,-32" fill="#385A32" />
+    </g>
+    
+    <g transform="translate(552, 656)">
+      <rect x="-4" y="-10" width="8" height="12" fill="#594132" />
+      <polygon points="0,-28 -28,-4 28,-4" fill="#4F7741" />
+      <polygon points="0,-44 -22,-22 22,-22" fill="#385A32" />
+    </g>
+    
+    <g transform="translate(686, 658)">
+      <rect x="-4" y="-10" width="8" height="12" fill="#594132" />
+      <polygon points="0,-26 -24,-6 24,-6" fill="#4F7741" />
+      <polygon points="0,-38 -18,-22 18,-22" fill="#385A32" />
+    </g>
+  </g>
+
+  
+  <rect x="0" y="1034" width="800" height="22" fill="url(#wavePattern)" />
+  <rect x="0" y="1056" width="800" height="64" fill="#517789" />
+
+  
+  <g id="infoCard">
+    
+    <rect x="67" y="663" width="672" height="366" rx="16" ry="16" fill="#0B1325" />
+    
+    <rect x="64" y="660" width="672" height="366" rx="16" ry="16" fill="#FDF6E4" stroke="#BFA58A" stroke-width="1" />
+    
+    <g clip-path="url(#cardClip)">
+      <rect x="64" y="660" width="672" height="19" fill="#D5804A" />
+    </g>
+
+    
+    <g font-family="Verdana, Geneva, sans-serif" font-size="20" font-weight="bold">
+      
+      <text x="118" y="728" fill="#D5804A">Yer:</text>
+      <text x="360" y="728" fill="#1E2B1E">Abant Gölü</text>
+
+      
+      <text x="118" y="790" fill="#D5804A">Tarih:</text>
+      <text x="360" y="790" fill="#1E2B1E">17 Ocak Pazar</text>
+
+      
+      <text x="118" y="852" fill="#D5804A">Saat:</text>
+      <text x="360" y="852" fill="#1E2B1E">08.30</text>
+
+      
+      <text x="118" y="914" fill="#D5804A">Buluşma Yeri:</text>
+      <text x="360" y="914" fill="#1E2B1E">Okul Önü</text>
+    </g>
+
+    
+    <text x="400" y="986" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="14" fill="#666666">Hepiniz davetlisiniz!</text>
+  </g>
+</svg>

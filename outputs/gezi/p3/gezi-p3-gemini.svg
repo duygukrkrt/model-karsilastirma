@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7FAF9" />
+      <stop offset="100%" stop-color="#E6F0EC" />
+    </linearGradient>
+
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E7499" />
+      <stop offset="55%" stop-color="#7EB5D1" />
+      <stop offset="100%" stop-color="#FBE8CC" />
+    </linearGradient>
+
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D6" />
+      <stop offset="100%" stop-color="#F4B860" />
+    </linearGradient>
+
+    
+    <linearGradient id="lakeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E5F7A" />
+      <stop offset="40%" stop-color="#2F809C" />
+      <stop offset="100%" stop-color="#143D4F" />
+    </linearGradient>
+
+    
+    <linearGradient id="mtnBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5B8FA8" />
+      <stop offset="100%" stop-color="#3E6E85" />
+    </linearGradient>
+
+    <linearGradient id="mtnMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2F665E" />
+      <stop offset="100%" stop-color="#1B423D" />
+    </linearGradient>
+
+    
+    <clipPath id="lakeFrame">
+      <rect x="16" y="64" width="178" height="148" rx="18" ry="18" />
+    </clipPath>
+
+    
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#143D4F" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  
+  <rect x="0" y="0" width="210" height="297" fill="url(#bgGrad)" />
+
+  
+  <rect x="8" y="8" width="194" height="281" rx="8" ry="8" fill="none" stroke="#C5DBD4" stroke-width="0.8" />
+
+  
+  <rect x="75" y="19" width="60" height="2.4" rx="1.2" fill="#E09F3E" />
+
+  
+  <text x="105" y="45" text-anchor="middle" font-size="18.5" font-weight="bold" letter-spacing="0.4" fill="#133442">Topluluk Gezisi</text>
+
+  
+  <line x1="88" y1="53" x2="122" y2="53" stroke="#2F809C" stroke-width="1.2" stroke-linecap="round" />
+
+  
+  <g filter="url(#softShadow)">
+    <g clip-path="url(#lakeFrame)">
+      
+      <rect x="16" y="64" width="178" height="148" fill="url(#skyGrad)" />
+
+      
+      <circle cx="105" cy="118" r="24" fill="url(#sunGrad)" opacity="0.95" />
+      <circle cx="105" cy="118" r="32" fill="#FDE6B8" opacity="0.28" />
+
+      
+      <g fill="#FFFFFF" opacity="0.82">
+        <path d="M36 92 C36 88 40 85 45 86 C47 81 55 80 59 85 C63 85 66 88 66 92 Z" />
+        <path d="M138 88 C138 84 142 82 146 83 C149 78 156 78 160 82 C164 82 167 85 167 88 Z" />
+        <path d="M72 78 C72 76 75 74 78 75 C80 72 85 72 87 75 C89 75 91 76 91 78 Z" opacity="0.65" />
+      </g>
+
+      
+      <path d="M12 148 L48 106 L82 134 L118 96 L154 128 L184 102 L202 126 L202 152 L12 152 Z" fill="url(#mtnBack)" />
+      
+      <path d="M118 96 L108 107 L114 106 L118 111 L122 105 L128 107 Z" fill="#F2F8FA" opacity="0.9" />
+      <path d="M48 106 L40 115 L45 114 L48 118 L52 113 L56 115 Z" fill="#F2F8FA" opacity="0.85" />
+      <path d="M184 102 L177 110 L181 109 L184 113 L188 108 L191 110 Z" fill="#F2F8FA" opacity="0.85" />
+
+      
+      <path d="M12 150 Q52 122 96 142 T180 130 L202 138 L202 158 L12 158 Z" fill="url(#mtnMid)" />
+
+      
+      <rect x="16" y="150" width="178" height="62" fill="url(#lakeGrad)" />
+
+      
+      <g fill="#FDE6B8" opacity="0.45">
+        <rect x="85" y="154" width="40" height="2" rx="1" />
+        <rect x="90" y="159" width="30" height="1.8" rx="0.9" />
+        <rect x="88" y="164" width="34" height="1.6" rx="0.8" />
+        <rect x="94" y="169" width="22" height="1.4" rx="0.7" />
+        <rect x="98" y="174" width="14" height="1.2" rx="0.6" />
+      </g>
+
+      
+      <g stroke="#B8E0EB" stroke-width="0.9" stroke-linecap="round" opacity="0.45" fill="none">
+        <path d="M28 162 Q42 160 56 162" />
+        <path d="M148 166 Q164 164 180 166" />
+        <path d="M36 176 Q58 174 80 176" />
+        <path d="M128 182 Q150 180 172 182" />
+        <path d="M24 192 Q48 190 72 192" />
+        <path d="M118 196 Q142 194 166 196" />
+      </g>
+
+      
+      <g fill="#123632">
+        
+        <path d="M16 146 Q46 150 68 162 L16 168 Z" fill="#18453E" />
+        
+        <polygon points="28,116 18,148 38,148" />
+        <polygon points="28,106 20,132 36,132" />
+        
+        <polygon points="44,126 35,152 53,152" />
+        <polygon points="44,116 37,138 51,138" />
+        
+        <polygon points="56,136 50,156 62,156" />
+      </g>
+
+      
+      <g fill="#123632">
+        
+        <path d="M194 146 Q164 150 142 162 L194 168 Z" fill="#18453E" />
+        
+        <polygon points="182,114 172,148 192,148" />
+        <polygon points="182,102 174,130 190,130" />
+        
+        <polygon points="166,124 157,152 175,152" />
+        <polygon points="166,114 159,138 173,138" />
+        
+        <polygon points="152,135 145,155 159,155" />
+      </g>
+
+      
+      <g>
+        
+        <rect x="34" y="182" width="3" height="26" fill="#4A2E1B" />
+        <rect x="52" y="178" width="2.8" height="24" fill="#4A2E1B" />
+        <rect x="68" y="174" width="2.5" height="22" fill="#4A2E1B" />
+        
+        <polygon points="16,184 74,172 82,175 16,196" fill="#8C5A37" />
+        <polygon points="16,196 82,175 82,178 16,200" fill="#6B4226" />
+        
+        <g stroke="#54331C" stroke-width="0.7" opacity="0.7">
+          <line x1="28" y1="181.5" x2="35" y2="191" />
+          <line x1="40" y1="179" x2="47" y2="187" />
+          <line x1="52" y1="176.5" x2="59" y2="183" />
+          <line x1="63" y1="174" x2="70" y2="179" />
+        </g>
+      </g>
+
+      
+      <path d="M194 188 Q168 192 146 212 L194 212 Z" fill="#11333B" />
+      <polygon points="178,168 168,200 188,200" fill="#0F2D33" />
+      <polygon points="178,158 170,184 186,184" fill="#143C44" />
+    </g>
+    
+    <rect x="16" y="64" width="178" height="148" rx="18" ry="18" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
+  </g>
+
+  
+  <g filter="url(#softShadow)">
+    <rect x="16" y="222" width="178" height="58" rx="12" ry="12" fill="#FFFFFF" stroke="#D1E3DD" stroke-width="1" />
+  </g>
+
+  
+  <text x="105" y="239" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1B423D">Abant Gölü</text>
+
+  
+  <line x1="36" y1="246" x2="174" y2="246" stroke="#E0ECE8" stroke-width="1" />
+
+  
+  
+  <g>
+    <rect x="42" y="253" width="6" height="6" rx="1" fill="none" stroke="#E09F3E" stroke-width="1.2" />
+    <line x1="42" y1="255" x2="48" y2="255" stroke="#E09F3E" stroke-width="1.2" />
+    <text x="45" y="269" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#133442">17 Ocak Pazar</text>
+  </g>
+
+  
+  <line x1="76" y1="252" x2="76" y2="271" stroke="#D1E3DD" stroke-width="0.9" />
+
+  
+  <g>
+    <circle cx="105" cy="256" r="3" fill="none" stroke="#2F809C" stroke-width="1.2" />
+    <polyline points="105,254.4 105,256 106.3,256" fill="none" stroke="#2F809C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="105" y="269" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#133442">08.30</text>
+  </g>
+
+  
+  <line x1="134" y1="252" x2="134" y2="271" stroke="#D1E3DD" stroke-width="0.9" />
+
+  
+  <g>
+    <path d="M165 259.5 C165 259.5 162.3 256.8 162.3 255.1 A2.7 2.7 0 1 1 167.7 255.1 C167.7 256.8 165 259.5 165 259.5 Z" fill="none" stroke="#2F665E" stroke-width="1.2" />
+    <circle cx="165" cy="255" r="0.9" fill="#2F665E" />
+    <text x="165" y="269" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#133442">Okul önü</text>
+  </g>
+</svg>
