@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">
+  <defs>
+    <!-- Gökyüzü gradient -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="40%" stop-color="#1a3a6e"/>
+      <stop offset="70%" stop-color="#5a8fc4"/>
+      <stop offset="100%" stop-color="#a8d8ea"/>
+    </linearGradient>
+    <!-- Göl gradient -->
+    <linearGradient id="lakeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8d8ea"/>
+      <stop offset="50%" stop-color="#7fb3d5"/>
+      <stop offset="100%" stop-color="#4a7fa8"/>
+    </linearGradient>
+    <!-- Dağ gradient -->
+    <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c4a7c"/>
+      <stop offset="100%" stop-color="#1a2744"/>
+    </linearGradient>
+    <!-- Kart gradient -->
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8f4f8"/>
+    </linearGradient>
+    <!-- Kar tanesi -->
+    <g id="snowflake">
+      <circle r="0.6" fill="#ffffff" opacity="0.9"/>
+    </g>
+    <!-- Çam ağacı -->
+    <g id="pine">
+      <polygon points="0,-15 -4,-5 4,-5" fill="#1a3a0a"/>
+      <polygon points="0,-10 -5,0 5,0" fill="#2d5016"/>
+      <polygon points="0,-5 -6,8 6,8" fill="#3d6b1c"/>
+      <rect x="-1" y="8" width="2" height="4" fill="#3a2a1a"/>
+    </g>
+    <!-- Karlı çam ağacı -->
+    <g id="snowPine">
+      <polygon points="0,-15 -4,-5 4,-5" fill="#1a3a0a"/>
+      <polygon points="0,-15 -2,-10 2,-10" fill="#ffffff" opacity="0.8"/>
+      <polygon points="0,-10 -5,0 5,0" fill="#2d5016"/>
+      <polygon points="0,-10 -2.5,-5 2.5,-5" fill="#ffffff" opacity="0.8"/>
+      <polygon points="0,-5 -6,8 6,8" fill="#3d6b1c"/>
+      <polygon points="0,-5 -3,1 3,1" fill="#ffffff" opacity="0.8"/>
+      <rect x="-1" y="8" width="2" height="4" fill="#3a2a1a"/>
+    </g>
+    <!-- Konum ikonu -->
+    <g id="locationIcon">
+      <path d="M0,-8 C-4,-8 -6,-5 -6,-2 C-6,3 0,10 0,10 C0,10 6,3 6,-2 C6,-5 4,-8 0,-8 Z" fill="none" stroke="#1a3a6e" stroke-width="1.2"/>
+      <circle cx="0" cy="-2" r="2" fill="#1a3a6e"/>
+    </g>
+    <!-- Takvim ikonu -->
+    <g id="calendarIcon">
+      <rect x="-6" y="-5" width="12" height="11" rx="1" fill="none" stroke="#1a3a6e" stroke-width="1.2"/>
+      <line x1="-6" y1="-1" x2="6" y2="-1" stroke="#1a3a6e" stroke-width="1"/>
+      <line x1="-3" y1="-7" x2="-3" y2="-3" stroke="#1a3a6e" stroke-width="1.2"/>
+      <line x1="3" y1="-7" x2="3" y2="-3" stroke="#1a3a6e" stroke-width="1.2"/>
+      <circle cx="-3" cy="1" r="0.8" fill="#1a3a6e"/>
+      <circle cx="0" cy="1" r="0.8" fill="#1a3a6e"/>
+      <circle cx="3" cy="1" r="0.8" fill="#1a3a6e"/>
+      <circle cx="-3" cy="4" r="0.8" fill="#1a3a6e"/>
+      <circle cx="0" cy="4" r="0.8" fill="#1a3a6e"/>
+      <circle cx="3" cy="4" r="0.8" fill="#1a3a6e"/>
+    </g>
+    <!-- Saat ikonu -->
+    <g id="clockIcon">
+      <circle cx="0" cy="0" r="7" fill="none" stroke="#1a3a6e" stroke-width="1.2"/>
+      <line x1="0" y1="0" x2="0" y2="-4" stroke="#1a3a6e" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="3" y2="0" stroke="#1a3a6e" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Arka plan -->
+  <rect width="210" height="297" fill="url(#skyGrad)"/>
+
+  <!-- Uzak dağlar -->
+  <path d="M0,180 L20,140 L40,155 L60,120 L80,135 L100,110 L120,130 L140,115 L160,135 L180,125 L210,150 L210,180 Z" fill="#2c4a7c" opacity="0.7"/>
+  <!-- Uzak dağ kar tepeleri -->
+  <path d="M20,140 L15,145 L25,145 Z" fill="#ffffff" opacity="0.8"/>
+  <path d="M60,120 L54,127 L66,127 Z" fill="#ffffff" opacity="0.8"/>
+  <path d="M100,110 L93,118 L107,118 Z" fill="#ffffff" opacity="0.8"/>
+  <path d="M140,115 L133,123 L147,123 Z" fill="#ffffff" opacity="0.8"/>
+
+  <!-- Orta mesafe dağlar -->
+  <path d="M0,200 L30,155 L55,170 L80,140 L105,160 L130,145 L155,165 L180,150 L210,175 L210,200 Z" fill="#1a2744" opacity="0.85"/>
+  <!-- Orta dağ kar tepeleri -->
+  <path d="M30,155 L23,164 L37,164 Z" fill="#ffffff" opacity="0.9"/>
+  <path d="M80,140 L72,150 L88,150 Z" fill="#ffffff" opacity="0.9"/>
+  <path d="M130,145 L122,155 L138,155 Z" fill="#ffffff" opacity="0.9"/>
+  <path d="M180,150 L172,160 L188,160 Z" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Karlı kıyı -->
+  <path d="M0,215 Q30,210 60,213 Q90,216 120,212 Q150,209 180,213 Q200,215 210,212 L210,220 Q180,222 150,220 Q120,218 90,221 Q60,223 30,220 Q15,219 0,220 Z" fill="#ffffff" opacity="0.95"/>
+
+  <!-- Göl -->
+  <ellipse cx="105" cy="235" rx="95" ry="22" fill="url(#lakeGrad)"/>
+  <!-- Göl yansıma çizgileri -->
+  <line x1="30" y1="230" x2="70" y2="230" stroke="#ffffff" stroke-width="0.3" opacity="0.6"/>
+  <line x1="90" y1="235" x2="140" y2="235" stroke="#ffffff" stroke-width="0.3" opacity="0.6"/>
+  <line x1="150" y1="228" x2="180" y2="228" stroke="#ffffff" stroke-width="0.3" opacity="0.6"/>
+  <line x1="50" y1="240" x2="100" y2="240" stroke="#ffffff" stroke-width="0.3" opacity="0.5"/>
+  <line x1="120" y1="242" x2="170" y2="242" stroke="#ffffff" stroke-width="0.3" opacity="0.5"/>
+
+  <!-- Çam ağaçları (arka sıra) -->
+  <use href="#snowPine" x="25" y="200" transform="scale(0.7)"/>
+  <use href="#snowPine" x="45" y="205" transform="scale(0.6)"/>
+  <use href="#snowPine" x="160" y="200" transform="scale(0.7)"/>
+  <use href="#snowPine" x="180" y="205" transform="scale(0.6)"/>
+
+  <!-- Çam ağaçları (ön sıra) -->
+  <use href="#snowPine" x="15" y="220" transform="scale(0.9)"/>
+  <use href="#snowPine" x="35" y="225" transform="scale(0.8)"/>
+  <use href="#snowPine" x="175" y="220" transform="scale(0.9)"/>
+  <use href="#snowPine" x="195" y="225" transform="scale(0.8)"/>
+
+  <!-- Kar taneleri -->
+  <use href="#snowflake" x="20" y="50"/>
+  <use href="#snowflake" x="45" y="70"/>
+  <use href="#snowflake" x="70" y="40"/>
+  <use href="#snowflake" x="95" y="60"/>
+  <use href="#snowflake" x="120" y="45"/>
+  <use href="#snowflake" x="145" y="75"/>
+  <use href="#snowflake" x="170" y="50"/>
+  <use href="#snowflake" x="190" y="65"/>
+  <use href="#snowflake" x="10" y="90"/>
+  <use href="#snowflake" x="35" y="110"/>
+  <use href="#snowflake" x="60" y="85"/>
+  <use href="#snowflake" x="85" y="105"/>
+  <use href="#snowflake" x="110" y="90"/>
+  <use href="#snowflake" x="135" y="115"/>
+  <use href="#snowflake" x="160" y="95"/>
+  <use href="#snowflake" x="185" y="110"/>
+  <use href="#snowflake" x="25" y="130"/>
+  <use href="#snowflake" x="50" y="145"/>
+  <use href="#snowflake" x="75" y="125"/>
+  <use href="#snowflake" x="100" y="140"/>
+  <use href="#snowflake" x="125" y="130"/>
+  <use href="#snowflake" x="150" y="145"/>
+  <use href="#snowflake" x="175" y="135"/>
+  <use href="#snowflake" x="200" y="150"/>
+  <use href="#snowflake" x="15" y="165"/>
+  <use href="#snowflake" x="40" y="180"/>
+  <use href="#snowflake" x="65" y="170"/>
+  <use href="#snowflake" x="90" y="185"/>
+  <use href="#snowflake" x="115" y="175"/>
+  <use href="#snowflake" x="140" y="190"/>
+  <use href="#snowflake" x="165" y="180"/>
+  <use href="#snowflake" x="190" y="195"/>
+
+  <!-- Başlık alanı arka plan -->
+  <rect x="10" y="15" width="190" height="55" rx="4" fill="#ffffff" opacity="0.15"/>
+  <rect x="10" y="15" width="190" height="55" rx="4" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Ana başlık -->
+  <text x="105" y="45" font-family="Arial Black, Arial, sans-serif" font-size="22" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1">TOPLULUK</text>
+  <text x="105" y="65" font-family="Arial Black, Arial, sans-serif" font-size="20" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1">GEZİSİ</text>
+  <!-- Başlık altı dekoratif çizgi -->
+  <line x1="70" y1="72" x2="140" y2="72" stroke="#a8d8ea" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Alt bilgi kartları -->
+  <g>
+    <!-- Kart 1: Abant Gölü -->
+    <rect x="12" y="255" width="42" height="35" rx="3" fill="url(#cardGrad)" opacity="0.95"/>
+    <rect x="12" y="255" width="42" height="35" rx="3" fill="none" stroke="#1a3a6e" stroke-width="0.5" opacity="0.3"/>
+    <use href="#locationIcon" x="33" y="267"/>
+    <text x="33" y="283" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#1a3a6e" text-anchor="middle">Abant</text>
+    <text x="33" y="288" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#1a3a6e" text-anchor="middle">Gölü</text>
+
+    <!-- Kart 2: Tarih -->
+    <rect x="58" y="255" width="42" height="35" rx="3" fill="url(#cardGrad)" opacity="0.95"/>
+    <rect x="58" y="255" width="42" height="35" rx="3" fill="none" stroke="#1a3a6e" stroke-width="0.5" opacity="0.3"/>
+    <use href="#calendarIcon" x="79" y="267"/>
+    <text x="79" y="283" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#1a3a6e" text-anchor="middle">17 Ocak</text>
+    <text x="79" y="288" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#1a3a6e" text-anchor="middle">Pazar</text>
+
+    <!-- Kart 3: Saat -->
+    <rect x="104" y="255" width="42" height="35" rx="3" fill="url(#cardGrad)" opacity="0.95"/>
+    <rect x="104" y="255" width="42" height="35" rx="3" fill="none" stroke="#1a3a6e" stroke-width="0.5" opacity="0.3"/>
+    <use href="#clockIcon" x="125" y="267"/>
+    <text x="125" y="285" font-family="Arial, sans-serif" font-size="7" font-weight="bold" fill="#1a3a6e" text-anchor="middle">08.30</text>
+
+    <!-- Kart 4: Buluşma yeri -->
+    <rect x="150" y="255" width="48" height="35" rx="3" fill="url(#cardGrad)" opacity="0.95"/>
+    <rect x="150" y="255" width="48" height="35" rx="3" fill="none" stroke="#1a3a6e" stroke-width="0.5" opacity="0.3"/>
+    <use href="#locationIcon" x="174" y="267"/>
+    <text x="174" y="283" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#1a3a6e" text-anchor="middle">Okul</text>
+    <text x="174" y="288" font-family="Arial, sans-serif" font-size="5.5" font-weight="bold" fill="#1a3a6e" text-anchor="middle">önü</text>
+  </g>
+
+  <!-- Dekoratif üst köşe kar taneleri (büyük) -->
+  <g opacity="0.3">
+    <path d="M5,10 L5,20 M0,15 L10,15 M2,12 L8,18 M8,12 L2,18" stroke="#ffffff" stroke-width="0.5" stroke-linecap="round"/>
+    <path d="M200,15 L200,25 M195,20 L205,20 M197,17 L203,23 M203,17 L197,23" stroke="#ffffff" stroke-width="0.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Alt çerçeve -->
+  <rect x="5" y="5" width="200" height="287" rx="5" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.3"/>
+</svg>
