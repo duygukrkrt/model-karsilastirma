@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123">
+  <defs>
+    <!-- Gökyüzü gradient'i -->
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#B0E0E6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Göl gradient'i -->
+    <linearGradient id="lakeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4682B4;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#5F9EA0;stop-opacity:0.9" />
+    </linearGradient>
+    
+    <!-- Dağ gradient'i -->
+    <linearGradient id="mountainGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D3D3D3;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Arka plan -->
+  <rect width="794" height="1123" fill="#F0F8FF"/>
+  
+  <!-- Gökyüzü -->
+  <rect width="794" height="400" fill="url(#skyGradient)"/>
+  
+  <!-- Kar taneleri -->
+  <circle cx="100" cy="50" r="3" fill="white" opacity="0.8"/>
+  <circle cx="250" cy="80" r="2" fill="white" opacity="0.7"/>
+  <circle cx="400" cy="40" r="3" fill="white" opacity="0.9"/>
+  <circle cx="550" cy="90" r="2" fill="white" opacity="0.8"/>
+  <circle cx="700" cy="60" r="3" fill="white" opacity="0.7"/>
+  <circle cx="150" cy="120" r="2" fill="white" opacity="0.8"/>
+  <circle cx="350" cy="100" r="3" fill="white" opacity="0.9"/>
+  <circle cx="500" cy="130" r="2" fill="white" opacity="0.7"/>
+  <circle cx="650" cy="110" r="3" fill="white" opacity="0.8"/>
+  <circle cx="200" cy="180" r="2" fill="white" opacity="0.9"/>
+  <circle cx="450" cy="160" r="3" fill="white" opacity="0.8"/>
+  <circle cx="600" cy="190" r="2" fill="white" opacity="0.7"/>
+  
+  <!-- Uzak dağlar -->
+  <path d="M 0 250 L 150 150 L 300 200 L 450 120 L 600 180 L 794 140 L 794 250 Z" fill="url(#mountainGradient)" opacity="0.6"/>
+  
+  <!-- Yakın dağlar -->
+  <path d="M 0 280 L 100 200 L 250 240 L 400 180 L 550 220 L 700 190 L 794 230 L 794 280 Z" fill="url(#mountainGradient)" opacity="0.8"/>
+  
+  <!-- Göl -->
+  <ellipse cx="397" cy="320" rx="350" ry="80" fill="url(#lakeGradient)"/>
+  
+  <!-- Çam ağaçları (sol) -->
+  <g id="tree1">
+    <rect x="50" y="280" width="8" height="40" fill="#4A3728"/>
+    <polygon points="54,280 30,320 78,320" fill="#2F5F3F"/>
+    <polygon points="54,290 35,325 73,325" fill="#2F5F3F"/>
+    <polygon points="54,300 40,330 68,330" fill="#2F5F3F"/>
+  </g>
+  
+  <g id="tree2">
+    <rect x="90" y="290" width="8" height="35" fill="#4A3728"/>
+    <polygon points="94,290 75,325 113,325" fill="#2F5F3F"/>
+    <polygon points="94,300 80,330 108,330" fill="#2F5F3F"/>
+  </g>
+  
+  <!-- Çam ağaçları (sağ) -->
+  <g id="tree3">
+    <rect x="680" y="285" width="8" height="38" fill="#4A3728"/>
+    <polygon points="684,285 660,325 708,325" fill="#2F5F3F"/>
+    <polygon points="684,295 665,330 703,330" fill="#2F5F3F"/>
+    <polygon points="684,305 670,335 698,335" fill="#2F5F3F"/>
+  </g>
+  
+  <g id="tree4">
+    <rect x="720" y="295" width="8" height="32" fill="#4A3728"/>
+    <polygon points="724,295 705,330 743,330" fill="#2F5F3F"/>
+    <polygon points="724,305 710,335 738,335" fill="#2F5F3F"/>
+  </g>
+  
+  <!-- Karlı zemin -->
+  <path d="M 0 320 Q 200 310 397 320 Q 600 330 794 320 L 794 400 L 0 400 Z" fill="white" opacity="0.9"/>
+  
+  <!-- Başlık -->
+  <text x="397" y="470" font-family="Arial, sans-serif" font-size="56" font-weight="bold" fill="#006400" text-anchor="middle">TOPLULUK GEZİSİ</text>
+  
+  <!-- Bilgi kutuları -->
+  <!-- Yer kutusu -->
+  <rect x="150" y="520" width="220" height="140" rx="15" fill="#E6F3FF" stroke="#006400" stroke-width="2"/>
+  <circle cx="260" cy="560" r="20" fill="none" stroke="#006400" stroke-width="3"/>
+  <circle cx="260" cy="560" r="8" fill="#006400"/>
+  <text x="260" y="610" font-family="Arial, sans-serif" font-size="20" fill="#333" text-anchor="middle">Yer:</text>
+  <text x="260" y="640" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#333" text-anchor="middle">Abant Gölü</text>
+  
+  <!-- Tarih kutusu -->
+  <rect x="420" y="520" width="220" height="140" rx="15" fill="#FFF5E6" stroke="#006400" stroke-width="2"/>
+  <rect x="510" y="545" width="30" height="25" rx="3" fill="none" stroke="#006400" stroke-width="3"/>
+  <line x1="510" y1="555" x2="540" y2="555" stroke="#006400" stroke-width="2"/>
+  <line x1="520" y1="545" x2="520" y2="540" stroke="#006400" stroke-width="2"/>
+  <line x1="530" y1="545" x2="530" y2="540" stroke="#006400" stroke-width="2"/>
+  <rect x="515" y="560" width="6" height="6" fill="#006400"/>
+  <rect x="525" y="560" width="6" height="6" fill="#006400"/>
+  <text x="530" y="610" font-family="Arial, sans-serif" font-size="20" fill="#333" text-anchor="middle">Tarih:</text>
+  <text x="530" y="640" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333" text-anchor="middle">17 Ocak Pazar</text>
+  
+  <!-- Saat kutusu -->
+  <rect x="150" y="690" width="220" height="140" rx="15" fill="#E6F3FF" stroke="#006400" stroke-width="2"/>
+  <circle cx="260" cy="730" r="22" fill="none" stroke="#006400" stroke-width="3"/>
+  <line x1="260" y1="730" x2="260" y2="718" stroke="#006400" stroke-width="3"/>
+  <line x1="260" y1="730" x2="270" y2="730" stroke="#006400" stroke-width="3"/>
+  <text x="260" y="780" font-family="Arial, sans-serif" font-size="20" fill="#333" text-anchor="middle">Saat:</text>
+  <text x="260" y="810" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#333" text-anchor="middle">08.30</text>
+  
+  <!-- Buluşma Yeri kutusu -->
+  <rect x="420" y="690" width="220" height="140" rx="15" fill="#FFF5E6" stroke="#006400" stroke-width="2"/>
+  <rect x="510" y="720" width="40" height="30" fill="none" stroke="#006400" stroke-width="3"/>
+  <polygon points="530,720 520,705 540,705" fill="#006400"/>
+  <rect x="520" y="730" width="8" height="10" fill="#006400"/>
+  <rect x="532" y="730" width="8" height="10" fill="#006400"/>
+  <text x="530" y="780" font-family="Arial, sans-serif" font-size="18" fill="#333" text-anchor="middle">Buluşma Yeri:</text>
+  <text x="530" y="810" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#333" text-anchor="middle">Okul Önü</text>
+  
+  <!-- Slogan -->
+  <text x="397" y="920" font-family="Georgia, serif" font-size="32" font-style="italic" fill="#FF6347" text-anchor="middle">Doğanın Kalbinde</text>
+  <text x="397" y="960" font-family="Georgia, serif" font-size="32" font-style="italic" fill="#FF6347" text-anchor="middle">Birlikte Keşfet!</text>
+  
+  <!-- Logo -->
+  <g id="logo" transform="translate(80, 980)">
+    <circle cx="40" cy="40" r="35" fill="none" stroke="#006400" stroke-width="3"/>
+    <polygon points="40,20 30,45 50,45" fill="#006400"/>
+    <polygon points="40,30 25,55 55,55" fill="#006400"/>
+    <rect x="35" y="55" width="10" height="15" fill="#006400"/>
+    <text x="40" y="95" font-family="Arial, sans-serif" font-size="16" fill="#006400" text-anchor="middle">Topluluk</text>
+    <text x="40" y="115" font-family="Arial, sans-serif" font-size="16" fill="#006400" text-anchor="middle">Kulübü</text>
+  </g>
+  
+  <!-- Dekoratif kar tanesi (sağ alt) -->
+  <g id="snowflake" transform="translate(680, 1020)">
+    <line x1="0" y1="-20" x2="0" y2="20" stroke="#B0E0E6" stroke-width="2"/>
+    <line x1="-20" y1="0" x2="20" y2="0" stroke="#B0E0E6" stroke-width="2"/>
+    <line x1="-14" y1="-14" x2="14" y2="14" stroke="#B0E0E6" stroke-width="2"/>
+    <line x1="-14" y1="14" x2="14" y2="-14" stroke="#B0E0E6" stroke-width="2"/>
+  </g>
+</svg>
