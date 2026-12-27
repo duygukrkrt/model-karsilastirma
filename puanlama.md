@@ -282,8 +282,6 @@ Kriterler:
 
 ### Yorum
 
-> **TASLAK.** Bu yorumu Claude yazdı, ortalamalar yukarıdaki taslak puanlardan hesaplandı. Puan değişirse yorum da güncellenmeli.
-
 - **Modeller:** Claude dört promptta da 5/5 aldı. Grok 4,25, Gemini 4, ChatGPT 3,75, Qwen 3,5 aldı. 20 quizin 19'u çalışıyor ve bilerek 3 yanlış verilince doğru puanı (5/8) gösteriyor.
 - **Prompt yöntemi:** En yüksek ortalama P3'te (4,6), sonra P1 (4,4) ve P0 (4,2) geliyor. P2 en düşük (3,2).
 - **P2 neden düştü:** P2 promptu, kullanıcının cevabı kendi yazabilmesini de istiyordu. Bu ek özellik üç modelde hata çıkardı: Gemini "doğrulama" cevabını yanlış sayıyor, Grok "e" yazınca doğru sayıyor, Qwen "batık maliyet" yazısını B şıkkı sanıyor. Claude'da çalıştı.
